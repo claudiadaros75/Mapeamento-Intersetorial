@@ -80,3 +80,8 @@ ligam pelo CNPJ, e a oferta tem endereço próprio, que pode ser diferente da se
   (2023–2026, Entidades/Ofertas, CSV/JSON), o dicionário de campos foi registrado
   acima e ficou confirmada a ausência de coordenadas. A API do dados.gov.br respondeu 401
   sem chave, então os links diretos de download ainda estão pendentes (Tarefa 1).
+- **2026-11-21 (17h):** ao clicar em "Acessar o recurso", o link redireciona para
+  <https://www.gov.br/mds/pt-br/avisos>: "Serviço temporariamente indisponível",
+  em manutenção preventiva de segurança. Confirmado com `curl -L`: tanto
+  `https://aplicacoes.mds.gov.br/sagi/` quanto `.../sagi/vis/data3/` terminam nessa
+  página de aviso. **Tarefa 1 bloqueada até o VIS DATA voltar.**
