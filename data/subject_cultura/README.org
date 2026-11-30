@@ -1,0 +1,114 @@
+#+TITLE: Equipamentos culturais (data/subject_cultura/)
+#+LANGUAGE: pt-br
+#+OPTIONS: toc:2 num:t ^:{}
+
+* Resumo
+
+Este diretório guarda os dados dos *equipamentos culturais do Ministério da
+Cultura (MinC)* que vamos plotar no nosso próprio mapa, e os documentos que
+explicam de onde eles vêm.
+
+| Arquivo                                        | Linhas | Conteúdo                                                   |
+|------------------------------------------------+--------+------------------------------------------------------------|
+| =territorios_da_cultura/ceu_da_cultura.tsv=    |    225 | CEU da Cultura: UF, município e endereço de cada obra       |
+| =territorios_da_cultura/ceu_das_artes.tsv=     |    301 | CEU das Artes: UF, município e endereço de cada unidade     |
+| =territorios_da_cultura/movceu.tsv=            |    161 | MovCEU (carros): UF, município, gestor e "sede ou rota"     |
+| =referencias/relatoriogestao2025LAIv4.pdf=     |      - | Relatório anual da LAI 2025 do MinC (ponto de partida)      |
+| =referencias/nota_informativa_17_...pdf=       |      - | Bibliotecas públicas foram incorporadas ao Mapa da Cultura  |
+| =referencias/nota_informativa_20_ceus.pdf=     |      - | Base dos CEUs foi agrupada na base "Territórios da Cultura" |
+
+*Situação em 2026-11-30:* os dados dos CEUs *não estão publicados* como dados
+abertos. A base "Territórios da Cultura" consta no Plano de Dados Abertos do
+MinC (Portaria MinC nº 163/2024) com abertura prevista para ago/2025, mas o
+próprio relatório da LAI 2025 (p. 11) a marca como *atrasada*. Por isso os
+arquivos acima foram tirados do painel público do MinC, como descrito abaixo.
+
+*Nenhum arquivo traz latitude/longitude*, só endereço em texto livre. Para o
+mapa será preciso georreferenciar (CNEFE, CEP ou centroide do município), como
+já foi feito com as escolas e as entidades de assistência social.
+
+* Como os arquivos foram obtidos
+
+** Fonte
+
+Painel "Territórios da Cultura" (também chamado "Mapa de Equipamentos
+Culturais"), um mashup Qlik Sense publicado pelo MinC:
+
+- página inicial: https://paineis.cultura.gov.br/extensions/V6_Mp_Equipamentos_Culturais/index.html
+- CEU da Cultura: https://paineis.cultura.gov.br/extensions/V6_Mp_Equipamentos_Culturais/ceu_cultura.html
+- CEU das Artes: https://paineis.cultura.gov.br/extensions/V6_Mp_Equipamentos_Culturais/ceu_artes.html
+- MovCEU: https://paineis.cultura.gov.br/extensions/V6_Mp_Equipamentos_Culturais/mov_ceu.html
+
+O painel lê o app Qlik =f7c1a6b6-000d-4460-9568-f7c1ee8c1f18= ("Mapa de
+Equipamentos Culturais v5.qvf"). É o mesmo painel citado no relatório da LAI
+2025 (p. 8) como "Programa Territórios da Cultura".
+
+** Procedimento (2026-11-30)
+
+1. O site fica atrás de uma verificação do Cloudflare, então =curl= não
+   funciona: a página foi aberta num Chrome comum.
+2. Em cada subpágina (CEU da Cultura, CEU das Artes, MovCEU) existe a tabela
+   "Lista dos Municípios Atendidos pelo Programa e seus Endereços" e um botão
+   *Exportar dados*. O botão não gerou arquivo nesse dia (nenhum download
+   apareceu), então a tabela foi lida diretamente da página.
+3. A tabela do Qlik é "virtual": só as linhas visíveis existem no HTML. Um
+   trecho de JavaScript no console rolou a tabela até o fim, com pausas, e
+   juntou todas as linhas (=tr.qv-st-data-row=, células =td=). Rolar rápido
+   demais faz o Qlik pular blocos de linhas: a primeira tentativa no MovCEU
+   trouxe 115 linhas em vez de 161. Por isso cada tabela foi lida pelo menos
+   duas vezes, até o resultado se repetir.
+4. Normalização mínima, nada mais foi alterado:
+   - espaço não separável (U+00A0) virou espaço comum;
+   - uma quebra de linha dentro de um endereço (Maringá/PR, CEU da Cultura)
+     virou espaço.
+   O texto continua como no painel: maiúsculas, erros de digitação
+   ("UNIVERIDADE", "JUZEIRINHO", "TOCANTIS"), CEPs em formatos variados e até
+   letras cirílicas em "СЕР" (Esperança/PB, CEU da Cultura).
+5. Conferência: o SHA-256 de cada arquivo foi calculado no navegador sobre o
+   texto lido do painel e comparado com o SHA-256 do arquivo gravado. Os três
+   conferem:
+
+#+begin_src text
+b20f606630769ae6ff2fbda851b6fc82fa88c89c3387acc3486b8d203e2bbbe9  territorios_da_cultura/ceu_da_cultura.tsv
+33eb15fa8070f539a15100392b041f97c05546a8fa3e7030fdf3e676e4e08ae3  territorios_da_cultura/ceu_das_artes.tsv
+3dd11d738d3127f6f4e47d071edfa09d9b2401589df4eddbf6e574eb7a6ac040  territorios_da_cultura/movceu.tsv
+#+end_src
+
+** Formato
+
+TSV em UTF-8, separador TAB, uma linha de cabeçalho, sem aspas. TAB foi
+escolhido porque os endereços têm vírgulas. Leitura em pandas:
+
+#+begin_src python
+import pandas as pd
+ceu = pd.read_csv("data/subject_cultura/territorios_da_cultura/ceu_das_artes.tsv",
+                  sep="\t", dtype=str, keep_default_na=False)
+#+end_src
+
+** Conferência com os números do painel
+
+| Programa       | Painel diz                              | Arquivo                                                  |
+|----------------+-----------------------------------------+----------------------------------------------------------|
+| CEU da Cultura | 225 obras futuras, 216 mun. atendidos   | 225 linhas, 216 pares UF+município distintos              |
+| CEU das Artes  | 301 equipamentos entregues, 283 mun.    | 301 linhas, 283 pares UF+município distintos              |
+| MovCEU         | 50 carros entregues, 154 mun. atendidos | 161 linhas, 155 pares UF+município distintos              |
+
+No MovCEU cada linha é um município por gestor: o mesmo município pode
+aparecer como "SEDE" de um carro e "SEDE e ROTA" de outro (ex.: Fortaleza,
+Vitória, São Luís). O 155 contra 154 do painel deve ser grafia: o painel pode
+contar um município de duas formas diferentes ou agrupar de outro jeito. Ainda
+não investigado.
+
+* Outras fontes avaliadas
+
+- *dados.gov.br*: não há conjunto dos CEUs nem "Territórios da Cultura"
+  (Nota Informativa 20 + relatório da LAI, p. 11: "Atrasada").
+- *Mapa da Cultura*, API aberta, sem cadastro:
+  =https://mapa.cultura.gov.br/api/space/find?@select=id,name,type,location,En_Municipio,En_Estado&@order=id%20ASC=.
+  Tem coordenadas, e segundo a Nota Informativa 17 absorveu as bibliotecas
+  públicas (SNBP). Mas em 2026-11-30 tinha só 7.139 espaços: 83% sem tipo,
+  4.359 com coordenada válida no Brasil e apenas 61 marcados como
+  "Biblioteca". Serve de complemento, não de fonte principal. Não foi
+  versionado aqui (≈ 4 MB, refaça com o comando acima).
+- *Pedido pela LAI (Fala.BR)*: caminho formal para pedir a base do painel com
+  coordenadas, se precisarmos de mais do que endereço.
