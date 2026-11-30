@@ -1,0 +1,1865 @@
+﻿"Organização";"Nome";"Descrição";"Tags";"Quantidade Recursos";"Quantidade Reusos";"Quantidade Downloads"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Auxílio Brasil (Descontinuado)";"O **Auxílio Brasil** integra em um só programa várias políticas públicas de assistência social, saúde, educação, emprego e renda. O programa social de transferência direta e indireta de renda é destinado às famílias em situação de pobreza e de extrema pobreza em todo o país. Além de garantir uma renda básica a essas famílias, o programa busca simplificar a cesta de benefícios e estimular a emancipação dessas famílias para que alcancem autonomia e superem situações de vulnerabilidade social. 
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __codigo_ibge__: Código IBGE do município da família beneficiária.
+* __anomes_s__: Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família.
+* __pab_qtd_fam_benef_i__: Famílias Beneficiárias do Auxílio Brasil
+* __pab_valor_pago_d__: Valor Total repassado do Auxílio Brasil
+* __pab_valor_medio_d__: Valor médio do Auxílio Brasil
+* __pab_extraordinario_qtd_fam_i__: Famílias beneficiárias ao Benefício Extraordinário
+* __pab_extraordinario_valor_pago_d__: Valores repassados do Benefício Extraordinário
+* __pab_extraordinario_valor_medio_d__: Valor médio do Benefício Extraordinário
+* __pab_qtd_beneficios_primeira_infancia_i__: Total de Benefícios Primeira Infância (BPI)
+* __pab_qtd_beneficios_comp_familiar_crianca_i__: Total de Benefícios Composição Familiar - Criança (BCC)
+* __pab_qtd_beneficios_comp_familiar_adolescente_i__: Total de Benefícios Composição Familiar - Adolescente (BCA)
+* __pab_qtd_beneficios_comp_familiar_jovem_i__: Total de Benefícios Composição Familiar - Jovem (BCJ)
+* __pab_qtd_beneficios_comp_familiar_gestante_i__: Total de Benefícios Composição Familiar - Gestante (BCG)
+* __pab_qtd_beneficios_superacao_extr_pobreza_i__: Total de Benefícios para Superação da Extrema Pobreza (BSP)
+* __pab_qtd_beneficios_compensatorio_transitorio_i__: Total de Benefícios Compensatórios Transitórios (BCOMP)
+
+Quantidade de Famílias e Valores Repassados do Auxílio Brasil e do Benefício Extraordinário*: De 11/2021 até 02/2023.   
+Quantidade de Benefícios do Programa Auxílio Brasil (Por Tipo)*: De 11/2021 até 05/2023.   
+
+*O cojunto __Auxílio Brasil__ foi __descontinuado__. Por favor consulte a sessão __Conjunto de Dados Similares__. 
+
+__Idioma:__  
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"MI Social,auxilio brasil,benefício,combate à pobreza,mi social,programa auxílio brasil,programa social,renda básica";"4";"1";"1807"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Auxílio Brasil - Pagamentos (Descontinuado)";"O Auxílio Brasil integra em um só programa com várias políticas públicas de assistência social, saúde, educação, emprego e renda. O programa social de transferência direta e indireta de renda é destinado às famílias em situação de pobreza e de extrema pobreza em todo o país. Além de garantir uma renda básica a essas famílias, o programa busca simplificar a cesta de benefícios e estimular a emancipação dessas famílias para que alcancem autonomia e superem situações de vulnerabilidade social.
+
+Dados disponibilizados no Portal da Transparência pelo MDS.
+
+__Obs__: Para consultar meses/anos diferentes na relação apresentada, basta efetuar a substituição do ano/mês no final do arquivo.   
+__ex__:  
+www.portaltransparencia.gov.br/download-de-dados/auxilio-brasil/__202112__
+
+O conjunto __Auxílio Brasil - Pagamentos__ foi __descontinuado__. Por favor consulte a sessão __Conjunto de Dados Similares__.
+
+__Idioma:__  
+Português (pt-BR)";"auxílio Brasil,mds";"17";"0";"908"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Auxílio Emergencial (AE) - (Descontinuado)";"O Auxílio Emergencial (AE) é um benefício financeiro criado para garantir uma renda mínima aos brasileiros em situação mais vulnerável durante a pandemia do Covid-19 (novo coronavírus), já que muitas atividades econômicas foram gravemente afetadas pela crise.
+
+O cojunto __Auxílio Emergencial (AE)__ foi __descontinuado__. Por favor consulte a sessão __Conjunto de Dados Similares__.
+
+__Idioma:__  
+Português (pt-BR)";"AE,Auxilio Emergencial,PBF,baixa renda,beneficiarios,beneficio,coronavirus,covid-19,extracad,pandemia,renda mínima";"2";"0";"913"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Auxílio Gás dos Brasileiros";"O **Auxílio Gás dos Brasileiros** é um programa do Governo Federal brasileiro que apoia famílias de baixa renda na compra do gás de cozinha, aliviando o impacto do preço do botijão no orçamento familiar. O programa é destinado a Famílias inscritas no Cadastro Único, com renda familiar mensal per capita menor ou igual a meio salário-mínimo, incluindo beneficiários de programas de transferência de renda das três esferas de governo, e famílias que tenham em sua composição pessoas residentes no mesmo domicílio que receba o Benefício de Prestação Continuada (BPC), inscritas ou não no Cadastro Único. A cada dois meses, o programa repassa o valor integral do botijão, calculado pela Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), seguindo o calendário de pagamento do Bolsa Família. É necessário que as famílias mantenham o Cadastro Único atualizado. 
+
+Nas parcelas de agosto, outubro e dezembro de 2022, as famílias beneficiárias do Auxílio Gás dos Brasileiros receberam o valor do benefício em dobro, conforme a Emenda Constitucional nº 123/2022. A partir de fevereiro de 2023, e nos meses pares seguintes, as famílias beneficiárias do Auxílio Gás dos Brasileiros seguem recebendo o valor do benefício em dobro, conforme a Medida Provisória nº 1.155 de 1º de janeiro de 2023 
+
+**Nesse conjunto de dados temos as seguintes variáveis:**
+
+* __codigo_ibge:__ código ibge do município
+* __anomes:__ ano e mês de referência
+* __qtd_fam_benef_aux_gas:__ quantidade de famílias beneficiárias do Auxílio Gás
+* __valor_total_fam_benef_aux_gas:__ valor total repassado às famílias beneficiárias do Auxílio Gás 
+* __valor_medio_aux_gas:__ valor médio do benefício Auxílio Gás
+* __qtd_pessoas_benef_aux_gas:__ quantidade de pessoas beneficiárias do Auxílio Gás
+* __qtd_rf_feminino_benef_aux_gas:__ quantidade de responsáveis familiares do sexo feminino beneficiárias do Auxílio Gás 
+* __perc_rf_feminino_aux_gas:__ percentual de responsáveis familiares do sexo feminino beneficiárias do Auxílio Gás
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Programa Auxílio Gás](https://wiki-sagi.cidadania.gov.br/home/DS/PAG)";"Assistência social,MI Social,MISocial,Ministério da Cidadania,auxílio gás,inclusão social,mds,visdata";"10";"5";"1181"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Ação de Distribuição de Alimentos (ADA)";"A **Ação de Distribuição de Alimentos (ADA)** regida pela Portaria MDS nº 1.023, de 8 de outubro de 2024, tem como objetivo atender, em caráter complementar e emergencial, as famílias em situação de insegurança alimentar e nutricional, residentes em municípios ou regiões com declaração de emergência ou calamidade pública, nos termos do Decreto nº 10.593, de 24 de dezembro de 2020. 
+
+A ação atua de forma integrada no âmbito do Sistema Federal de Proteção e Defesa Civil e tem como objetivo garantir o direito constitucional de acesso à alimentação, de forma imediata e urgente aos municípios afetados pelos desastres e às Cozinhas Solidárias que atuam fornecendo refeições à voluntários e/ou famílias afetadas por emergências.
+
+Os beneficiários da ação incluem:
+
+I - povos indígenas e povos e comunidades tradicionais em situação de insegurança alimentar e nutricional, nos termos do regulamento específico.  
+II - indivíduos em situação de insegurança alimentar e nutricional temporária advinda de decretação de situação de emergência ou estado de calamidade;  
+III - grupos populacionais específicos em situação de insegurança alimentar e nutricional, nos termos do regulamento específico.  
+
+**Nesse conjunto de dados temos as seguintes variáveis:**
+
+Variáveis presentes nos recursos:
+
+__Quantidade de cestas de alimentos entregues a Grupos Populacionais Específicos__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes:__ ano e mês de referência
+* __qtd_cestas_alim_entr_fam_indigenas:__ quantidade de cestas de alimentos entregues às famílias indígenas 
+* __qtd_cestas_alim_entr_fam_quilombolas:__ quantidade de cestas de alimentos entregues às famílias quilombolas  
+* __qtd_cestas_alim_entr_fam_extrativistas:__ quantidade de cestas de alimentos entregues às famílias extrativistas 
+* __qtd_cestas_alim_entr_fam_pescadores:__ quantidade de cestas de alimentos entregues às famílias de pescadores 
+* __qtd_cestas_alim_entr_fam_atend_emergencial:__ quantidade de cestas de alimentos entregues às famílias em atendimentos emergenciais  
+* __qtd_cestas_alim_entr_fam_assentados:__ quantidade de cestas de alimentos entregues às famílias assentadas/acampadas 
+* __qtd_cestas_alim_entr_fam_catadores:__ quantidade de cestas de alimentos entregues às famílias de catadores de material reciclável  
+* __qtd_cestas_alim_entr_fam_ciganas:__ quantidade de cestas de alimentos entregues às famílias ciganas 
+* __qtd_cestas_alim_entr_fam_rural:__ quantidade de cestas de alimentos entregues às familias de população rural
+* __qtd_total_cestas_alim_entr:__ quantidade de cestas de alimentos entregues a todos os segmentos  
+
+__Total de quilos de alimentos entregues aos segmentos GPTE Populacionais Específicos__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes:__ ano e mês de referência
+* __kg_alim_entr_fam_indigenas:__ quilos de alimentos entregues às famílias indígenas 
+* __kg_alim_entr_fam_quilombolas:__ quilos de alimentos entregues às famílias quilombolas  
+* __kg_alim_entr_fam_extrativistas:__ quilos de alimentos entregues às famílias extrativistas 
+* __kg_alim_entr_fam_pescadores:__ quilos de alimentos entregues às famílias de pescadores 
+* __kg_alim_entr_fam_atendimento_emergencial:__ quilos de alimentos entregues às famílias em atendimentos emergenciais  
+* __kg_alim_entr_fam_assentados:__ quilos de alimentos entregues às famílias assentadas/acampadas 
+* __kg_alim_entr_fam_catadores:__ quilos de alimentos entregues às famílias de catadores de material reciclável  
+* __kg_alim_entr_fam_ciganas:__ quilos de alimentos entregues às famílias ciganas 
+* __kg_alim_entr_fam_rural:__ quilos de alimentos entregues às familias de população rural
+* __kg_total_alim_entregues:__ quilos de alimentos entregues a todos os segmentos 
+
+__Idioma:__
+Português (pt-BR) 
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - ADA](https://wiki-sagi.cidadania.gov.br/en/home/DS/ADA)";"ADA,MI Social,alimentos,emergência,emergências,misocial,segurança alimentar,visdata";"32";"2";"808"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"BPC - Pagamentos";"O **Benefício de Prestação Continuada- BPC** da Lei Orgânica da Assistência Social- LOAS (BPC) é a garantia de um salário mínimo mensal ao idoso acima de 65 anos ou à pessoa com deficiência de qualquer idade com impedimentos de natureza física, mental, intelectual ou sensorial de longo prazo (aquele que produza efeitos pelo prazo mínimo de 2 (dois) anos), que o impossibilite de participar de forma plena e efetiva na sociedade, em igualdade de condições com as demais pessoas.
+
+Até o fim de 2018, o Departamento de Benefícios Assistenciais (DBA/SNAS) utilizava o Sistema SINTESE (Sistema Integrado de Tratamento Estatístico de Séries Estratégicas) do INSS para geração dos arquivos de município de pagamento. A partir de janeiro de 2019, passou – se a utilizar a Maciça (folha de pagamento da previdência social) para obtenção de dados e valores por municípios de pagamento. Para a finalidade de representar fielmente o valor repassado aos beneficiários pelo Estado brasileiro, sem qualquer desconto que diga respeito a atividades individuais do próprio (como consignações em pagamento) utiliza - se o valor bruto do benefício na folha de pagamento.
+
+Este conjunto de dados se refere as transferências realizadas pelo Benefício de Prestação Continuada - BPC.
+
+Link para o Portal da Transparência: http://www.portaltransparencia.gov.br/download-de-dados/bpc
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Benefício de Prestação Continuada - BPC](https://wiki-sagi.cidadania.gov.br/home/DS/BPC)
+
+__Idioma:__  
+Português (pt-BR)";"assistencial,beneficios,bpc,portal da transparencia";"2";"3";"1604"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"BPC por município pagador";"O **Benefício de Prestação Continuada- BPC** da Lei Orgânica da Assistência Social- LOAS (BPC) é a garantia de um salário mínimo mensal ao idoso acima de 65 anos ou à pessoa com deficiência de qualquer idade com impedimentos de natureza física, mental, intelectual ou sensorial de longo prazo (aquele que produza efeitos pelo prazo mínimo de 2 (dois) anos), que o impossibilite de participar de forma plena e efetiva na sociedade, em igualdade de condições com as demais pessoas.
+
+Até o fim de 2018, o Departamento de Benefícios Assistenciais (DBA/SNAS) utilizava o Sistema SINTESE (Sistema Integrado de Tratamento Estatístico de Séries Estratégicas) do INSS para geração dos arquivos de município de pagamento. A partir de janeiro de 2019, passou – se a utilizar a Maciça (folha de pagamento da previdência social) para obtenção de dados e valores por municípios de pagamento. 
+Para a finalidade de representar fielmente o valor repassado aos beneficiários pelo Estado brasileiro, sem qualquer desconto que diga respeito a atividades individuais do próprio (como consignações em pagamento) utiliza - se o valor bruto do benefício na folha de pagamento.
+
+Este conjunto de dados se refere a quantidade de beneficiários (Idosos/PCD) e do valor repassado por município pagador.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __ibge:__ código ibge do município.
+* __anomes:__ Ano/mês de referência do dado.
+* __bpc_ben:__ quantidade bpc beneficiário total.
+* __bpc_pcd_ben:__ quantidade bpc portador deficiência beneficiário.
+* __bpc_idoso_ben:__ quantidade bpc idoso beneficiário.
+* __bpc_pcd_val:__ valor bpc portador deficiência.
+* __bpc_idoso_val:__ valor bpc idoso.
+* __bpc_val:__ valor bpc total.
+
+* _O valor bpc beneficiário total se refere a soma das variáveis:
+   valor bpc portador deficiência beneficiário e valor bpc idoso beneficiário_.
+
+* _O valor bpc total se refere a soma das variáveis:
+  valor bpc portador deficiência e valor bpc idoso_.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Benefício de Prestação Continuada](https://wiki-sagi.cidadania.gov.br/home/DS/BPC)";"assistencial,beneficio,bpc,matriz informação social,mi social,misocial";"46";"5";"4508"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Bolsa Família";"O  **Bolsa Família** é um programa de transferência direta de renda, direcionado às famílias em situação de pobreza e de extrema pobreza em todo o País, de modo que consigam superar a situação de vulnerabilidade e pobreza.
+Tem como principal objetivo combater a fome, a pobreza e promover a segurança alimentar e nutricional, retirando as famílias da vulnerabilidade socieconômica por meio da transferência de renda; Além disso,  através das condicionalidades,  reforçar o acesso aos direitos básicos e aos serviços de saúde, educação, segurança alimentar a assistência social.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+A partir de março de  2023:
+*  **ibge:** código ibge do município
+* **anomes:** ano e mês de referência
+* **qtd_familias_beneficiarias_bolsa_familia_s:** Quantidade de famílias beneficiárias do Programa Bolsa Família
+* **valor_repassado_bolsa_familia_s:** Valor repassado para pagamento de benefícios do Programa Bolsa Família
+* **pbf_vlr_medio_benef_f:** Valor médio dos benefícios pagos do Programa Bolsa Família
+
+De 2004 a 2021:
+* **ibge:** código ibge do município
+* **anomes:** ano e mês de referência
+* **qtd_familias_beneficiarias_bolsa_familia:** Quantidade de famílias beneficiárias do Programa Bolsa Família
+* **valor_repassado_bolsa_familia:** Valor repassado para pagamento de benefícios do Programa Bolsa Família
+
+Esse conjunto de dados informa a quantidade de famílias beneficiárias e o valor repassado através da folha de pagamento do Bolsa Família, assim como o município e ano/mês de referência. 
+
+Para saber mais informações sobre os dados do programa no período de Nov/2021 a Fev/2023, consulte os indicadores do [Programa Auxílio Brasil (PAB)](https://dados.gov.br/dados/conjuntos-dados/auxlio-brasil---mi-social), clique no link:
+[https://dados.gov.br/dados/conjuntos-dados/auxlio-brasil---mi-social](https://dados.gov.br/dados/conjuntos-dados/auxlio-brasil---mi-social)
+
+**Painel de Análise dos Dados**:
+[https://aplicacoes.mds.gov.br/sagi-paineis/analise_dados_abertos/](http://aplicacoes.mds.gov.br/sagi-paineis/analise_dados_abertos/)
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programas e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"MI Social,MISocial,Matriz de informação social,PBF,benefício,bolsa família,misocial,programa bolsa família,quantidade de famílias,vis data";"109";"13";"19317"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Bolsa Família - Benefícios Básicos e Variáveis";"O __Bolsa Família__ é um programa de transferência direta de renda, direcionado às famílias em situação de pobreza e de extrema pobreza em todo o País, de modo que consigam superar essa situação de vulnerabilidade. Tem como principal objetivo combater a fome, a pobreza e promover a segurança alimentar e nutricional, retirando as famílias da vulnerabilidade socieconômica por meio da transferência de renda; Além disso, através das condicionalidades, reforçar o acesso aos direitos básicos e aos serviços de saúde, educação, segurança alimentar a assistência social.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+A partir de  2023:
+* __codigo_ibge:__ código ibge do município
+* __anomes:__ ano e mês de referência
+* __qtd_ben_brc:__ Qtde de Benefícios de Renda de Cidadania (BRC)
+* __qtd_ben_bco:__  Qtde de Benefícios Complementares (BCO)
+* __qtd_ben_bpi:__  Qtde de Benefícios Primeira Infância (BPI)
+* __qtd_ben_bvg:__ Qtde de Benefícios Variáveis Familiares Gestante (BVG)
+* __qtd_ben_bvn:__ Qtde Repassado de Benefícios Variáveis Familiares Nutriz (BVN)
+* __qtd_ben_bva:__ Qtde de Benefícios Variáveis Familiares Adolescente (BVA)
+* __qtd_ben_bv:__ Qtde de Benefícios Variáveis Familiares Criança (BV)
+* __qtd_ben_bf:__ Qtde de benefícios familiares
+* __qtd_ben_bvbva:__ Qtde de Benefícios Variáveis Familiares Criança (BV) e Adolescente (BVA) somados
+* __qtd_ben_bet:__ Qtde de Benefícios Extraordinários de Transição (BET)
+* __qtd_ben_sus:__ Qtde de Famílias com suspensão parcial do benefício pelo Seguro Defeso
+
+De 2014 a 2021:
+* __ibge:__ código ibge do município  
+* __anomes:__ ano e mês de referência  
+* __qtd_ben_bas:__ Quantidade de benefícios básicos  
+* __qtd_ben_var:__  Quantidade de benefícios variáveis  
+* __qtd_ben_bvj:__  Quantidade de benefícios jovem  
+* __qtd_ben_bvn:__ Quantidade de benefícios nutriz  
+* __qtd_ben_bvg:__ Quantidade de benefícios gestantes  
+* __qtd_ben_bsp:__ Quantidade de benefícios superação extrema pobreza  
+
+Esse conjunto de dados informa a quantidade de benefícios básicos e variáveis, assim como o município e ano/mês de referência.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"PBF,beneficios,bolsa familia,matriz informacao social,mi social,misocial,programa bolsa familia,vis data";"24";"5";"6513"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Bolsa Família - Pagamentos";"O **Bolsa Família** é um programa da Secretaria Nacional de Renda de Cidadania (Senarc), que contribui para o combate à pobreza e à desigualdade no Brasil. Ele foi criado em outubro de 2003 e possui três eixos principais: complemento da renda; acesso a direitos; e articulação com outras ações a fim de estimular o desenvolvimento das famílias. A gestão do Bolsa Família é descentralizada, ou seja, tanto a União, quanto os estados, o Distrito Federal e os municípios têm atribuições em sua execução. Em nível federal, o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) é o responsável pelo Programa, e a Caixa Econômica Federal é o agente que executa os pagamentos.
+
+*_Dados disponibilizados no Portal da Transparência pelo MDS_*.  
+
+__Obs__: Para consultar meses/anos diferentes na relação apresentada, basta efetuar a substituição do ano/mês no final do arquivo.   
+__ex__:  (até 11/2021)
+www.portaltransparencia.gov.br/download-de-dados/bolsa-familia-pagamentos/__201801__  
+__ex__:  (a partir de  03/2023)
+www.portaldatransparencia.gov.br/download-de-dados/novo-bolsa-familia/__202303__
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)
+
+__Idioma:__  
+Português (pt-BR)";"PBF,bolsa familia,combate à pobreza,pagamentos,renda mínima";"103";"2";"6863"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Bolsa Família - Saques";"O **Bolsa Família** é um programa da Secretaria Nacional de Renda de Cidadania (Senarc), que contribui para o combate à pobreza e à desigualdade no Brasil. Ele foi criado em outubro de 2003 e possui três eixos principais: complemento da renda; acesso a direitos; e articulação com outras ações a fim de estimular o desenvolvimento das famílias. A gestão do Bolsa Família é descentralizada, ou seja, tanto a União, quanto os estados, o Distrito Federal e os municípios têm atribuições em sua execução. Em nível federal, o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) é o responsável pelo Programa, e a Caixa Econômica Federal é o agente que executa os pagamentos.
+
+*_Dados disponibilizados no Portal da Transparência pelo Ministério do Planejamento e Orçamento_*.
+
+__Obs__: Para consultar meses/anos diferentes na relação apresentada, basta efetuar a substituição do ano/mês no final do arquivo. 
+__ex__:
+www.portaltransparencia.gov.br/download-de-dados/bolsa-familia-saques/__201801__
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)
+
+__Idioma:__  
+Português (pt-BR)";"PBF,mds,saques";"60";"0";"865"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"CADSUAS - Sistema de Cadastro do Sistema Único de Assistência Social (SUAS)";"O **CadSUAS** é o sistema de cadastro do Sistema Único de Assistência Social (**SUAS**), que comporta todas as informações relativas à prefeituras, órgão gestor, fundo e conselho municipal e entidades que prestam serviços socioassistenciais.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __codigo_ibge:__ código ibge do município
+* __anomes:__ ano e mês de referência
+* __cadsuas_qtd_centro_convivencia_i:__ Quantidade de Centro de Convivência
+* __cadsuas_qtd_centro_pop_i:__ Quantidade de Centro POP
+* __cadsuas_qtd_centro_dia_similares_i:__ Quantidade de Centro Dia e Similares
+* __cadsuas_qtd_conselho_df_i:__ Quantidade de Conselho DF
+* __cadsuas_qtd_conselho_uf_i:__ Quantidade de Conselho Estadual
+* __cadsuas_qtd_conselho_mun_i:__ Quantidade de Conselho Municipal
+* __cadsuas_qtd_cras_i:__ Quantidade de CRAS
+* __cadsuas_qtd_creas_i:__ Quantidade de CREAS
+* __cadsuas_qtd_creas_regional_i:__ Quantidade de CREAS Regional
+* __cadsuas_qtd_fundo_df_i:__ Quantidade de Fundo DF
+* __cadsuas_qtd_fundo_uf_i:__ Quantidade de Fundo Estadual
+* __cadsuas_qtd_fundo_mun_i:__ Quantidade de Fundo Municipal
+* __cadsuas_qtd_conselho_nacional_i:__ Quantidade de Conselho Nacional
+* __cadsuas_qtd_outras_redes_socio_assist_i:__ Quantidade de outras redes socio assistencial
+* __cadsuas_qtd_secretaria_nac_i:__ Quantidade de Secretaria Nacional
+* __cadsuas_qtd_secretaria_df_i:__ Quantidade de Secretaria DF
+* __cadsuas_qtd_secretaria_uf_i:__ Quantidade de Secretaria Estadual
+* __cadsuas_qtd_mun_i:__ Quantidade de Secretaria Municipal
+* __cadsuas_qtd_unidade_acolhimento_i:__ Quantidade de Unidade de Acolhimento
+* __cadsuas_qtd_fundo_nac_i:__ Quantidade de Fundo Nacional
+* __cadsuas_qtd_profissionais_distintos_i:__ Quantidade de Profissionais distintos
+* __cadsuas_qtd_profissionais_centro_convivencia_i:__ Quantidade de Profissionais em Centros de Convivência
+* __cadsuas_qtd_profissionais_centro_pop_i:__ Quantidade de Profissionais em Centro POP
+* __cadsuas_qtd_profissionais_centro_dia_similares_i:__ Quantidade de Profissionais em Centro Dia e Similares
+* __cadsuas_qtd_profissionais_conselho_df_i:__ Quantidade de Profissionais em Conselho DF
+* __cadsuas_qtd_profissionais_conselho_uf_i:__ Quantidade de Profissionais em Conselho Estadual
+* __cadsuas_qtd_profissionais_conselho_mun_i:__ Quantidade de Profissionais em Conselho Municipal
+* __cadsuas_qtd_profissionais_cras_i:__ Quantidade de Profissionais em CRAS
+* __cadsuas_qtd_profissionais_creas_i:__ Quantidade de Profissionais em CREAS
+* __cadsuas_qtd_profissionais_creas_regional_i:__ Quantidade de Profissionais em CREAS Regional
+* __cadsuas_qtd_profissionais_fundo_df_i:__ Quantidade de Profissionais em Fundo DF
+* __cadsuas_qtd_profissionais_fundo_uf_i:__ Quantidade de Profissionais em Fundo Estadual
+* __cadsuas_qtd_profissionais_fundo_mun_i:__ Quantidade de Profissionais em Fundo Municipal
+* __cadsuas_qtd_profissionais_conselho_nacional_i:__ Quantidade de Profissionais em Conselho Nacional
+* __cadsuas_qtd_profissionais_outras_redes_socio_assist_i:__ Quantidade de Profissionais em Outras redes socio assistencial
+* __cadsuas_qtd_profissionais_secretaria_nacional_i:__ Quantidade de Profissionais em Secretaria Nacional
+* __cadsuas_qtd_profissionais_secretaria_df_i:__ Quantidade de Profissionais em Secretaria DF
+* __cadsuas_qtd_profissionais_secretaria_uf_i:__ Quantidade de Profissionais em Secretaria Estadual
+* __cadsuas_qtd_profissionais_secretaria_mun_i:__ Quantidade de Profissionais em Secretaria Municipal
+* __cadsuas_qtd_profissionais_unidade_acolhimento_i:__ Quantidade de Profissionais em Unidade de Acolhimento
+* __cadsuas_qtd_profissionais_fundo_nacional_i:__ Quantidade de Profissionais em Fundo Nacional
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"SUAS,cadastro,cadsuas,mi social,misocial,socioassistencial";"40";"3";"1569"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"CNEAS – Cadastro Nacional de Entidades de Assistência Social";"O **CNEAS** é o sistema de Cadastro Nacional de Entidades de Assistência Social, uma ferramenta de gestão que armazena informações sobre as organizações e ofertas socioassistenciais com atuação no território nacional.   
+ 
+De responsabilidade da administração pública, este cadastro atesta que a OSC faz parte da Rede SUAS, bem como o caráter público de suas ofertas, possibilitando o acompanhamento do atendimento aos usuários na política Nacional de Assistência Social e a disponibilidade e distribuição dos serviços, programas e projetos em todo o Brasil.  
+ 
+Para as organizações da sociedade civil participar de parcerias com a Administração Pública é necessário possuir inscrição no Conselho Municipal de Assistência Social e CNEAS concluído e, para estarem aptas a receber emendas parlamentares, faz-se necessário, ainda, que o CNEAS seja atualizado a cada 02 anos.  
+
+Neste conjunto de dados temos as seguintes variáveis: 
+
+__Entidades - Cadastro Nacional de Entidades de Assistência Social - CNEAS__
+
+* __codigo_ibge:__ código ibge do município 
+* __anomes:__ ano e mês de referência 
+* __cneas_entidade_nome_municipio_s:__ Nome do Município 
+* __cneas_entidade_sigla_uf_s:__ UF 
+* __cneas_cod_entidade_s:__ Código da Entidade 
+* __cneas_entidade_numero_cnpj_s:__ CNPJ 
+* __cneas_entidade_razao_social_s:__ Nome Empresarial 
+* __cneas_entidade_nome_fantasia_s:__ Nome Fantasia 
+* __cneas_entidade_endereco_logradouro_s:__ Logradouro do Endereço 
+* __cneas_entidade_endereco_numero_s:__ Número do endereço 
+* __cneas_entidade_endereco_complemento_s:__ Complemento do endereço 
+* __cneas_entidade_endereco_bairro_s:__ Bairro 
+* __cneas_entidade_endereco_cep_s:__ CEP 
+* __cneas_entidade_situacao_cadastro_s:__ Situação do cadastro 
+* __cneas_entidade_dt_extracao_s:__ Data de extração 
+  
+__Ofertas - Cadastro Nacional de Entidades de Assistência Social - CNEAS__
+
+* __codigo_ibge:__ código ibge do município 
+* __anomes:__ ano e mês de referência 
+* __cneas_oferta_nome_municipio_s:__ Nome do Município 
+* __cneas_oferta_sigla_uf_s:__ UF 
+* __cneas_oferta_numero_cnpj_s:__ CNPJ  
+* __cneas_oferta_cod_servico_s:__ Código do Serviço 
+* __cneas_oferta_nome_servico_s:__ Nome do Serviço 
+* __cneas_oferta_cod_nivel_protecao_s:__ Código do nível de proteção 
+* __cneas_oferta_desc_nivel_protecao_s:__ Nível de Proteção 
+* __cneas_oferta_endereco_logradouro_s:__ Logradouro do Endereço 
+* __cneas_oferta_endereco_numero_s:__ Número do endereço 
+* __cneas_oferta_endereco_complemento_s:__ Complemento do Endereço 
+* __cneas_oferta_endereco_bairro_s:__ Bairro 
+* __cneas_oferta_endereco_cep_s:__ CEP 
+* __cneas_oferta_dt_extracao_s:__ Data de extração
+
+__Idioma:__
+Português (pt-BR) 
+  
+__Soluções utilizadas para abertura deste conjunto de dados:__ 
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis. 
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"Assistencia Social,CNEAS,MI Social,Ministério da Cidadania,mi social,misocial,vistada";"16";"1";"1542"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Cadastro Único - Famílias/Pessoas por faixas de renda per capita (Descontinuado)";"O Cadastro Único é um instrumento que identifica e caracteriza as famílias de baixa renda, permitindo que o governo conheça melhor a realidade socioeconômica dessa população. 
+
+Este conjunto de dados apresenta a quantidade de famílias em situação de pobreza e extrema pobreza, o total de famílias e pessoas cadastradas no Cadastro Único, assim como o município e o ano/mês de referência.
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __ibge:__ código ibge do município
+* __anomes:__ Ano/mês de referência do dado
+* __cadunico_tot_fam:__ total de famílias cadastradas
+* __cadunico_tot_pes:__ total de pessoas cadastradas
+* __cadunico_tot_fam_rpc_ate_meio_sm:__ total de famílias com renda per capita até meio salário mínimo
+* __cadunico_tot_pes_rpc_ate_meio_sm:__: total de pessoas com renda per capita até meio salário mínimo
+* __cadunico_tot_fam_pob:__ total de famílias em situação de pobreza
+* __cadunico_tot_pes_pob:__ total de pessoas em situação de pobreza
+* __cadunico_tot_fam_ext_pob:__ total de famílias em situação de extrema pobreza
+* __cadunico_tot_pes_ext_pob:__ total de pessoas em situação de extrema pobreza
+* __cadunico_tot_fam_pob_e_ext_pob:__ total de famílias em situação de pobreza e de extrema pobreza
+* __cadunico_tot_pes_pob_e_ext_pob:__  total de pessoas em situação de pobreza e de extrema pobreza
+
+**Elegibilidade ao Programa Bolsa Família:**  
+Considera famílias com renda familiar per capita mensal até a linha administrativa de entrada no Programa Bolsa Família, que caracteriza a situação de pobreza da família.  
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal até 140 reais  
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal até 154 reais  
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal até 170 reais  
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal até 178 reais  
+-Novembro de 2021: renda familiar per capita mensal até 200 reais  
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal até 210 reais  
+-De março de 2023 em diante: renda familiar per capita mensal até 218 reais  
+
+ **Baixa renda:**  
+Considera famílias com renda per capita mensal acima da linha de saída do Programa Bolsa Família até meio salário mínimo, linha que estabelece o público-alvo do Cadastro Único, conforme definição de baixa renda contida no Decreto nº 11.016, de 29 de março de 2022.  
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal de 140,01 reais até meio salário-mínimo  
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal de 154,01 reais até meio salário-mínimo  
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal de 170,01 reais até meio salário-mínimo  
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal de 178,01 reais até meio salário-mínimo  
+-Novembro de 2021: renda familiar per capita mensal de 200,01 reais até meio salário-mínimo  
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal de 210,01 reais até meio salário-mínimo  
+-De março de 2023 em diante: renda familiar per capita mensal de 218,01 reais até meio salário-mínimo  
+
+ **Renda per capita mensal acima de meio salário mínimo:**  
+Considera famílias acima do perfil de baixa renda, ou seja, com renda familiar per capita mensal maior que meio salário-mínimo, o que corresponde aos seguintes valores em cada ano:  
+2012: R$ 311,00  
+2013: R$ 339,00  
+2013: R$ 362,00  
+2014: R$ 394,00  
+2015: R$ 339,00  
+2016: R$ 440,00  
+2017: R$ 468,50  
+2018: R$ 477,00  
+2019: R$ 499,00  
+2020: R$ 522,50  
+2021: R$ 550,00  
+2022: R$ 606,00  
+2023 (janeiro a abril): R$ 651,00  
+2023 (a partir de maio): R$ 660,00  
+
+*O cojunto __Cadastro Único - Famílias/Pessoas por faixas de renda per capita__ foi __descontinuado__. Por favor consulte a sessão __Conjunto de Dados Similares__.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cad](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata";"59";"2";"5837"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Censo SUAS";"Como um dos principais instrumentos de Vigilância Socioassistencial, o Censo SUAS fornece dados e informações que possibilitam conhecer melhor a estrutura de funcionamento do SUAS, especialmente sobre demandas apresentadas, articulações com outras políticas setoriais, perfil dos recursos humanos e capacidades de ofertas da rede socioassistencial em âmbito nacional.
+
+Os dados do Censo SUAS contribuem para a transparência e a efetividade da política de Assistência Social ao serem utilizados na elaboração de diagnósticos socioterritoriais e na construção de indicadores para o monitoramento das ações realizadas no SUAS.
+
+__Idioma:__  
+Português (pt-BR)";"assistencia social,censo,snas,suas";"1";"2";"1354"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Certificação de Entidades Beneficentes de Assistência Social - CEBAS";"A Certificação de Entidades Beneficentes de Assistência Social  (CEBAS) é um dos documentos exigidos pela Receita Federal, para que a entidade sem fins lucrativos usufrua de isenções e contribuições sociais, tais como a parte patronal da contribuição previdenciária sobre a folha de pagamento; a Contribuição Social sobre o Lucro Líquido – CSLL; entre outras.
+
+A Certificação CEBAS também possibilita a entidade a fazer convênios e parcerias com o poder público. Para obter a Certificação, a entidade deve solicitar no [portal de serviços gov.br](https://www.gov.br/pt-br/servicos/certificar-se-como-entidade-beneficente-de-assistencia-social).
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+*  **codigo_ibge:** código ibge do município.
+* **anome_s:** ano e mês de referência.
+* **cebas_cnpj_entidade_s:** Número de identificação do Cadastro Nacional de Pessoa Jurídica (CNPJ).
+* **cebas_razao_social_entidade_s:** Nome da Entidade constante no CNPJ.
+* **cebas_status_certificacao_s:** Status da Certificação, podendo ser válida (possui requerimento de renovação protocolado tempestivamente, aguardando decisão de mérito) ou vigente (CEBAS deferido com data da validade da Certificação constante na portaria de deferimento publicada no Diário Oficial da União).
+*  **cebas_cod_status_certificacao_i**: Código do status da certificação, 1 - Válida, 2 - Vigente.
+*  **cebas_dt_inicio_certificacao_s**: Data de início da certificação.
+*  **cebas_dt_fim_certificacao_s**: Data fim da certificação.  
+*  **cebas_dt_extracao_dados_s**: Data da extração dos dados.  
+* **cebas_qtd_certif_status_valida_i**: Quantidade de Entidades com status de Certificação válida.
+* **cebas_qtd_certif_status_vigente_i**: Quantidade de Entidades com status de Certificação vigente.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"CEBAS,mds,mi social,misocial,visdata";"6";"1";"6814"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Conselho Nacional de Assistência Social (CNAS)";"O Conselho Nacional de Assistência Social – CNAS foi instituído pela Lei Orgânica da Assistência Social – LOAS (Lei 8742, de 07 de dezembro de 1993), como órgão superior de deliberação colegiada, vinculado à estrutura do órgão da Administração Pública Federal responsável pela coordenação da Política Nacional de Assistência Social, atualmente o Ministério da Cidadania.
+
+__Idioma:__  
+Português (pt-BR)";"CNAS,Conselho Nacional de Assistência Social";"7";"0";"197"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Coordenador Estadual Bolsa Família - 2018";"É responsável pela coordenação intersetorial e articulação para o acompanhamento das condicionalidades, além de promover capacitações e apoio técnico aos gestores municipais no processo de cadastramento das famílias de baixa renda no Cadastro Único. Apoia técnica e institucionalmente os municípios para a gestão do Programa e promove, em articulação com a União e os municípios, o acompanhamento do cumprimento de condicionalidades.
+Dados de Janeiro de 2018.
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/home/DS/NBF)
+
+__Idioma:__  
+Português (pt-BR)";"bolsa família";"1";"0";"165"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Equipamentos Públicos de Segurança Alimentar e Nutricional - 2019";"Equipamentos Públicos de Segurança Alimentar e Nutricional de 2019 que tiveram algum tipo de financiamento do Ministério.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __ibge:__ Código IBGE  
+* __uf:__ Sigla da Unidade Federativa  
+* __cidade:__ Nome do município
+* __tipo_equipamento:__ Tipo do equipamento  
+* __nome:__ Nome do equipamento  
+* __endereco :__ Endereço
+* __bairro :__ Bairro
+* __p_latitude :__ Latitude
+* __p_longitude :__ Longitude
+* __situacao :__ Situação do equipamento  
+* __orgao_gestor :__ Nome do Órgão Gestor  
+
+Onde:
+NSA = Não Se Aplica
+SI = Sem Informação
+
+Dados publicados nos formatos csv e json.  
+
+Fonte: Ministério da Cidadania, SEISP - Departamento de Estruturação de Equipamentos Públicos para Promoção da Alimentação Saudável Ano: 2019
+
+__Idioma:__  
+Português (pt-BR)";"Equipamentos Públicos,mds,segurança alimentar";"2";"1";"476"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Famílias inscritas no Cadastro Único";"O Cadastro Único é um instrumento que identifica e caracteriza as famílias de baixa renda, permitindo que o governo conheça melhor a realidade socioeconômica dessa população. 
+
+Este conjunto de dados apresenta a quantidade de famílias inscritas no Cadastro Único por município e  ano/mês de referência.
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __codigo_ibge:__ código ibge do município.
+* __anomes:__ Ano/mês de referência do dado.
+* __cadun_qtd_familias_cadastradas_i:__ Quantidade total de famílias inscritas no Cadastro Único.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cad](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata";"15";"7";"3602"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Famílias inscritas no Cadastro Único por faixa de renda per capita";"O **Cadastro Único** é um instrumento que identifica e caracteriza as famílias de baixa renda, permitindo que o governo conheça melhor a realidade socioeconômica dessa população. 
+
+Este conjunto de dados apresenta a quantidade de famílias por faixa de renda inscritas no Cadastro Único por município e  ano/mês de referência.
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __codigo_ibge:__ código ibge do município.
+* __anomes:__ Ano/mês de referência do dado.
+* __qtd_fam_ext_pob*:__ Quantidade de famílias em situação de extrema pobreza, segundo a faixa do Programa Bolsa Família, inscritas no Cadastro Único 
+* __qtd_fam_pob:__ Quantidade de famílias em situação de pobreza, segundo a faixa do Programa Bolsa Família, inscritas no Cadastro Único 
+* __qtd_fam_baixa_renda:__ Quantidade de famílias de baixa renda** inscritas no Cadastro Único 
+* __qtd_fam_acima_meio_sm:__ Quantidade de famílias com renda per capita mensal acima de meio salário-mínimo*** inscritas no Cadastro Único 
+
+*Faixa disponível até fevereiro/2023
+
+**Extrema Pobreza:**   
+Considera famílias com renda familiar per capita mensal até a metade da linha administrativa de elegibilidade ao Programa Bolsa Família.     
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal até 70 reais  
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal até 77 reais  
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal até 85 reais  
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal até 89 reais  
+-Novembro de 2021: renda familiar per capita mensal até 100 reais  
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal até 105 reais  
+-De março de 2023 em diante*: renda familiar per capita mensal até 218 reais  
+
+*A __Lei Nº 14.604__ do Novo Bolsa Família define apenas a faixa de pobreza, logo a partir de março de 2023 em diante não constará nos recursos de dados a faixa de extrema pobreza.
+
+**Pobreza:**  
+Até fevereiro/2023 considera famílias com renda familiar per capita mensal superior a renda familiar per capita da pobreza até a linha administrativa de elegibilidade ao Programa Bolsa Família. A partir de março de 2023, considera-se todas as famílias abaixo da linha administrativa de elegibilidade do Programa Bolsa Família. 
+  
+**Histórico**:   
+-Até abril de 2014: renda familiar per capita mensal entre 70 e 140 reais   
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal entre 77 e 154 reais   
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal entre 85 e 170 reais   
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal entre 89 e 178 reais   
+-Novembro de 2021: renda familiar per capita mensal entre 100 e 200 reais   
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal entre 105 e 210 reais   
+-De março de 2023 em diante: renda familiar per capita mensal até 218 reais   
+
+ **Baixa renda:**  
+Considera famílias com renda per capita mensal acima da linha de elegibilidade do Programa Bolsa Família até meio salário-mínimo, linha que estabelece o público-alvo do Cadastro Único, conforme definição de baixa renda contida no Decreto nº 11.016, de 29 de março de 2022.  
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal acima de 140 reais até meio salário-mínimo 
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal acima de 154 reais até meio salário-mínimo 
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal acima de 170 reais até meio salário-mínimo 
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal acima de 178 reais até meio salário-mínimo 
+-Novembro de 2021: renda familiar per capita mensal acima de  200 reais até meio salário-mínimo 
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal acima de 210 reais até meio salário-mínimo 
+-De março de 2023 em diante: renda familiar per capita mensal  acima de 218 reais até meio salário-mínimo 
+ 
+ **Renda per capita mensal acima de meio salário mínimo:**  
+Considera famílias acima do perfil de baixa renda, ou seja, com renda familiar per capita mensal maior que meio salário-mínimo, o que corresponde aos seguintes valores em cada ano:  
+2012: R$ 311,00  
+2013: R$ 339,00  
+2013: R$ 362,00  
+2014: R$ 394,00  
+2015: R$ 339,00  
+2016: R$ 440,00  
+2017: R$ 468,50  
+2018: R$ 477,00  
+2019: R$ 499,00  
+2020: R$ 522,50  
+2021: R$ 550,00  
+2022: R$ 606,00  
+2023 (janeiro a abril): R$ 651,00  
+2023 (a partir de maio): R$ 660,00  
+2024 (a partir de janeiro): R$ 706,00  
+2025 (a partir de janeiro): R$ 759,00
+2026 (a partir de janeiro): R$ 810,50 
+
+__Idioma:__
+Português (pt-BR)
+ 
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cadastro Único](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata";"16";"6";"2433"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Famílias por faixa de renda com cadastro atualizado no Cadastro Único";"O **Cadastro Único** é um instrumento que identifica e caracteriza as famílias de baixa renda, permitindo que o governo conheça melhor a realidade socioeconômica dessa população. 
+
+Este conjunto de dados apresenta a quantidade de famílias por faixa de renda com cadastro atualizado no Cadastro Único por município e ano/mês de referência.
+
+As informações constantes do Cadastro Único devem ser atualizadas ou revalidadas pela família a cada dois anos, contados da data de inclusão ou da última atualização ou revalidação, na forma estabelecida em ato do Ministro de Estado da Cidadania ([Decreto Nº 11.016/2022, Art. 12](https://www.planalto.gov.br/ccivil_03/_Ato2019-2022/2022/Decreto/D11016.htm)).
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __codigo_ibge:__ código ibge do município.
+* __anomes:__ Ano/mês de referência do dado.
+* __cadun_qtd_familias_atualizadas_i:__ Quantidade total de famílias com cadastro atualizado
+* __cadun_qtd_familias_atualizadas_pobreza_pbf_i:__ Quantidade de famílias em situação de pobreza, segundo a faixa do Programa Bolsa Família*, com cadastro atualizado
+* __cadun_qtd_familias_atualizadas_baixa_renda_i:__ Quantidade de famílias de baixa renda** com cadastro atualizado
+* __cadun_qtd_familias_atualizadas_rfpc_ate_meio_sm_i:__ Quantidade de famílias com renda per capita mensal até meio salário mínimo (Pobreza + Baixa renda) com cadastro atualizado
+* __cadun_qtd_familias_atualizadas_rfpc_acima_meio_sm_i:__ Quantidade de famílias com renda per capita mensal maior que meio salário-mínimo*** com cadastro atualizado
+* __cadun_qtd_familias_atualizadas_renda_zero_i:__ Quantidade de famílias com renda zero com cadastro atualizado
+* __cadun_taxa_atualizacao_cadastral_d:__ Taxa geral de atualização cadastral
+* __cadun_taxa_atualizacao_cadastral_rfpc_ate_meio_sm_d:__ Taxa de atualização cadastral das famílias com renda per capita mensal até meio salário mínimo (Pobreza + Baixa renda)
+
+
+**Elegibilidade ao Programa Bolsa Família:**  
+Considera famílias com renda familiar per capita mensal até a linha administrativa de entrada no Programa Bolsa Família, que caracteriza a situação de pobreza da família.  
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal até 140 reais  
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal até 154 reais  
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal até 170 reais  
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal até 178 reais  
+-Novembro de 2021: renda familiar per capita mensal até 200 reais  
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal até 210 reais  
+-De março de 2023 em diante: renda familiar per capita mensal até 218 reais  
+
+ **Baixa renda:**  
+Considera famílias com renda per capita mensal acima da linha de saída do Programa Bolsa Família até meio salário mínimo, linha que estabelece o público-alvo do Cadastro Único, conforme definição de baixa renda contida no Decreto nº 11.016, de 29 de março de 2022.  
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal de 140,01 reais até meio salário-mínimo  
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal de 154,01 reais até meio salário-mínimo  
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal de 170,01 reais até meio salário-mínimo  
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal de 178,01 reais até meio salário-mínimo  
+-Novembro de 2021: renda familiar per capita mensal de 200,01 reais até meio salário-mínimo  
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal de 210,01 reais até meio salário-mínimo  
+-De março de 2023 em diante: renda familiar per capita mensal de 218,01 reais até meio salário-mínimo  
+
+ **Renda per capita mensal acima de meio salário mínimo:**  
+Considera famílias acima do perfil de baixa renda, ou seja, com renda familiar per capita mensal maior que meio salário-mínimo, o que corresponde aos seguintes valores em cada ano:  
+2012: R$ 311,00  
+2013: R$ 339,00  
+2013: R$ 362,00  
+2014: R$ 394,00  
+2015: R$ 339,00  
+2016: R$ 440,00  
+2017: R$ 468,50  
+2018: R$ 477,00  
+2019: R$ 499,00  
+2020: R$ 522,50  
+2021: R$ 550,00  
+2022: R$ 606,00  
+2023 (janeiro a abril): R$ 651,00  
+2023 (a partir de maio): R$ 660,00  
+2024 (a partir de janeiro): R$ 706,00    
+2025 (a partir de janeiro): R$ 759,00 
+2026 (a partir de janeiro): R$ 810,50
+
+__Idioma:__
+Português (pt-BR)       
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cad](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata";"12";"5";"1755"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Gestor Municipal Bolsa Família - 2018";"Profissional que responde primeiramente pela gestão do Bolsa Família na localidade. É a pessoa de referencia para o MDS sobre os temas relacionados à gestão descentralizada do PBF no âmbito municipal ou no DF, e responsável por promover a articulação necessária para o bom andamento das ações intergovernamentais. Dados de Janeiro de 2018.
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/home/DS/NBF)
+
+__Idioma:__  
+Português (pt-BR)";"bolsa família";"1";"0";"160"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Microdados amostrais do Cadastro Único";"A publicação dos dados, regulamentada pela Portaria MDS nº 192/2017, é uma parceria entre a Secretaria de Avaliação e Gestão da Informação (SAGI) e a Secretaria Nacional de Renda de Cidadania (SENARC), para fomentar pesquisas na comunidade acadêmica nacional e internacional sobre as políticas de desenvolvimento social.
+
+Estes dados estão em formato (.CSV), com 30 variáveis desidentificadas referentes a famílias e 34 referentes a pessoas.
+
+Todas as informações estão disponíveis em:
+https://aplicacoes.mds.gov.br/sagi/portal/index.php?grupo=212
+
+Dicionário de variáveis em Português e Inglês no site da SAGI:
+https://aplicacoes.mds.gov.br/sagi/portal/index.php?grupo=212
+
+Plano amostral da disponibilização de microdados do Cadastro Único:
+https://aplicacoes.mds.gov.br/sagirmps/noticias/arquivos/files/Plano_amostral_microdados_cadastro_unico.pdf
+
+Principais regras de gestão do Bolsa Família e do Cadastro Único: https://aplicacoes.mds.gov.br/sagi/portal/index.php?grupo=216
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cadastro Único](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)
+
+__Idioma:__  
+Português (pt-BR)";"Cadastro Único,amostra,bolsa familia,desidentificada";"9";"0";"2308"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Pessoas inscritas no Cadastro Único";"O Cadastro Único é um instrumento que identifica e caracteriza as famílias de baixa renda, permitindo que o governo conheça melhor a realidade socioeconômica dessa população. 
+
+Este conjunto de dados apresenta a quantidade de pessoas inscritas no Cadastro Único por município e  ano/mês de referência.
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __codigo_ibge:__ código ibge do município.
+* __anomes:__ Ano/mês de referência do dado.
+* __cadun_qtd_pessoas_cadastradas_i:__ Quantidade total de pessoas inscritas no Cadastro Único.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cad](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"MISocial,cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata";"15";"2";"3367"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Pessoas inscritas no Cadastro Único por faixa de renda per capita";"O **Cadastro Único** é um instrumento que identifica e caracteriza as famílias de baixa renda, permitindo que o governo conheça melhor a realidade socioeconômica dessa população. 
+
+Este conjunto de dados apresenta a quantidade de pessoas por faixa de renda inscritas no Cadastro Único por município e  ano/mês de referência.
+
+Neste conjunto de dados temos as seguintes variáveis:
+
+* __codigo_ibge:__ código ibge do município.
+* __anomes:__ Ano/mês de referência do dado.
+* __qtd_pes_ext_pob*:__ Quantidade de pessoas inscritas no Cadastro Único em famílias em situação de extrema pobreza, segundo a faixa do Programa Bolsa Família
+* __qtd_pes_pob:__ Quantidade de pessoas inscritas no Cadastro Único em famílias em situação de pobreza, segundo a faixa do Programa Bolsa Família
+* __qtd_pes_baixa_renda:__ Quantidade de pessoas inscritas no Cadastro Único em famílias de baixa renda
+* __qtd_fam_acima_meio_sm:__ Quantidade de pessoas inscritas no Cadastro Único em famílias com renda per capita mensal acima de meio salário mínimo
+
+*Faixa disponível até fevereiro/2023
+
+**Extrema Pobreza:**   
+Considera famílias com renda familiar per capita mensal até a metade da linha administrativa de elegibilidade ao Programa Bolsa Família.     
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal até 70 reais  
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal até 77 reais  
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal até 85 reais  
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal até 89 reais  
+-Novembro de 2021: renda familiar per capita mensal até 100 reais  
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal até 105 reais  
+-De março de 2023 em diante*: renda familiar per capita mensal até 218 reais  
+
+*A __Lei Nº 14.604__ do Novo Bolsa Família define apenas a faixa de pobreza, logo a partir de março de 2023 em diante não constará nos recursos de dados a faixa de extrema pobreza.
+
+**Pobreza:**  
+Até fevereiro/2023 considera famílias com renda familiar per capita mensal superior a renda familiar per capita da pobreza até a linha administrativa de elegibilidade ao Programa Bolsa Família. A partir de março de 2023, considera-se todas as famílias abaixo da linha administrativa de elegibilidade do Programa Bolsa Família. 
+  
+**Histórico**:   
+-Até abril de 2014: renda familiar per capita mensal entre 70 e 140 reais   
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal entre 77 e 154 reais   
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal entre 85 e 170 reais   
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal entre 89 e 178 reais   
+-Novembro de 2021: renda familiar per capita mensal entre 100 e 200 reais   
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal entre 105 e 210 reais   
+-De março de 2023 em diante: renda familiar per capita mensal até 218 reais   
+
+ **Baixa renda:**  
+Considera famílias com renda per capita mensal acima da linha de elegibilidade do Programa Bolsa Família até meio salário-mínimo, linha que estabelece o público-alvo do Cadastro Único, conforme definição de baixa renda contida no Decreto nº 11.016, de 29 de março de 2022.  
+
+**Histórico**:  
+-Até abril de 2014: renda familiar per capita mensal acima de 140 reais até meio salário-mínimo 
+-De maio de 2014 a junho de 2016: renda familiar per capita mensal acima de 154 reais até meio salário-mínimo 
+-De julho de 2016 a maio de 2018: renda familiar per capita mensal acima de 170 reais até meio salário-mínimo 
+-De junho de 2018 a outubro de 2021: renda familiar per capita mensal acima de 178 reais até meio salário-mínimo 
+-Novembro de 2021: renda familiar per capita mensal acima de  200 reais até meio salário-mínimo 
+-De dezembro de 2021 a fevereiro de 2023: renda familiar per capita mensal acima de 210 reais até meio salário-mínimo 
+-De março de 2023 em diante: renda familiar per capita mensal  acima de 218 reais até meio salário-mínimo 
+ 
+ **Renda per capita mensal acima de meio salário mínimo:**  
+Considera famílias acima do perfil de baixa renda, ou seja, com renda familiar per capita mensal maior que meio salário-mínimo, o que corresponde aos seguintes valores em cada ano:  
+2012: R$ 311,00  
+2013: R$ 339,00  
+2013: R$ 362,00  
+2014: R$ 394,00  
+2015: R$ 339,00  
+2016: R$ 440,00  
+2017: R$ 468,50  
+2018: R$ 477,00  
+2019: R$ 499,00  
+2020: R$ 522,50  
+2021: R$ 550,00  
+2022: R$ 606,00  
+2023 (janeiro a abril): R$ 651,00  
+2023 (a partir de maio): R$ 660,00  
+2024 (a partir de janeiro): R$ 706,00  
+2025 (a partir de janeiro): R$ 759,00  
+2026 (a partir de Janeiro): R$ 810,50
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cad](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata";"16";"5";"2948"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Plano Progredir (Descontinuado)";"O Progredir é um plano de ações do Governo Federal para gerar emprego, renda e promover a construção da autonomia das pessoas inscritas no CADASTRO ÚNICO para programas Sociais do Governo Federal.
+
+O Progredir possui um aplicativo de internet para as pessoas inscritas no CADUNICO, que conta com cursos de qualificação profissional, vagas de emprego, uma área para elaboração de currículo, e a possibilidade de acessar microcrédito para empreender. Todos ofertados por parceiros (empresas ou entes públicos) em sua região de forma gratuita.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* **codigo_ibge:** Código IBGE do município do cidadão cadastrado no Portal Progredir.
+* **anome_s:** Ano e mês em que o cidadão realizou seu cadastro no Portal Progredir.
+* **qtd_pessoas_inscritas_progredir_i:** Cadastros realizados no Portal Progredir - Quantidade de novos cadastros realizados por mês no Portal Progredir.
+* **progredir_qtd_usuarios_ativos_cadastrados_i:** Usuários ativos no Portal Progredir - Quantidade de cidadãos que estão com seus cadastros ativos no Portal Progredir no mês de referência. (Dados disponíveis a partir de 11/2022).
+
+*O cojunto Plano Progredir foi descontinuado. Por favor consulte a sessão Conjunto de Dados Similares.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"cadunico,emprego,mi social,misocial,progredir,qualificação profissional,visdata";"15";"0";"458"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Postos de Cadastramento do Cadastro Único";"Postos do Cadastro Único são locais, casas, prédios ou qualquer unidade que são utilizados com a finalidade de realizar a inclusão ou atualização cadastral das famílias no Cadastro Único e os procedimentos afins de gestão e operacionalização do Cadastro Único e do Programa Bolsa Família. Incluem-se neste rol:
+
+- Postos que executam exclusivamente tais atividades;
+
+-  Postos alocados em unidades de outras políticas públicas ou outras unidades
+administrativas, como secretaria de habitação e de desenvolvimento rural,
+prefeitura, entre outras;
+
+- Espaços alocados dentro do órgão gestor da Assistência Social;
+
+- Postos inseridos em serviços integrados ao cidadão (Na Hora, Vapt Vupt,
+Poupa Tempo etc.)
+
+- Postos inseridos em conselhos de direitos (Conselho Municipal de Assistência
+Social, Conselho Tutelar ou outro conselho municipal)
+
+Referência: Censo SUAS 2020
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Cadastro Único](https://wiki-sagi.cidadania.gov.br/home/DS/Cad)";"cadastramento,cadastro unico,mi social,misocial,postos,rede,socioassistencial,visdata";"1";"1";"334"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Programa Cisternas";"O Programa Nacional de Apoio à Captação de Água de Chuva e outras Tecnologias Sociais (Programa Cisternas) é financiado pelo Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS). Foi instituído pela Lei Nº 12.873/2013 e regulamentado pelo Decreto N° 8.038/2013). Tem como objetivo a promoção do acesso à água para o consumo humano e para a produção de alimentos por meio da implementação de tecnologias sociais simples e de baixo custo.
+
+O público do programa são famílias rurais de baixa renda atingidas pela seca ou falta regular de água, com prioridade para povos e comunidades tradicionais. Para participarem, as famílias devem necessariamente estar inscritas no Cadastro Único para Programas Sociais do Governo Federal.
+
+**Nesse conjunto de dados temos as seguintes variáveis:**
+
+* __codigo_ibge: __ código ibge do município
+* __anomes: __ ano e mês de referência
+* __qtd_cisternas_entregues_consumo: __ quantidade de cisternas familiares de água para consumo entregues pelo MDS (acumulado)
+* __qtd_cisternas_entregues_producao: __ quantidade de cisternas familiares de água para produção entregues pelo MDS (acumulado)
+* __qtd_cisternas_entregues_escolar: : __ quantidade de cisternas escolares entregues pelo MDS (acumulado)
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Programa Cisternas](https://wiki-sagi.cidadania.gov.br/home/DS/PC)";"MI Social,cisternas,famílias rurais,mi social,programas sociais,seca,água";"23";"4";"1951"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Programa Criança Feliz";"O **Programa Criança Feliz** é uma ação do Governo Federal, instituído por meio do decreto nº 8.869/2016,  de caráter intersetorial, com a finalidade de promover o desenvolvimento integral das crianças na primeira infância, considerando sua família e seu contexto de vida. O Programa se desenvolve por meio de visitas domiciliares que buscam envolver ações de saúde, educação, assistência social, cultura e direitos humanos.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __codigo_ibge:__ código ibge do município
+* __anomes:__ ano e mês de referência
+* __qtd_criancas_visitadas_pcf:__ quantidade de crianças visitadas
+* __visitas_realizadas_criancas_pcf:__ total de visitas realizadas à crianças
+* __qtd_gestantes_visitadas_pcf:__ quantidade de gestantes visitadas
+* __visitas_realizadas_gestantes_pcf:__ total de visitas realizadas à gestantes
+* __total_pessoas_visitadas_pcf:__ total de pessoas visitadas
+* __visitas_realizadas_gestantes_pcf:__ total de visitas realizadas à gestantes
+* __municipios_elegiveis_pcf:__ municípios elegíveis
+* __municipios_adesao_pcf:__ adesão de municípios
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+Painel de Análise dos Dados: http://aplicacoes.mds.gov.br/sagi-paineis/analise_dados_abertos/";"Direitos Humanos,assistência social,criança feliz,família,infância,mi social,misocial,primeira infância,visdata";"41";"1";"1521"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Programa Fomento Rural";"O Programa de Fomento às Atividades Produtivas Rurais combina duas ações: o acompanhamento social e produtivo e a transferência direta de recursos financeiros não-reembolsáveis às famílias em situação de pobreza, para investimento em projetos produtivos.
+
+O presente conjunto de dados informa a quantidade de famílias que foram beneficiadas pelo Programa Fomento Rural, ano a ano. A quantificação considera o número total de famílias para as quais foi disponibilizada a primeira parcela do Programa.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+Variáveis presentes nos recursos:
+
+Famílias atendidas pelo Fomento Rural (acumulado):  
+* __codigo_ibge__: Código IBGE do município da família beneficiária.
+* __anomes_s__: Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família.
+* __formento_qtd_familias_beneficiarias_i__: Famílias beneficiárias do Programa Fomento Rural (ACUMULADO).
+
+Famílias atendidas pelo Programa Fomento Rural, por Grupo Populacional Tradicional e Específico (GPTE):  
+* __codigo_ibge__: Código IBGE do município da família beneficiária.
+* __anomes_s__: Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família.
+* __formento_qtd_fam_benef_indinegas_i__: Nº de famílias indígenas beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_quilombolas_i__: Nº de famílias quilombolas beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_ciganas_i__: Nº de famílias ciganas beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_comun_terreiro_i__: Nº de famílias pertencentes a comunidades de terreiro beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_extrativistas_i__: Nº de famílias extrativistas beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_pescadores_artesanais_i__: Nº de famílias de pescadores artesanais beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_ribeirinhas_i__: Nº de famílias ribeirinhas beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_agrilcultores_familiares_i__: Nº de famílias de agricultores familiares beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_assentados_ref_agraria_i__: Nº de famílias assentadas da Reforma Agrária beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_acampados_rurais_i__: Nº de famílias acampadas rurais beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_credito_fundiario_i__: Nº de famílias atendidas pelo Programa Nacional de Crédito Fundiário beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_atingidas_empr_infra_i__: Nº de famílias atingidas por empreendimentos de infraestrutura beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_presos_sist_carcerario_i__: Nº de famílias de presos do sistema carcerário beneficiárias do Programa Fomento Rural
+* __formento_qtd_fam_benef_catadores_material_reciclado_i__: Nº de famílias de catadores de material reciclável beneficiárias do Programa Fomento Rural
+* __formento_qtd_total_familias_benef_i__: Nº total de famílias beneficiárias do Programa Fomento Rural
+
+Famílias atendidas pelo Programa Fomento Rural, por sexo do responsável familiar:  
+* __codigo_ibge__: Código IBGE do município da família beneficiária.
+* __anomes_s__: Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família.
+* __formento_qtd_rf_sexo_feminino_i__: Nº de mulheres beneficiárias do Programa Fomento Rural
+* __formento_qtd_rf_sexo_masculino_i__: Nº de homens beneficiários do Programa Fomento Rural
+* __formento_qtd_rf_sem_info_sexo_i__: Nº de beneficiários do Programa Fomento Rural sem informação de sexo
+* __formento_qtd_total_rf_i__: Nº total de famílias beneficiárias do Programa Fomento Rural
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Fomento Rural](https://wiki-sagi.cidadania.gov.br/home/DS/PFR)";"Desenvolvimento Social,fomento rural,inclusão social,mds,mi social,misocial,visdata";"90";"3";"2939"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Programa de Aquisição de Alimentos (PAA)";"O Programa de Aquisição de Alimentos (PAA), criado pelo art. 19 da Lei nº 10.696, de 02 de julho de 2003, possui duas finalidades básicas: promover o acesso à alimentação e incentivar a agricultura familiar. 
+
+Para o alcance desses dois objetivos, o programa compra alimentos produzidos pela agricultura familiar, com dispensa de licitação, e os destina às pessoas em situação de insegurança alimentar e nutricional e àquelas atendidas pela rede socioassistencial, pelos equipamentos públicos de segurança alimentar e nutricional e pela rede pública e filantrópica de ensino.
+
+O PAA também contribui para a constituição de estoques públicos de alimentos produzidos por agricultores familiares e para a formação de estoques pelas organizações da agricultura familiar. Além disso, o programa promove o abastecimento alimentar por meio de compras governamentais de alimentos; fortalece circuitos locais e regionais e redes de comercialização; valoriza a biodiversidade e a produção orgânica e agroecológica de alimentos; incentiva hábitos alimentares saudáveis e estimula o cooperativismo e o associativismo.
+
+O orçamento do PAA é composto por recursos do Ministério do Desenvolvimento, Assistência Social, Família e Combate à Fome (MDS).
+
+A execução do programa pode ser feita por meio de cinco modalidades: Compra com Doação Simultânea, Compra Direta, Apoio à Formação de Estoques, PAA-Leite e Compra Institucional. A gestão do Programa é realizada pelo MDS e a execução local é de responsabilidade dos estados, municípios, do Distrito Federal e da Companhia Nacional de Abastecimento (Conab).
+
+O PAA foi instituído pelo art. 19 da Lei nº 10.696, de 02 de julho de 2003, no âmbito do Programa Fome Zero. Desde a sua criação, a legislação do PAA foi modificada para atender as prioridades de cada época, neste momento, vigora a Lei 14.628, de 20 de julho de 2023, regulamentada pelo Decreto n° 11.802, de 28 de novembro de 2023.
+
+**Nesse conjunto de dados temos as seguintes variáveis:**
+* __codigo_ibge:__ Código IBGE do município
+* __anomes_s:__ Ano e mês de referência
+* __agricultores_fornec_paa_i:__ Agricultores familiares fornecedores do PAA
+* __recur_pagos_agricul_paa_f:__ Recursos financeiros pagos aos agricultores familiares
+* __paa_qtd_agricul_familiar_sexo_masculino_i:__ Agricultores familiares - sexo masculino
+* __paa_qtd_agricul_familiar_sexo_feminino_i:__ Agricultores familiares - sexo feminino
+* __paa_qtd_agricul_familiar_sem_info_sexo_i:__ Agricultores familiares - sem informação de sexo
+* __paa_qtd_agricul_familiar_modal_compra_doacao_simul_i:__ Agricultores familiares - compra com doação simultânea
+* __paa_qtd_agricul_familiar_modal_incentivo_leite_i:__ Agricultores familiares - incentivo a produção e consumo de leite
+* __paa_qtd_agricul_familiar_modal_compra_direta_i:__ Agricultores familiares - compra direta
+* __paa_qtd_agricul_familiar_modal_formacao_estoque_i:__ Agricultores familiares - apoio a formação de estoques
+* __paa_qtd_agricul_familiar_modal_aquisicao_sementes_i:__ Agricultores familiares - aquisição de sementes
+* __paa_qtd_agricul_familiar_exec_compra_doacao_simul_i:__ Agricultores familiares fornecedores do PAA
+* __paa_vlr_pago_exec_compra_doacao_simul_d:__ Recursos financeiros pagos aos agricultores familiares
+* __paa_qtd_alim_adquiridos_exec_compra_doacao_simul_d:__ Quantidade de quilos de alimentos adquiridos
+* __paa_qtd_agricul_familiar_exec_incentivo_leite_i:__ Agricultores familiares fornecedores do PAA
+* __paa_vlr_pago_exec_incentivo_leite_d:__ Recursos financeiros pagos aos agricultores familiares
+* __paa_qtd_alim_adquiridos_exec_incentivo_leite_i:__ Quantidade de litros de leite adquiridos
+* __Código IBGE:__ Código IBGE da unidade executora (município, estado ou Distrito Federal) 
+* __UF:__ Sigla do estado da unidade executora (município, estado ou Distrito Federal)  
+* __Estado/Município:__  Nome do estado ou município da unidade executora 
+* __Tipo adesão:__  Estadual ou municipal 
+* __Ano da pactuação:__  Ano da pactuação dos recursos financeiros
+* __Nº do plano operacional:__  Número do Plano Operacional
+* __Vigência:__  Data de encerramento do Plano Operacional   
+* __Valor pactuado:__  Recursos financeiros pactuados no âmbito do Plano Operacional
+* __Valor pago:__  Recursos financeiros pagos
+* __Valor não executado:__  Recursos financeiros não executados
+* __% de Execução:__  (Valor pago / Valor pactuado) x 100%    
+* __Origem do orçamento:__  Indica se a fonte do orçamento aplicado no Plano Operacional é recurso ordinário do MDS, recurso de crédito extraordinário ou emenda parlamentar
+* __Status:__  Indica se os recursos estão liberados, bloqueados ou cancelados
+* __Público atendido:__  Indica se o púbico atendido com a venda e/ou doação dos alimentos adquiridos pelo PAA é amplo, conforme legislação vigente, ou específico (indígenas, quilombolas, cozinhas solidárias, etc)
+* __Data de referência:__  Mês da folha de pagamento dos agricultores familiares do PAA via Termo de Adesão
+* __paa_indicador_adesao_municipio_i:__ Municípios com adesão ao programa de aquisição de alimentos
+* __sigla_uf:__ Uf do município aderido
+* __municipio:__ Nome do município aderido
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Programa de Aquisição de Alimentos](https://wiki-sagi.cidadania.gov.br/home/DS/PAA)";"Compra com doação simultânea,PAA,Pagamentos,Programa de Aquisição de Alimentos,Termo de Adesão,agricultura familiar,alimentação,alimentos,execução financeira,mi social,msocial,visdata";"28";"2";"6693"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Prontuário Eletrônico do SUAS";"O Prontuário Eletrônico é uma ferramenta que auxilia o trabalho dos profissionais dos CRAS, CREAS e Unidades de Acolhimento para Crianças e Adolescentes no registro dos atendimentos realizados às famílias e indivíduos, e que permite qualificar o atendimento social e analisar de forma sistematizada as informações sobre o território e a população atendida.
+
+Sua utilização permite manter um histórico dos atendimentos, agilizando assim o trabalho dos profissionais e facilitando a vida dos usuários do SUAS.
+
+###Definição de atendimento e acompanhamento:###
+
+**Atendimento**: procedimento, ato ou ação realizada por técnicos de nível médio ou superior com os usuários/beneficiários do serviço/equipamento. Exemplos: acolhida; escuta e prestação de orientações; encaminhamento para a rede socioassistencial ou para outras políticas públicas; cadastramento ou atualização cadastral do CadÚnico; visitas domiciliares, e etc.  
+
+**Acompanhamento familiar**: Processo continuado e planejado de intervenções com uma família/indivíduo, para atingir objetivos definidos de enfrentamento e mitigação das vulnerabilidades, riscos e situações de violência e violação de direitos vivenciados. O acompanhamento é materializado pelo planejamento e pelo conjunto de atendimentos sistemáticos.  
+
+###Variáveis presentes no conjunto de dados:###
+**- codigo_ibge:** Código IBGE do município.  
+**- municipio:** Nome do Município.  
+**- sigla_uf:** Sigla da Unidade Federativa.  
+**- anomes_s:** Ano e Mês do atendimento/acompanhamento.  
+**- pront_suas_qtd_pessoas_atendidas_i:** Quantidade de pessoas atendidas.  
+**- pront_suas_qtd_atendimentos_i:** Quantidade de atendimentos.  
+**- pront_suas_qtd_pessoas_acompanhadas_i:** Quantidade de pessoas acompanhadas.  
+**- pront_suas_qtd_acompanhamentos_i:** Quantidade de acompanhamentos.  
+**- pront_suas_data_extracao_dt:** Data da extração do dado.  
+
+É fornecida a data de extração pois pode ocorrer o registro de atendimentos e acompanhamentos retroativamente.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"Assistência Social,Ministério da Cidadania,SNAS,SUAS,mi social,misocial,visdata";"2";"1";"405"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Registro Mensal de Atendimentos - RMA";"O Registro Mensal de Atendimentos (RMA) é um sistema onde são registradas mensalmente as informações relativas aos serviços ofertados e o volume de atendimentos nos Centros de Referência da Assistência Social (CRAS), Centros de Referência Especializados de Assistência Social (CREAS) e Centro de Referência Especializado para População em Situação de Rua (Centros POP).
+
+Seu principal objetivo é uniformizar essas informações e, dessa forma, proporcionar dados qualificados que contribuam para o desenvolvimento do Sistema Único de Assistência Social (SUAS), conforme as determinações das Resoluções da Comissão Intergestores Tripartite (CIT) n° 4/2011 e n° 20/2013.
+
+__Idioma:__  
+Português (pt-BR)";"RMA,Registro Mensal de Atendimentos,SNAS,Vigilânia Social,assistência social";"21";"1";"2028"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SICON - Sistema de Condicionalidades de Educação";"O Sistema de Condicionalidades (SICON) é uma ferramenta de apoio à gestão das condicionalidades do Programa Bolsa Família (PBF), promovendo a intersetorialidade das políticas de saúde, educação e assistência social, por meio da integração e consolidação das informações de frequência escolar dos beneficiários de 4 a 17 anos, acompanhamento do calendário de vacinação e do peso e altura das crianças de até 6 anos e, ainda, da identificação das gestantes e do seu acompanhamento pré-natal.
+
+Além dessas informações que são provenientes dos sistemas específicos desenvolvidos e gerenciados pelos Ministérios da Educação e da Saúde, se reúnem ainda no SICON, as informações sobre acompanhamento familiar prestado no âmbito do Sistema Único de Assistência Social e os recursos online nas situações em que houve repercussão por não cumprimento de alguma condicionalidade.
+
+As condicionalidades são uma das dimensões do Programa Bolsa Família e se constituem como estratégia de promoção do acesso dos beneficiários aos serviços básicos de educação e saúde  e, dessa forma, contribuir para quebrar o ciclo intergeracional da pobreza.
+
+**Neste conjunto de dados temos as seguintes variáveis, por faixa etária e por município, referentes a condicionalidades na área de Educação:** 
+
+**Variáveis do Programa Bolsa Família (PBF)  - A partir de MAR/2023**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __sicon_qtde_benef_perfil_educacao_4_5_anos_apartir_2023_l__:  Total de beneficiários com perfil da condicionalidade de Educação (4 a 5 anos)
+* __sicon_qtde_benef_acomp_educacao_4_5_anos_apartir_2023_l__: Beneficiários acompanhados na Educação (4 a 5 anos)
+* __sicon_perc_benef_acomp_educacao_4_5_anos_apartir_2023_d__: Percentual de beneficiários acompanhados pela educação  (4 a 5 anos)
+* __sicon_qtde_acomp_freq_acima_4_5_anos_apartir_2023_l__: Beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%)
+* __sicon_perc_acomp_freq_acima_4_5_anos_apartir_2023_d__: Percentual de beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%)
+* __sicon_qtde_benef_sem_info_freq_4_5_anos_apartir_2023_l__: Total de beneficiários sem informação de frequência escolar (4 a 5 anos)
+* __sicon_perc_benef_sem_info_freq_4_5_anos_apartir_2023_d__: Beneficiários sem informação de frequência escolar (4 a 5 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_4_5_anos_apartir_2023_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 5 anos)
+* __sicon_qtde_benef_nao_localizados_4_5_anos_apartir_2023_l__:  Beneficiários não localizados no acompanhamento pela educação (4 a 5 anos)
+* __sicon_perc_benef_nao_localizados_4_5_anos_apartir_2023_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 5 anos)
+* __sicon_qtde_benef_perfil_educacao_6_15_anos_apartir_2023_l__:  Total de beneficiários com perfil da condicionalidade de Educação (6 a 15 anos)
+* __sicon_qtde_benef_acomp_educacao_6_15_anos_apartir_2023_l__: Beneficiários acompanhados na Educação  (6 a 15 anos)
+* __sicon_perc_benef_acomp_educacao_6_15_anos_apartir_2023_d__: Percentual de beneficiários acompanhados pela educação (6 a 15 anos)
+* __sicon_qtde_acomp_freq_acima_6_15_anos_apartir_2023_l__: Beneficiários acompanhados com frequência acima da exigida ( 6 a 15 anos - 75%)
+* __sicon_perc_acomp_freq_acima_6_15_anos_apartir_2023_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (6 a 15 anos - 75%)
+* __sicon_qtde_benef_sem_info_freq_6_15_anos_apartir_2023_l__: Beneficiários sem informação de frequência escolar (6 a 15 anos)
+* __sicon_perc_benef_sem_info_freq_6_15_anos_apartir_2023_d__: Percentual de beneficiários sem informação de frequência escolar (6 a 15 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_6_15_anos_apartir_2023_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (6 a 15 anos)
+* __sicon_qtde_benef_nao_localizados_6_15_anos_apartir_2023_l__:  Beneficiários não localizados no acompanhamento pela educação (6 a 15 anos)
+* __sicon_perc_benef_nao_localizados_6_15_anos_apartir_2023_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (6 a 15 anos)
+* __sicon_qtde_benef_perfil_educacao_16_17_anos_apartir_2023_l__: Total de beneficiários com perfil educação (16 e 17 anos) - BCA
+* __sicon_qtde_benef_acomp_educacao_16_17_anos_apartir_2023_l__: Beneficiários acompanhados na Educação (16 e 17 anos) - BCA
+* __sicon_perc_benef_acomp_educacao_16_17_anos_apartir_2023_d__: Percentual de beneficiários acompanhados pela educação (16 e 17 anos) - BCA
+* __sicon_qtde_acomp_freq_acima_16_17_anos_apartir_2023_l__: Beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA
+* __sicon_perc_acomp_freq_acima_16_17_anos_apartir_2023_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA
+* __sicon_qtde_benef_sem_info_freq_16_17_anos_apartir_2023_l__: Beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA
+* __sicon_perc_benef_sem_info_freq_16_17_anos_apartir_2023_d__: Percentual de beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA
+* __sicon_qtde_benef_acomp_sem_info_freq_16_17_anos_apartir_2023_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (16 a 17 anos) - BCA
+* __sicon_qtde_benef_nao_localizados_16_17_anos_apartir_2023_l__:  Beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA
+* __sicon_perc_benef_nao_localizados_16_17_anos_apartir_2023_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA
+* __sicon_qtde_benef_perfil_educacao_4_17_anos_apartir_2023_l__:  Total de beneficiários com perfil da condicionalidade de Educação (4 a 17 anos)
+* __sicon_qtde_benef_acomp_educacao_4_17_anos_apartir_2023_l__: Beneficiários acompanhados na Educação (4 a 17 anos)
+* __sicon_perc_benef_acomp_educacao_4_17_anos_apartir_2023_d__: Percentual de beneficiários acompanhados pela educação (4 a 17 anos)
+* __sicon_qtde_acomp_freq_acima_4_17_anos_apartir_2023_l__: Beneficiários acompanhados com frequência acima da exigida (4 a 17 anos)
+* __sicon_perc_acomp_freq_acima_4_17_anos_apartir_2023_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (4 a 17 anos)
+* __sicon_qtde_benef_sem_info_freq_4_17_anos_apartir_2023_l__: Beneficiários sem informação de frequência escolar (4 a 17 anos)
+* __sicon_perc_benef_sem_info_freq_4_17_anos_apartir_2023_d__: Percentual de beneficiários sem informação de frequência escolar (4 a 17 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_4_17_anos_apartir_2023_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 17 anos)
+* __sicon_qtde_benef_nao_localizados_4_17_anos_apartir_2023_l__:  Beneficiários não localizados no acompanhamento pela educação (4 a 17 anos)
+* __sicon_perc_benef_nao_localizados_4_17_anos_apartir_2023_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 17 anos)
+* __sicon_qtde_benef_perfil_educacao_6_17_anos_apartir_2023_l__:  Total de beneficiários com perfil da condicionalidade de Educação (6 a 17 anos)
+* __sicon_qtde_benef_acomp_educacao_6_17_anos_apartir_2023_l__: Beneficiários acompanhados na Educação  (6 a 17 anos)
+* __sicon_perc_benef_acomp_educacao_6_17_anos_apartir_2023_d__: Percentual de beneficiários acompanhados pela educação (6 a 17 anos)
+* __sicon_qtde_acomp_freq_acima_6_17_anos_apartir_2023_l__: Beneficiários acompanhados com frequência acima da exigida ( 6 a 17 anos - 75%)
+* __sicon_perc_acomp_freq_acima_6_17_anos_apartir_2023_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (6 a 17 anos - 75%)
+* __sicon_qtde_benef_sem_info_freq_6_17_anos_apartir_2023_l__: Beneficiários sem informação de frequência escolar (6 a 17 anos)
+* __sicon_perc_benef_sem_info_freq_6_17_anos_apartir_2023_d__: Percentual de beneficiários sem informação de frequência escolar (6 a 17 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_6_17_anos_apartir_2023_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência(6 a 17 anos)
+* __sicon_qtde_benef_nao_localizados_6_17_anos_apartir_2023_l__:  Beneficiários não localizados no acompanhamento pela educação (6 a 17 anos)
+* __sicon_perc_benef_nao_localizados_6_17_anos_apartir_2023_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (6 a 17 anos)
+
+**Variáveis do Programa Auxílio Brasil (PAB) - JUL/2022 A NOV/2022**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __sicon_qtde_benef_perfil_educacao_4_5_anos_pab_l__: Total de beneficiários com perfil da condicionalidade de Educação (4 a 5 anos)
+* __sicon_qtde_benef_acomp_educacao_4_5_anos_pab_l__:  Total de beneficiários com perfil da condicionalidade de Educação  (4 a 5 anos)
+* __sicon_perc_benef_acomp_educacao_4_5_anos_pab_d__: Percentual de beneficiários acompanhados pela educação  (4 a 5 anos)
+* __sicon_qtde_acomp_freq_acima_4_5_anos_pab_l__: Beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%)
+* __sicon_perc_acomp_freq_acima_4_5_anos_pab_d__: Percentual de beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%)
+* __sicon_qtde_benef_sem_info_freq_4_5_anos_pab_l__: Beneficiários sem informação de frequência escolar (4 a 5 anos)
+* __sicon_perc_benef_sem_info_freq_4_5_anos_pab_d__: Percentual de beneficiários sem informação de frequência escolar (4 a 5 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_4_5_anos_pab_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 5 anos)
+* __sicon_qtde_benef_nao_localizados_4_5_anos_pab_l__:  Beneficiários não localizados no acompanhamento pela educação (4 a 5 anos)
+* __sicon_perc_benef_nao_localizados_4_5_anos_pab_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 5 anos)
+* __sicon_qtde_benef_perfil_educacao_6_15_anos_pab_l__: Total de beneficiários com perfil da condicionalidade de Educação (6 a 15 anos)
+* __sicon_qtde_benef_acomp_educacao_6_15_anos_pab_l__: Beneficiários acompanhados na Educação (6 a 15 anos)
+* __sicon_perc_benef_acomp_educacao_6_15_anos_pab_d__: Percentual de beneficiários acompanhados pela educação (6 a 15 anos)
+* __sicon_qtde_acomp_freq_acima_6_15_anos_pab_l__: Beneficiários acompanhados com frequência acima da exigida (6 a 15 anos - 75%)
+* __sicon_perc_acomp_freq_acima_6_15_anos_pab_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (6 a 15 anos - 75%)
+* __sicon_qtde_benef_sem_info_freq_6_15_anos_pab_l__: Total de beneficiários sem informação de frequência escolar (6 a 15 anos)
+* __sicon_perc_benef_sem_info_freq_6_15_anos_pab_d__: Beneficiários sem informação de frequência escolar (6 a 15 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_6_15_anos_pab_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (6 a 15 anos)
+* __sicon_qtde_benef_nao_localizados_6_15_anos_pab_l__:  Beneficiários não localizados no acompanhamento pela educação (6 a 15 anos)
+* __sicon_perc_benef_nao_localizados_6_15_anos_pab_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (6 a 15 anos)
+* __sicon_qtde_benef_perfil_educacao_16_17_anos_pab_l__: Total de beneficiários com perfil da condicionalidade de Educação (16 e 17 anos) - BCA
+* __sicon_qtde_benef_acomp_educacao_16_17_anos_pab_l__: Beneficiários acompanhados na Educação (16 e 17 anos) - BCA
+* __sicon_perc_benef_acomp_educacao_16_17_anos_pab_d__: Percentual de beneficiários acompanhados pela educação (16 e 17 anos) - BCA
+* __sicon_qtde_acomp_freq_acima_16_17_anos_pab_l__: Beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA
+* __sicon_perc_acomp_freq_acima_16_17_anos_pab_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA
+* __sicon_qtde_benef_sem_info_freq_16_17_anos_pab_l__: Beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA
+* __sicon_perc_benef_sem_info_freq_16_17_anos_pab_d__: Percentual de beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA
+* __sicon_qtde_benef_acomp_sem_info_freq_16_17_anos_pab_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (16 a 17 anos) - BCA
+* __sicon_qtde_benef_nao_localizados_16_17_anos_pab_l__:  Beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA
+* __sicon_perc_benef_nao_localizados_16_17_anos_pab_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA
+* __sicon_qtde_benef_perfil_educacao_18_21_anos_pab_l__: Total de beneficiários com perfil da condicionalidade de Educação (18 a 21 anos) - BCJ
+* __sicon_qtde_benef_acomp_educacao_18_21_anos_pab_l__: Beneficiários acompanhados na Educação (18 a 21 anos) - BCJ
+* __sicon_perc_benef_acomp_educacao_18_21_anos_pab_d__: Percentual de beneficiários acompanhados pela educação (18 a 21 anos) - BCJ
+* __sicon_qtde_acomp_freq_acima_18_21_anos_pab_l__: Beneficiários acompanhados com frequência acima da exigida (18 a 21 anos - 75%) - BCJ
+* __sicon_perc_acomp_freq_acima_18_21_anos_pab_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (18 a 21 anos - 75%) - BCJ
+* __sicon_qtde_benef_sem_info_freq_18_21_anos_pab_l__: Beneficiários sem informação de frequência escolar (18 a 21 anos) - BCJ
+* __sicon_perc_benef_sem_info_freq_18_21_anos_pab_d__: Percentual de beneficiários sem informação de frequência escolar (18 a 21 anos) - BCJ
+* __sicon_qtde_benef_acomp_sem_info_freq_18_21_anos_pab_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (18 a 21 anos) - BCJ
+* __sicon_qtde_benef_nao_localizados_18_21_anos_pab_l__:  Beneficiários não localizados no acompanhamento pela educação (18 a 21 anos) - BCJ
+* __sicon_perc_benef_nao_localizados_18_21_anos_pab_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (18 a 21 anos) - BCJ
+* __sicon_qtde_benef_perfil_educacao_4_21_anos_pab_l__: Total de beneficiários com perfil da condicionalidade de Educação (4 a 21 anos)
+* __sicon_qtde_benef_acomp_educacao_4_21_anos_pab_l__: Beneficiários acompanhados na Educação (4 a 21 anos)
+* __sicon_perc_benef_acomp_educacao_4_21_anos_pab_d__: Percentual de beneficiários acompanhados pela educação (4 a 21 anos)
+* __sicon_qtde_acomp_freq_acima_4_21_anos_pab_l__: Beneficiários acompanhados com frequência acima da exigida (4 a 21 anos)
+* __sicon_perc_acomp_freq_acima_4_21_anos_pab_d__: Percentual de beneficiários acompanhados com frequência acima da exigida (4 a 21 anos)
+* __sicon_qtde_benef_sem_info_freq_4_21_anos_pab_l__: Beneficiários sem informação de frequência escolar (4 a 21 anos)
+* __sicon_perc_benef_sem_info_freq_4_21_anos_pab_d__: Percentual de beneficiários sem informação de frequência escolar (4 a 21 anos)
+* __sicon_qtde_benef_acomp_sem_info_freq_4_21_anos_pab_l__: Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 21 anos)
+* __sicon_qtde_benef_nao_localizados_4_21_anos_pab_l__:  Beneficiários não localizados no acompanhamento pela educação (4 a 21 anos)
+* __sicon_perc_benef_nao_localizados_4_21_anos_pab_d__: Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 21 anos)
+
+**Variáveis do Programa Bolsa Família (PBF) - MAR/2010 A NOV/2019**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __sicon_qtde_benef_perfil_educacao_6_15_anos_ate_2019_l__: Total de beneficiários com perfil da condicionalidade de Educação (6 a 15 anos)
+* __sicon_qtde_benef_acomp_educacao_6_15_anos_ate_2019_l__: Total de beneficiários acompanhados pela educação (6 a 15 anos)
+* __sicon_qtde_acomp_freq_acima_6_15_anos_ate_2019_l__: Beneficiários acompanhados com frequência acima da exigida ( 6 a 15 anos - 85%)
+* __sicon_qtde_benef_sem_info_6_15_anos_ate_2019_l__: Beneficiários sem informação de frequência escolar (6 a 15 anos)
+* __sicon_qtde_benef_perfil_educacao_16_17_anos_ate_2019_l__: Total de beneficiários com perfil da condicionalidade de Educação (16 a 17 anos)
+* __sicon_qtde_benef_acomp_educacao_16_17_anos_ate_2019_l__: Beneficiários acompanhados na Educação (16 a 17 anos)
+* __sicon_qtde_acomp_freq_acima_16_17_anos_ate_2019_l__: Beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%)
+* __sicon_qtde_benef_sem_info_16_17_anos_ate_2019_l__: Total de beneficiários sem informação de frequência escolar (16 a 17 anos)
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"EDUCAÇÃO,RI social,Relatório de informações sociais,SAÚDE,bolsa família,condicionalidades,pbf,programa bolsa familia,sicon,visdata";"30";"0";"769"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SICON - Sistema de Condicionalidades de Recursos Online e Acompanhamento Familiar";"O Sistema de Condicionalidades (SICON) é uma ferramenta de apoio à gestão das condicionalidades do Programa Bolsa Família (PBF), promovendo a intersetorialidade das políticas de saúde, educação e assistência social, por meio da integração e consolidação das informações de frequência escolar dos beneficiários de 4 a 17 anos, acompanhamento do calendário de vacinação e do peso e altura das crianças de até 6 anos e, ainda, da identificação das gestantes e do seu acompanhamento pré-natal.
+
+Além dessas informações que são provenientes dos sistemas específicos desenvolvidos e gerenciados pelos Ministérios da Educação e da Saúde, se reúnem ainda no SICON, as informações sobre acompanhamento familiar prestado no âmbito do Sistema Único de Assistência Social e os recursos online nas situações em que houve repercussão por não cumprimento de alguma condicionalidade.
+
+As condicionalidades são uma das dimensões do Programa Bolsa Família e se constituem como estratégia de promoção do acesso dos beneficiários aos serviços básicos de educação e saúde  e, dessa forma, contribuir para quebrar o ciclo intergeracional da pobreza.
+
+**Neste conjunto de dados temos as seguintes variáveis referentes a condicionalidades na área de recursos online e acompanhamento familiar:** 
+
+**Variáveis dos Recursos on line no Programa Bolsa Família (PBF) - a partir de JUL/2023**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __qtde_recursos__: Recursos online 
+* __qtde_rec_cadastrados_avaliados__: Recursos cadastrados e avaliados
+* __qtde_rec_deferidos__: Recursos cadastrados e deferidos
+* __qtde_rec_indeferidos__: Recursos cadastrados e indeferidos 
+* __qtde_rec_nao_avaliados__: Recursos cadastrados e não avaliados
+
+**Variáveis dos Recursos on line no Programa Auxílio Brasil (PAB) - SET/2022 A MAR/2023** 
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __qtde_recursos__: Recursos online 
+* __qtde_rec_cadastrados_avaliados__: Recursos cadastrados e avaliados 
+* __qtde_recursos_deferidos__: Recursos cadastrados e deferidos 
+* __qtde_recu_indeferidos__: Recursos cadastrados e indeferidos 
+* __qtde_rec_nao_avaliados__: Recursos cadastrados e não avaliados
+
+**Variáveis dos Recursos on line no Programa Bolsa Família (PBF) - MAI/2012 A NOV/2019**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência. 
+* __qtde_rec_cadastrados_avaliados__: Recursos cadastrados e avaliados 
+* __qtde_rec_deferidos__: Recursos cadastrados e deferidos
+* __qtde_rec_indeferidos__: Recursos cadastrados e indeferidos
+* __qtde_rec_nao_avaliados__: Recursos cadastrados e não avaliados
+
+**Variáveis do Acompanhamento Familiar no Programa Bolsa Família - a partir de MAR/2024**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __qtd_fam_fase_suspensao__:  Famílias em situação de não cumprimento de condicionalidades
+* __qtd_fam_fase_susp_acomp_registrado__: Famílias em situação de não cumprimento de condicionalidades com acompanhamento familiar;
+* __perc_fam_fase_susp_acomp_registrado__: Taxa de Acompanhamento Familiar
+
+**Variáveis do Acompanhamento Familiar no Programa Bolsa Família - DEZ/2009 A NOV/2019**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes__: Ano e mês de referência.
+* __qtd_fam_fase_suspensao__: Famílias em situação de não cumprimento de condicionalidades
+* __qtd_fam_fase_susp_acomp_registrado__: Famílias em situação de não cumprimento de condicionalidades com acompanhamento familiar
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"Assistência  Social,PBF,Proteção Social,RI social,Relatório de informações sociais,SAÚDE,bolsa familia,condicionalidades,programa bolsa família,sicon";"54";"0";"886"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SICON - Sistema de Condicionalidades de Saúde";"O Sistema de Condicionalidades (SICON) é uma ferramenta de apoio à gestão das condicionalidades do Programa Bolsa Família (PBF), promovendo a intersetorialidade das políticas de saúde, educação e assistência social, por meio da integração e consolidação das informações de frequência escolar dos beneficiários de 4 a 17 anos, acompanhamento do calendário de vacinação e do peso e altura das crianças de até 6 anos e, ainda, da identificação das gestantes e do seu acompanhamento pré-natal. 
+
+Além dessas informações que são provenientes dos sistemas específicos desenvolvidos e gerenciados pelos Ministérios da Educação e da Saúde, se reúnem ainda no SICON, as informações de atendimento/ acompanhamento familiar prestado no âmbito do Sistema Único de Assistência Social. 
+
+As condicionalidades são uma das dimensões do Programa Bolsa Família e se constituem como estratégia de promoção do acesso dos beneficiários aos serviços básicos de educação e saúde  e, dessa forma, contribuir para quebrar o ciclo intergeracional da pobreza.
+
+**Neste conjunto de dados temos as seguintes variáveis referentes a condicionalidades na área de saúde:** 
+
+**Variáveis do Programa Bolsa Família (PBF)  - A partir da 1º vigência de 2023 (JUN/2023)** 
+ 
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtde_gestantes_acomp__: Total de gestantes acompanhadas 
+* __qtde_gestantes_prenatal_em_dia__: Total de gestantes com pré natal em dia 
+* __perc_gestantes_prenatal_em_dia__: Percentual de gestantes que cumpriram as condicionalidades da saúde 
+* __qtde_criancas_perf_saude_0a7__: Total de crianças com perfil saúde (com crianças até 7 anos) 
+* __qtde_criancas_acomp__: Total de crianças acompanhadas 
+* __perc_criancas_acomp__: Percentual de crianças acompanhadas 
+* __qtde_criancas_vacinacao_em_dia__: Total de crianças com vacinação em dia 
+* __qtde_criancas_dados_nutricionais__: Total de crianças com dados nutricionais 
+* __qtde_pess_perfil_saude_0a7_14a44__:  Quantidade de pessoas com perfil saúde (crianças até 7 anos e mulheres de 14 a 44 anos) 
+* __qtde_pess_acomp_saude__: Quantidade de pessoas acompanhadas pela saúde 
+* __perc_acomp_saude__: Percentual de acompanhamento na saúde 
+* __qtde_mulheres_perfil_saude_14a44__: Total de mulheres com perfil saúde (de 14 a 44 anos) 
+* __qtde_mulheres_acomp__: Total de mulheres acompanhadas 
+* __perc_mulheres_acomp__: Percentual de mulheres acompanhadas 
+* __qtde_pess_perfil_saude_nao_acomp_motiv_inform__: Quantidade de pessoas com perfil saúde não acompanhadas com informação de motivo de não acompanhamento 
+* __qtde_pess_perfil_saude_nao_acomp_motiv_n_inform__: Quantidade de pessoas com perfil saúde não acompanhadas sem informação de motivo de não acompanhamento 
+* __qtde_criancas_cumpriram_saude__: Total de crianças que cumpriram as condicionalidades da saúde 
+* __perc_criancas_cumpriram_saude__: Percentual de crianças que cumpriram as condicionalidades da saúde
+
+**Variáveis do Programa Auxílio Brasil (PAB) - JUN/2022 A DEZ/2022** 
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtd_gestantes_acomp__: Total de gestantes acompanhadas 
+* __qtd_gestantes_prenatal_em_dia__: Total de gestantes com pré natal em dia 
+* __qtd_criancas_perf_saude_0a7__: Total de crianças com perfil saúde (com crianças até 7 anos) 
+* __qtd_criancas_acomp__: Total de crianças acompanhadas 
+* __perc_criancas_acomp__: Percentual de crianças acompanhadas 
+* __qtd_criancas_vacinacao_em_dia__: Total de crianças com vacinação em dia 
+* __qtde_criancas_dados_nutricionais__: Total de crianças com dados nutricionais 
+* __qtd_pessoas_perfil_saude_0a7_14a44__: Quantidade de pessoas com perfil saúde (crianças até 7 anos e mulheres de 14 a 44 anos) 
+* __qtd_pess_acomp_saude__: Quantidade de pessoas acompanhadas pela saúde 
+* __perc_acomp_saude__: Percentual de acompanhamento na saúde 
+* __qtde_pess_perfil_saude_nao_acomp__: Quantidade de pessoas com perfil saúde não acompanhadas nas condicionalidades de saúde 
+* __qtde_pess_sem_inf_saude__: Quantidade de pessoas sem informação nas condicionalidades de saúde 
+* __qtd_mulheres_perfil_saude_14a44__: Total de mulheres com perfil saúde (de 14 a 44 anos) 
+* __qtd_mulheres_acomp__: Total de mulheres acompanhadas 
+* __perc_mulheres_acomp__:  Percentual de mulheres acompanhadas
+
+**Variáveis do Programa Bolsa Família (PBF) - DEZ/2018 A DEZ/2021**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtde_gestantes_acomp__: Total de gestantes acompanhadas 
+* __qtde_gestantes_prenatal_em_dia__: Total de gestantes com pré natal em dia 
+* __qtde_criancas_acomp__: Total de crianças acompanhadas 
+* __qtde_criancas_vacinacao_em_dia__: Total de crianças com vacinação em dia 
+* __qtde_criancas_dados_nutricionais__: Total de crianças com dados nutricionais 
+* __qtde_pess_perfil_saude_0a7_14a44__: Quantidade de pessoas com perfil saúde (crianças até 7 anos e mulheres de 14 a 44 anos) 
+* __qtde_pess_acomp_saude__: Quantidade de pessoas acompanhadas pela saúde 
+* __qtde_pessoas_perfil_saude_nao_acomp__: Quantidade de pessoas com perfil saúde não acompanhadas nas condicionalidades de saúde 
+* __qtde_pessoas_sem_inf_saude__: Quantidade de pessoas sem informação nas condicionalidades de saúde 
+* __qtde_mulheres_perfil_saude_14a44__: Total de mulheres com perfil saúde (de 14 a 44 anos) 
+* __qtde_mulheres_acomp__: Total de mulheres acompanhadas 
+* __qtde_criancas_perf_saude_0a7__: Total de crianças com perfil saúde (com crianças até 7 anos)
+
+**Variáveis do Programa Bolsa Família (PBF) - DEZ/2010 A JUN/2018**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtde_familias_perf_saude__: Total de famílias com perfil saúde (com crianças até 7 anos e mulheres de 14 a 44 anos) 
+* __qtde_familias_acomp_saude__: Total de famílias acompanhadas pela saúde 
+* __qtde_gestantes_acomp__: Total de gestantes acompanhadas 
+* __qtde_gestantes_prenatal_em_dia__: Total de gestantes com pré natal em dia 
+* __qtde_criancas_acomp__: Total de crianças acompanhadas 
+* __qtde_criancas_vacinacao_em_dia__: Total de crianças com vacinação em dia 
+* __qtde_criancas_dados_nutricionais__: Total de crianças com dados nutricionais 
+* __qtde_fam_perf_saude_nao_acomp__: Quantidade de famílias com perfil saúde não acompanhadas nas condicionalidades de saúde
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programas e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"Assistência social,Educação,MISocial,PBF,Saúde,bolsa família,condicionalidades,matriz informacao social,mi social,programa bolsa familia,sicon,vis data";"36";"3";"915"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SICON - Sistema de Repercussões por Descumprimento de Condicionalidades no Programa Bolsa Família";"O Sistema de Condicionalidades (SICON) é uma ferramenta de apoio à gestão das condicionalidades do Programa Bolsa Família (PBF), promovendo a intersetorialidade das políticas de saúde, educação e assistência social, por meio da integração e consolidação das informações de frequência escolar dos beneficiários de 4 a 17 anos, acompanhamento do calendário de vacinação e do peso e altura das crianças de até 6 anos e, ainda, da identificação das gestantes e do seu acompanhamento pré-natal. 
+
+Além dessas informações que são provenientes dos sistemas específicos desenvolvidos e gerenciados pelos Ministérios da Educação e da Saúde, se reúnem ainda no SICON, as informações de atendimento/ acompanhamento familiar prestado no âmbito do Sistema Único de Assistência Social. 
+
+As condicionalidades são uma das dimensões do Programa Bolsa Família e se constituem como estratégia de promoção do acesso dos beneficiários aos serviços básicos de educação e saúde  e, dessa forma, contribuir para quebrar o ciclo intergeracional da pobreza.
+
+**Neste conjunto de dados temos as seguintes variáveis referentes a repercussões por descumprimento de condicionalidades e acompanhamento:** 
+
+**Variáveis do Programa Bolsa Família (PBF)  - A partir de JUL/2023** 
+ 
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtde_repercursoes_desc_cond_bf__: Total de repercussões por descumprimento de condicionalidades (BF) 
+* __qtde_advertencia_bf__: Total de advertências (BF) 
+* __qtde_bloqueio_bf__: Total de bloqueios (BF) 
+* __qtde_suspensao_bf__: Total de suspensões (BF) 
+* __qtde_cancelamento_bf__: Total de cancelamentos (BF) 
+* __qtde_repercursoes_desc_cond_bva__: Total de repercussões por descumprimento de condicionalidades (BVA) 
+* __qtde_advertencia_bva__: Total de advertências (BVA) 
+* __qtde_bloqueio_bva__: Total de bloqueios (BVA) 
+* __qtde_suspensao_bva__: Total de suspensões (BVA) 
+* __qtde_cancelamento_bva__: Total de cancelamentos (BVA) 
+* __qtde_repercursoes_desc_cond_bcj__: Total de repercussões por descumprimento de condicionalidades (BCJ) 
+* __qtde_advertencia_bcj__: Total de advertências (BCJ) 
+* __qtde_bloqueio_bcj__: Total de bloqueios (BCJ) 
+* __qtde_suspensao_bcj__: Total de suspensões (BCJ) 
+* __qtde_cancelamento_bcj__: Total de cancelamentos (BCJ) 
+
+**Variáveis do Programa Auxílio Brasil (PAB) -  Programa Auxílio Brasil (PAB) - SET/2022 A MAR/2023**
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtde_repercursoes_desc_cond_bf__: Total de repercussões por descumprimento de condicionalidades (BF) 
+* __qtde_advertencia_bf__: Total de advertências (BF) 
+* __qtde_bloqueio_bf__: Total de bloqueios (BF) 
+* __qtde_suspensao_bf__: Total de suspensões (BF) 
+* __qtde_cancelamento_bf__: Total de cancelamentos (BF) 
+* __qtde_repercursoes_desc_cond_bca__: Total de repercussões por descumprimento de condicionalidades (BCA) 
+* __qtde_advertencia_bca__: Total de advertências (BCA) 
+* __qtde_bloqueio_bca__: Total de bloqueios (BCA) 
+* __qtde_suspensao_bca__: Total de suspensões (BCA) 
+* __qtde_cancelamento_bca__: Total de cancelamentos (BCA) 
+* __qtde_repercursoes_desc_cond_bcj__: Total de repercussões por descumprimento de condicionalidades (BCJ) 
+* __qtde_advertencia_bcj__: Total de advertência (BCJ) 
+* __qtde_bloqueio_bcj__: Total de bloqueio (BCJ) 
+* __qtde_suspensao_bcj__: Total de suspensão (BCJ) 
+* __qtde_cancelamento_bcj__: Total de cancelamentos (BCJ) 
+
+**Variáveis do Programa Bolsa Família  (PBF) - AGO/2006 A MAR/2020** 
+
+* __codigo_ibge__: Código ibge do município. 
+* __anomes_s__: Ano e mês de referência.
+* __qtde_repercursoes_desc_cond_bfa__: Total de repercussões por descumprimento de condicionalidades (BFA - saúde e educação) 
+* __qtde_advertencia_bfa__: Total de advertência - BFA 
+* __qtde_bloqueio_bfa__: Total de bloqueio - BFA 
+* __qtde_primeira_susp_bfa__: Total de 1ª suspensão - BFA 
+* __qtde_segunda_susp_bfa__: Total de 2ª suspensão - BFA 
+* __qtde_susp_reiterada__: Total de Suspensão Reiterada (Port. 251/12) 
+* __qtde_cancelamentos_bfa__: Total de cancelamentos - BFA 
+* __qtde_repercursoes_desc_cond_bvj__: Total de repercussões por descumprimento de condicionalidades (BVJ) 
+* __qtde_advertencia_bvj__: Total de advertências - BVJ 
+* __qtde_suspensao_bvj__: Total de suspensão - BVJ 
+* __qtde_cancelamento_bvj__: Total de cancelamentos - BVJ 
+* __qtde_bloqueio_bvj__: Total de Bloqueio para BVJ
+
+__Idioma:__
+Português (pt-BR) 
+ 
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"Assistência  Social,EDUCAÇÃO,PBF,RI social,Relatório de informações sociais,Repercussões,Saúde,bolsa família,condicionalidades,programa bolsa família,sicon,visdata";"34";"1";"662"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SIMPETI - Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil";"O **Simpeti** é um sistema eletrônico que tem por objetivo acompanhar as atividades relacionadas às Ações  Estratégicas de Enfrentamento ao Trabalho Infantil (AEPETIS) registradas pelos Municípios, Estados e DF, visando fortalecer a gestão municipal e estadual para acelerar a erradicação do trabalho infantil.
+
+O SIMPETI foi construído baseado nos cinco eixos que compõem o redesenho do PETI – Informação e mobilização; identificação; proteção social; defesa e responsabilização; monitoramento – e possibilita o manejo de dados quantitativos e informações qualitativas para a elaboração de diagnósticos territoriais, embasamento de planos de ação e consolidação da vigilância socioassistencial.
+
+**Variáveis do Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil (PETI)**
+
+* __codigo_ibge:__ Código ibge do município
+* __nome_municipio:__ Nome do município
+* __sigla_uf:__ Estado do município
+* __data_inicial:__ Data início da atividade
+* __data_final:__ Data final da atividade
+ * __cod_seq_eixo:__ Código sequencial dos eixos
+* __nome_eixo:__ Nome do eixo
+* __cod_seq_acao:__ Código sequencial das ações
+* __nome_acao:__ Nome da ação. As ações estratégicas do PETI foram organizadas devido ao eixo escolhido 
+* __data_extracao_dados:__ Data que foi realizada a pesquisa
+
+**Variáveis do Quantitativo por Município das ações estratégicas realizadas (por eixo) no Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil (PETI) - SIMPETI**
+
+* __codigo_ibge:__ Código ibge do município
+* __data_extracao_dados:__ Data que foi realizada a pesquisa
+* __qtd_acoes_eixo_01:__ Quantidade de ações no Eixo 01 - Informação e Mobilização - Município
+* __qtd_acoes_eixo_02:__ Quantidade de ações no Eixo 02 - Identificação - Município
+* __qtd_acoes_eixo_03:__ Quantidade de ações no Eixo 03 - Proteção Social - Município
+* __qtd_acoes_eixo_04:__ Quantidade de ações no Eixo 04 - Defesa e Responsabilização - Município
+* __qtd_acoes_eixo_05:__ Quantidade de ações no Eixo 05 - Monitoramento - Município
+
+
+**Variáveis do Quantitativo por Estado das ações estratégicas realizadas (por eixo) no Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil (PETI) - SIMPETI**
+
+* __codigo_ibge:__ Código ibge do estado
+* __data_extracao_dados:__ Data que foi realizada a pesquisa
+* __qtd_acoes_eixo_01:__ Quantidade de ações no Eixo 01 - Informação e Mobilização - UF
+* __qtd_acoes_eixo_02:__ Quantidade de ações no Eixo 02 - Identificação - UF
+* __qtd_acoes_eixo_03:__ Quantidade de ações no Eixo 03 - Proteção Social - UF
+* __qtd_acoes_eixo_04:__ Qtde de ações no Eixo 04 - Defesa e Responsabilização - UF
+* __qtd_acoes_eixo_05:__ Qtde de ações no Eixo 05 - Monitoramento - UF
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programas e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Simpeti](https://wiki-sagi.mds.gov.br/en/home/DS/PETI)";"AEPETI,Ações Estratégicas de Enfrentamento ao Trabalho Infantil,MISocial,SUAS";"6";"0";"408"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SIS Acessuas - Programa de Promoção do Acesso ao Mundo do Trabalho";"O Programa de Promoção do Acesso ao Mundo do Trabalho (Acessuas Trabalho) busca a autonomia das famílias usuárias da política de assistência social, por meio da integração ao mundo do trabalho.  
+
+A iniciativa faz parte de um conjunto de ações de articulação de políticas públicas e de mobilização, encaminhamento e acompanhamento de pessoas em situação de vulnerabilidade e/ou risco social para acesso a oportunidades afeitas a trabalho e emprego.  
+
+As ações de inclusão produtiva compreendem a qualificação técnico-profissional; a intermediação pública de mão de obra; o apoio ao microempreendedor individual e à economia solidária; o acesso a direitos sociais relativos ao trabalho (formalização do trabalho); a articulação com comerciantes e empresários locais para mapeamento e fomento de oportunidades, entre outros.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conc";"Acessuas,Assistência Social,Ministério da Cidadania,SNAS,SUAS,mi social,misocial,visdata";"2";"1";"231"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SISC - Sistema de Informações do Serviço de Convivência e Fortalecimento de Vínculos";"O Sistema de Informações do Serviço de Convivência e Fortalecimento de Vínculos (SISC) é uma ferramenta de gestão do Serviço de Convivência e Fortalecimento de Vínculos (SCFV) em âmbito municipal, distrital, estadual e nacional. Por meio dele, a Secretaria Nacional de Assistência Social (SNAS) realiza a aferição dos atendimentos realizados para a provisão do cofinanciamento federal.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __codigo_ibge: __ código ibge do município
+* __anomes: __ ano e mês de referência
+* __sisc_qtd_usuarios_situacao_isolamento_i: __ Em situação de isolamento.
+* __sisc_qtd_usuarios_trabalho_infantil_i: __ Trabalho infantil.
+* __sisc_qtd_usuarios_vivencia_violencia_negligencia_i: __ Vivência de violência e/ou negligência.
+* __sisc_qtd_usuarios_fora_escola_defasagem_escolar_i: __ Fora da escola ou com defasagem escolar superior a 2 anos.
+* __sisc_qtd_usuarios_situacao_acolhimento_i: __ Usuários em situação de acolhimento.
+* __sisc_qtd_usuarios_medida_socioedutativa_meio_abe
+
+__Idioma:__  
+Português (pt-BR)";"convivência,mi social,misocial,snas,visdata,vínculos";"8";"1";"1055"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"SUASWEB – Sistema de Gestão do SUAS";"O **SUASWEB** é um sistema para a gestão do Sistema Único de Assistência Social (**SUAS**), que compreende informações sobre o Plano de Ação (planejamento das ações cofinanciadas), Demonstrativo Sintético de Execução Físico-Financeira (Prestação de Contas) posteriores ao exercício de 2011. E ainda, possibilita a consulta a dados financeiros (parcelas pagas e saldos em conta) dos Estados, Municípios e Distrito Federal.
+As informações de 2005 a 2011 encontram-se no sistema anterior, chamado SUASNOB.
+
+Nesse conjunto de dados temos as seguintes variáveis:
+
+Variáveis presentes nos recursos:
+
+__Repasses efetuados por meio do Fundo Municipal da Assistência Social__
+
+* __codigo_ibge:__ Código ibge do município
+* __anomes_s:__ Ano e mês de referência
+* __suas_repasse_mun_vl_gestao_suas_f:__ Valores repassados para a Gestão do SUAS
+* __suas_repasse_mun_vl_psb_f:__ Valores repassados para a Proteção Social Básica
+* __suas_repasse_mun_vl_pse_alta_complexidade_f:__ Valores repassados para a Proteção Social Especial de Alta Complexidade
+* __suas_repasse_mun_vl_pse_media_complexidade_f:__ Valores repassados para a Proteção Social Especial de Média Complexidade
+* __suas_repasse_mun_vl_grupo_programas_f:__ Valores repassados para Grupo de Programas
+* __suas_repasse_mun_vl_sem_classificacao_f:__ Valores repassados sem classificação
+* __suas_repasse_mun_vl_fundo_a_fundo_f:__ Transferências voluntárias Fundo a Fundo
+* __suas_repasse_mun_vl_total_fundo_f:__ Valor total repassado via Fundo Municipal
+* __suas_repasse_mun_vl_gestao_pbf_cadun_f:__ Valores repassados para a Gestão do Programa Bolsa Família e do Cadastro Único
+* __suas_repasse_mun_vl_pcf_f:__ Valores repassados para Criança Feliz
+* __suas_repasse_mun_vl_gestao_pab_f:__ Valores repassados para a Gestão do Programa Auxílio Brasil
+* __suas_repasse_mun_vl_pse_f:__ Valores repassados para a Proteção Social Especial de Média e Alta Complexidade
+* __suas_repasse_mun_dt_atualizacao_s:__ Data de atualização
+
+__Repasses efetuados por meio do Fundo Estadual da Assistência Social__
+
+* __codigo_ibge:__ Código ibge do município
+* __anomes_s:__ Ano e mês de referência
+* __suas_repasse_uf_vl_gestao_suas_f:__ Valores repassados para a Gestão do SUAS
+* __suas_repasse_uf_vl_psb_f:__ Valores repassados para a Proteção Social Básica
+* __suas_repasse_uf_vl_pse_alta_complexidade_f:__ Valores repassados para a Proteção Social Especial de Alta Complexidade
+* __suas_repasse_uf_vl_pse_media_complexidade_f:__ Valores repassados para a Proteção Social Especial de Média Complexidade
+* __suas_repasse_uf_vl_grupo_programas_f:__ Valores repassados para Grupo de Programas
+* __suas_repasse_uf_vl_sem_classificacao_f:__ Valores repassados sem classificação
+* __suas_repasse_uf_vl_fundo_a_fundo_f:__ Transferências voluntárias Fundo a Fundo
+* __suas_repasse_uf_vl_total_fundo_f:__ Valor total repassado via Fundo Estadual 
+* __suas_repasse_uf_vl_gestao_pbf_cadun_f:__ Valores repassados para a Gestão do Programa Bolsa Família e do Cadastro Único
+* __suas_repasse_uf_vl_pcf_f:__ Valores repassados para Criança Feliz
+* __suas_repasse_uf_vl_gestao_pab_f:__ Valores repassados para a Gestão do Programa Auxílio Brasil
+* __suas_repasse_uf_vl_pse_f:__ Valores repassados para a Proteção Social Especial de Média e Alta Complexidade
+* __suas_repasse_uf_dt_atualizacao_s:__ Data de atualização
+
+__Saldo em Conta Corrente SUAS__
+
+* __codigo_ibge:__ Código ibge do município
+* __anomes_s:__ Ano e mês de referência
+* __suas_saldo_cc_mun_vl_bloco_gestao_pbf_cadun_f:__ Bloco da Gestão do Programa Bolsa Família e do Cadastro Único - Municipal 
+* __suas_saldo_cc_mun_vl_bloco_gestao_suas_f:__ Bloco da Gestão do SUAS - Municipal 
+* __suas_saldo_cc_mun_vl_bloco_psb_f:__ Bloco da Proteção Social Básica - Municipal 
+* __suas_saldo_cc_mun_vl_bloco_pse_media_complexidade_f:__ Bloco da Proteção Social Especial de Média Complexidade - Municipal 
+* __suas_saldo_cc_mun_vl_bloco_pse_alta_complexidade_f:__ Bloco da Proteção Social Especial de Alta Complexidade - Municipal 
+* __suas_saldo_cc_mun_vl_convenio_f:__ Convênio - Municipal 
+* __suas_saldo_cc_mun_vl_gestao_f:__ Gestão - Municipal 
+* __suas_saldo_cc_mun_vl_grupo_programas_f:__ Grupo de Programas - Municipal 
+* __suas_saldo_cc_mun_vl_programas_f:__ Programas - Municipal 
+* __suas_saldo_cc_mun_vl_psb_f:__ Proteção Social Básica - Municipal 
+* __suas_saldo_cc_mun_vl_pse_f:__ Proteção Social Especial - Municipal 
+* __suas_saldo_cc_mun_vl_serv_acao_continuada_f:__ Serviço de Ação Continuada - Municipal 
+* __suas_saldo_cc_mun_vl_total_geral_f:__ Total geral do saldo em conta corrente - Municipal 
+* __suas_saldo_cc_mun_vl_pcf_f:__ Criança Feliz (parte do Grupo de Programas - Municipal) 
+* __suas_saldo_cc_mun_vl_procad_suas_f:__ PROCAD-SUAS (parte do Grupo de Programas - Municipal) 
+* __suas_saldo_cc_mun_dt_atualizacao_s:__ Data de atualização
+
+O VISDATA é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. o VISADATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Idioma:__  
+Português (pt-BR)";"SUAS,SUASWEB,cadsuas,mi social,misocial,socioassistencial";"146";"1";"2895"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Unidades de Atendimento da Assistência Social";"Assistência Social conta com uma extensa rede de unidades públicas, que realiza atendimentos para pessoas ou grupos de crianças, de jovens, de mulheres, idosos, pessoas com deficiência e outros.
+
+###As unidades da Assistência Social são:
+
+* [Cras - Centro de Referência de Assistência Social] (http://mds.gov.br/assuntos/assistencia-social/unidades-de-atendimento/cras);
+* [Creas – Centro de Referência Especializado de Assistência Social] (http://mds.gov.br/assuntos/assistencia-social/unidades-de-atendimento/creas);
+* [Centro POP – Centros de Referência Especializados para População em Situação de Rua] (http://mds.gov.br/assuntos/assistencia-social/unidades-de-atendimento/centro-pop);
+* [Centro Dia de Referência para Pessoa com Deficiência e suas Famílias] (http://mds.gov.br/assuntos/assistencia-social/unidades-de-atendimento/centro-dia);
+* [Unidades de Acolhimento – Casa Lar, Albergue, Abrigo Institucional, República, Residência Inclusiva, Casa de Passagem] (http://mds.gov.br/assuntos/assistencia-social/unidades-d
+
+### Neste conjunto de dados temos as seguintes variáveis:
+
+* __id_equipamento:__ código que identifica o equipamento;
+* __ibge:__ código ibge da cidade no qual o equipamento se encontra;
+* __uf:__ sigla da uF onde o equipamento se encontra;
+* __cidade:__ nome do município em que o equipamento se encontra;
+* __nome:__ nome do equipamento;
+* __responsavel:__ nome do gestor responsável pelo equipamento;
+* __telefone:__ telefone de contato do equipamento;
+* __endereco:__ endereço onde se localiza o equipamento;
+* __numero:__ número referente ao endereço;
+* __complemento:__ complemento do endereço;
+* __referencia:__ referência do endereço;
+* __bairro:__ bairo em que se localiza o equipamento;
+* __cep:__ CEP do equipamento;
+* __georef_location:__ ponto de georeferenciamento do equipamento;
+* __data_atualizacao:__ data em que estas informações foram atualizadas.
+
+__Idioma:__
+Português (pt-BR)
+
+__Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)";"CENTRO POP,CRAS,CREAS,SNAS,assistência social,atendimento ao cidadão,mi social,vis data";"65";"1";"3551"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Índice de Gestão Descentralizada dos Estados - IGD-E";"O __Índice de Gestão Descentralizada dos Estados (IGD-E)__ mede a qualidade da atuação dos Estados na gestão de programas sociais como o Bolsa Família e o Auxílio Brasil. Ele avalia se os estados estão cumprindo adequadamente suas responsabilidades na execução descentralizada desses programas, considerando a adesão ao Sistema Único de Assistência Social (SUAS), a atualização cadastral das famílias no Cadastro Único, o acompanhamento das condicionalidades de saúde e educação, o registro e aprovação da prestação de contas no sistema AgilizaSUAS e a qualidade e regularidade das informações enviadas pelos estados. 
+
+O índice é composto por Taxas de desempenho (TAFE, TAAS, TAC), verificados por meio da aferição dos resultados obtidos por seus municípios e fator redutor: penalidades por acúmulo de saldo em conta.
+Esses critérios ajudam o governo federal a decidir quanto de recurso será repassado mensalmente para cada estado, incentivando boas práticas de gestão.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __PBF:__ Programa Bolsa Família
+* __PAB:__ Programa Auxílio Brasil
+
+__IGD-E PBF - Taxas__  
+
+* __codigo_ibge:__ Código IBGE do município
+* __anomes_s:__ Ano e mês de referência
+* __igde_pbf_tafe_d:__ TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Bolsa Família no município)
+* __igde_pbf_taas_d:__ TAAS - Taxa de Acompanhamento de Agenda de Saúde
+* __igde_pbf_tac_d:__ TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo)
+* __igde_pbf_fator_calculo_1_d:__ Fator 1 PBF: Fator de cálculo operação
+
+
+__IGD-E PBF - Valores Calculados__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ ano e mês de referência
+* __igde_pbf_vlr_teto_mensal_repasse_d:__ Teto Mensal de repasse ao Estado
+* __igde_pbf_vlr_sem_incentivos_d:__ Valor Calculado de Repasse sem Incentivos
+* __igde_pbf_vlr_incentivo_1_d:__ Incentivo 1 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAFE ≥ 0,85
+* __igde_pbf_vlr_incentivo_2_d:__ Incentivo 2 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAAS ≥ 0,70
+* __igde_pbf_vlr_incentivo_3_d:__ Incentivo 3 - 10% dos 20% do Teto proporcional a quantidade de municípios com TAC ≥ 0,80
+* __igde_pbf_vlr_total_incentivos_d:__ Valor Total de Incentivos
+* __igde_pbf_vlr_repasse_com_incentivos_d:__ Total Calculado
+* __igde_pbf_vlr_repassado_d:__ Valor Repassado no mês
+* __igde_pbf_indice_gestao_descentralizada_d:__ IGD-E
+* __igde_pbf_fator_redutor_d:__ Fator redutor conforme o saldo
+* __igde_pbf_motivo_impeditor_repasse_s:__ Motivo(s) que impede(m) o repasse
+
+
+__IGD-E PBF - Público utilizado para composição do cálculo__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ Ano e mês de referência
+* __igde_pbf_qtde_pessoas_acomp_escolar_l:__ Crianças e adolescentes das famílias do PBF no Estado com frequência escolar
+* __igde_pbf_qtde_criancas_adolescentes_l:__ Total de crianças e adolescentes das famílias do PBF no Estado 
+* __igde_pbf_qtde_publico_com_cond_saude_informada_l:__ Público do PBF com perfil saúde no Estado com acompanhamento de condicionalidades informada 
+* __igde_pbf_qtde_publico_perfil_saude_l:__ Total de público com perfil saúde no Estado
+* __igde_pbf_qtde_atualizacoes_perfil_cadunico_l:__ Atualizações de cadastros no Estado - Perfil CadÚnico 
+* __igde_pbf_qtde_familias_perfil_cadunico_inscritas_l:__ Somatório dos Cadastros de Famílias no Estado com Perfil CadÚnico
+
+__IGD-E PAB - Taxas__  
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ ano e mês de referência
+* __igde_pab_tafe_d:__ TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Auxílio Brasil no município)
+* __igde_pab_taas_d:__ TAAS - Taxa de Acompanhamento de Agenda de Saúde
+* __igde_pab_tac_d:__ TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo)
+* __igde_pab_fator_calculo_1_d:__ Fator 1 PBF: Fator de cálculo operação
+
+__IGD-E PAB - Valores Calculados__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ ano e mês de referência
+* __igde_pab_vlr_teto_mensal_repasse_d:__ Teto Mensal de repasse ao Estado
+* __igde_pab_vlr_sem_incentivos_d:__ Cálculo do valor de Repasse sem Incentivos 
+* __igde_pab_vlr_incentivo_1_d:__ Incentivo 1 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAFE ≥ 0,85
+* __igde_pab_vlr_incentivo_2_d:__ Incentivo 2 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAAS ≥ 0,70 
+* __igde_pab_vlr_incentivo_3_d:__ Incentivo 3 - 10% dos 20% do Teto proporcional a quantidade de municípios com TAC ≥ 0,80 
+* __igde_pab_vlr_total_incentivos_d:__ Valor Total de Incentivos  
+* __igde_pab_vlr_repasse_com_incentivos_d:__ Total Calculado
+* __igde_pab_vlr_repassado_d:__ Valor Repassado no mês 
+* __igde_pab_fator_redutor_d:__ Fator redutor conforme saldo 
+* __igde_pab_motivo_impeditor_repasse_s:__ Motivo(s) que impede(m) o repasse
+
+__IGD-E PAB - Público utilizado para composição do cálculo__
+
+* __codigo_ibge:__ Código IBGE do município
+* __anomes_s:__ Ano e mês de referência
+* __igde_pab_qtde_pessoas_acomp_escolar_l:__ Crianças e adolescentes das famílias do Programa Auxílio Brasil no Estado com frequência escolar informada 
+* __igde_pab_qtde_criancas_adolescentes_l:__ Total de crianças e adolescentes das famílias do Programa Auxílio Brasil no Estado 
+* __igde_pab_qtde_publico_com_cond_saude_informada_l:__ Público do Programa Auxílio Brasil com perfil saúde no Estado com acompanhamento de condicionalidades informada
+* __igde_pab_qtde_publico_perfil_saude_l:__ Total de público com perfil saúde no Estado 
+* __igde_pab_qtde_atualizacoes_perfil_cadunico_l:__ Atualizações de cadastros no Estado - Perfil Cadastro Único
+* __igde_pab_qtde_familias_perfil_cadunico_inscritas_l:__ Somatório dos Cadastros de Famílias no Estado com Perfil Cadastro Único
+
+__Idioma:__
+Português (pt-BR)
+
+ __Soluções utilizadas para abertura deste conjunto de dados:__
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"Igd,Indice gestao descentralizada,MI Social,MISocial,matriz de informação social,visdata";"72";"0";"425"
+"Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome";"Índice de Gestão Descentralizada dos Municípios - IGD-M";"O __Índice de Gestão Descentralizada do Município (IGD-M)__ mede a qualidade das ações realizadas pelo município nas ações de cadastramento, de atualização cadastral e de acompanhamento das condicionalidades de educação e saúde. Também verifica se o município aderiu ao Sistema Único de Assistência Social (SUAS) e se as gestões e os Conselhos municipais registraram, no Sistema SuasWeb, as informações relativas à prestação de contas.
+
+No cálculo do índice, são consideradas ainda a quantidade de registros de Acompanhamento Familiar realizados pelo município no Sistema de Condicionalidades (Sicon) e a data da última atualização dos dados referentes à gestão municipal realizada no Sistema de Gestão do Programa Bolsa Família (SIGPBF).
+
+Com base no valor do IGD-M alcançado, o Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) calcula, a cada mês, quanto cada município vai receber. Os recursos financeiros são repassados apenas  para os municípios que tenham alcançado índices mínimos nas taxas e na média das taxas do cálculo do IGD-M, além de terem aderido à gestão do Suas e registrado a comprovação dos gastos e a aprovação da prestação de contas do ano anterior no Sistema SuasWeb.
+
+**Neste conjunto de dados temos as seguintes variáveis:**
+
+* __PBF:__ Programa Bolsa Família
+* __PAB:__ Programa Auxílio Brasil
+
+__IGD-M PBF - Taxas__  
+
+* __codigo_ibge:__ Código IBGE do município
+* __anomes_s:__ Ano e mês de referência
+* __tx_acomp_freq_escol_f:__ TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Bolsa Família no município)
+* __tx_acomp_agenda_saude_f:__ TAAS - Taxa de Acompanhamento de Agenda de Saúde
+* __tx_atual_cad_f:__ TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo)
+* __igdm_f:__ Índice de Gestão Descentralizada por Município
+* __igd_pbf_fator_redutor_conforme_saldo_f:__ Fator redutor conforme saldo (a partir de 2023).
+
+__IGD-M PBF - Valores Calculados__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ ano e mês de referência
+* __vl_cal_sem_icent_f:__ valor calculado sem incentivos
+* __prop_fam_em_desc_cond_acom_f:__ Proporção de famílias em descumprimento de condicionalidades acompanhadas
+* __gst_mun_sigpbf_at_menos_1_f:__ Dados da gestão municipal no SIGPBF atualizados há menos de 1 ano
+* __vl_tot_incent_f:__ Valor Total de Incentivos
+* __vl_cal_com_incent_f:__  Valor Calculado com Incentivos
+* __teto_rep_igdm_f:__ Teto de repasse do IGD-M
+* __vl_rep_mes_f:__ Valor repassado no mês
+* __mt_imp_rep_s:__ Motivo(s) que impede(m) o repasse
+
+__IGD-M PBF - Público utilizado para composição do cálculo__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ Ano e mês de referência
+* __igd_pbf_qtd_pessoas_com_freq_escolar_informada_i:__ Crianças e adolescentes das famílias do Programa Bolsa Família com frequência escolar informada
+* __igd_pbf_qtd_total_criancas_adolescentes_pbf_i:__ Total de crianças e adolescentes das famílias do Programa Bolsa Família no município
+* __igd_pbf_qtd_pessoas_cond_saude_informada_i:__ Público do Programa Bolsa Família com condicionalidades de saúde informada
+* __igd_pbf_qtd_total_publico_saude_i:__ Total de público com perfil saúde no município
+* __igd_pbf_qtd_atualizacoes_cad_ate_meio_sm_i:__ Atualizações de cadastros  - Perfil CadÚnico até 1/2 salário mínimo
+* __igd_pbf_qtd_familias_cad_ate_meio_sm_i:__ Cadastros  de Famílias com Perfil CadÚnico até 1/2 salário mínimo
+
+__IGD-M PAB - Taxas__  
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ ano e mês de referência
+* __igd_pab_tafe_f:__ TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Auxílio Brasil no município)
+* __igd_pab_taas_f:__ TAAS - Taxa de Acompanhamento de Agenda de Saúde
+* __igd_pab_tac_f:__ TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo)
+* __igd_pab_igdm_f:__ Índice de Gestão Descentralizada por Município - IGD-M
+* __igd_pab_fator_redutor_f:__ Fator redutor conforme saldo (a partir de 2023)
+
+__IGD-M PAB - Valores Calculados__
+
+* __codigo_ibge:__ código ibge do município
+* __anomes_s:__ ano e mês de referência
+* __igd_pab_vl_teto_repasse_igdm_f:__ Teto de repasse do IGD-M
+* __igd_pab_vl_calculado_sem_incentivos_f:__ Valor Calculado sem Incentivos
+* __igd_pab_vl_incentivo_1_f:__ Incentivo 1 - Proporção de famílias em descumprimento de condicionalidades acompanhadas
+* __igd_pab_vl_incentivo_2_f:__ Incentivo 2 - Dados da gestão municipal no SIGPAB atualizados há menos de 1 ano
+* __igd_pab_vl_total_incentivos_f:__ Valor Total de Incentivos
+* __igd_pab_vl_calculado_com_incentivos_f:__  Valor Calculado com Incentivos
+* __igd_pab_vl_repassado_igdm_f:__ Valor repassado no mês
+* __igd_pab_motiv_imped_repasse_s:__ Motivos que impedem o repasse
+
+__IGD-M PAB - Público utilizado para composição do cálculo__
+
+* __codigo_ibge:__ Código IBGE do município
+* __anomes_s:__ Ano e mês de referência
+* __igd_pab_qtd_pessoas_com_freq_escolar_informada_i:__ Crianças e adolescentes das famílias do Programa Auxílio Brasil  com frequência escolar informada
+* __igd_pab_qtd_total_criancas_adolescentes_pab_i:__ Total de crianças e adolescentes das famílias do Programa Auxílio Brasil no município
+* __idg_pab_qtd_pessoas_cond_saude_informada_i:__ Público do Programa Auxílio Brasil com condicionalidades de saúde informada
+* __igd_pbf_qtd_total_publico_saude_i:__ Total de público com perfil saúde no município
+* __igd_pbf_qtd_atualizacoes_cad_ate_meio_sm_i:__ Atualizações de cadastros  - Perfil CadÚnico até 1/2 salário mínimo
+* __igd_pbf_qtd_familias_cad_ate_meio_sm_i:__ Cadastros  de Famílias com Perfil CadÚnico até 1/2 salário mínimo
+
+__Idioma:__
+Português (pt-BR)
+
+ __Soluções utilizadas para abertura deste conjunto de dados:__
+
+__VIS DATA:__  é a ferramenta informacional sucessora da Matriz de Informações Sociais concebida em 2005. O VIS DATA se utiliza do conceito de base de dados para armazenar e gerir diversos indicadores e variáveis.
+
+Acesse o [VIS DATA](https://aplicacoes.mds.gov.br/sagi/vis/data3/data-explorer.php)
+
+__Documenta Wiki:__ é uma ferramenta online que busca concentrar a documentação e as informações mais detalhadas (os metadados) dos programs e dos indicadores de monitoramento.
+
+Acesse o [Documenta Wiki - Bolsa Família](https://wiki-sagi.cidadania.gov.br/en/home/DS/NBF)";"Igd,Indice gestao descentralizada,MI Social,MISocial,beneficio,matriz de informação social,visdata";"72";"4";"4699"

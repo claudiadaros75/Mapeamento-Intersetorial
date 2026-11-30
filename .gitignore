@@ -61,6 +61,14 @@ data/inep_censo_escolar_*_+_cadastro_escolar_do_inep*.csv
 # scripts/commands/escolas_dados__cruzar_censo_2025_cnefe.py
 data/inep_+cnef.csv
 
+# MDS: ZIPs mensais do Portal da Transparencia (100 MB a 1,2 GB cada, com dados
+# por beneficiario) - ver docs/plotando-entidades-assistencias.org, "Portal da Transparencia"
+data/mdasfcf/portal_transparencia/
+
+# CNPJ da Receita: ZIPs mensais (~7 GB) e o recorte de assistencia social -
+# use scripts/commands/receita_cnpj__extrair_assistencia_social.py
+data/receita_cnpj/
+
 # -------------------------------------------------------------
 # Rascunhos locais
 # -------------------------------------------------------------

@@ -1,0 +1,2753 @@
+#+TITLE: Entidades de assistência social no mapa
+#+SUBTITLE: Fontes: Receita Federal (CNPJ) e MDS (CNEAS e outros)
+#+AUTHOR: Projeto de aprendizagem
+#+LANGUAGE: pt-br
+#+OPTIONS: toc:2 num:t ^:{}
+#+STARTUP: overview
+
+* Resumo
+
+O objetivo é plotar no mapa as *entidades de assistência social* (organizações da
+sociedade civil que atendem famílias, crianças, idosos, pessoas com deficiência,
+população de rua...), sobre as malhas do IBGE e ao lado das escolas, para o
+mapeamento intersetorial educação x assistência social.
+
+Há duas fontes possíveis:
+
+| Fonte                  | O que é                                          | Situação (2026-11-23)        | Papel no projeto            |
+|------------------------+--------------------------------------------------+------------------------------+-----------------------------|
+| *Receita Federal (CNPJ)* | Cadastro de todas as organizações com CNPJ      | No ar, atualizado todo mês   | *Fonte em uso agora*        |
+| *MDS (CNEAS)*          | Cadastro oficial das entidades da rede SUAS      | Fora do ar (manutenção)      | Fonte oficial, quando voltar |
+
+*Decisão:* trazer agora os dados da *Receita*, com o script
+=scripts/commands/receita_cnpj__extrair_assistencia_social.py=, e usar o CNEAS do MDS
+quando o VIS DATA voltar, para confirmar quais dessas entidades são de fato da rede
+SUAS (cruzamento pelo CNPJ).
+
+Nenhuma das duas fontes traz latitude/longitude das entidades, só endereço e CEP.
+Nos dois casos, o caminho até o mapa é o mesmo: *geocodificar no CNEFE* (como foi
+feito com as escolas), validar contra a malha municipal e gerar uma camada no Leaflet.
+
+O documento está organizado assim:
+
+1. [[*Comparação das duas fontes][Comparação das duas fontes]]: o que cada uma tem e não tem.
+2. [[*A rede SUAS][A rede SUAS]]: o que é, pública e privada, e quais dados existem.
+3. [[*Fonte 1: Receita Federal (CNPJ), em uso][Fonte 1: Receita Federal]]: arquivos, colunas, filtros, script e teste.
+4. [[*Fonte 2: MDS, aguardando o VIS DATA][Fonte 2: MDS]]: o catálogo de 45 conjuntos, o CNEAS e o que está disponível.
+5. [[*Do dado ao mapa (comum às duas fontes)][Do dado ao mapa]]: malhas, código de município, *como se obtém a latitude e a longitude* e camada.
+6. [[*Tarefa 1: primeiro mapa, uma organização = um ponto na sede][Tarefa 1]]: o primeiro mapa, uma organização por ponto, na sede.
+7. [[*Próximos passos][Próximos passos]].
+
+* Comparação das duas fontes
+
+| Aspecto                        | Receita Federal (CNPJ)                                   | MDS (CNEAS)                                        |
+|--------------------------------+----------------------------------------------------------+----------------------------------------------------|
+| Quem entra                     | Toda organização que *declarou* atividade de assistência social | Só as *inscritas* no conselho de assistência social |
+| Tamanho esperado               | Maior (dezenas de milhares)                              | Menor, mais preciso                                |
+| Atualização                    | Mensal                                                   | Anual (recursos 2023 a 2026)                       |
+| Identificação                  | CNPJ, razão social, nome fantasia                        | CNPJ, razão social, nome fantasia, código CNEAS    |
+| Endereço                       | Logradouro, número, complemento, bairro, CEP             | Idem                                               |
+| Coordenada                     | Não                                                      | Não                                                |
+| Município                      | Código da Receita (SIAFI), *não* IBGE                    | Código IBGE                                        |
+| O que a entidade faz           | Só o CNAE (ex.: "assistência social sem alojamento")     | Serviços ofertados (convivência, acolhimento...)   |
+| Nível de proteção (SUAS)       | Não                                                      | Básica, especial de média ou alta complexidade     |
+| Unidades / filiais             | Estabelecimentos filiais com endereço próprio            | Tabela de Ofertas com endereço próprio             |
+| Situação                       | Ativa, suspensa, inapta, baixada                         | Situação do cadastro                               |
+| Acesso hoje                    | Download direto, sem login                               | Bloqueado (servidor do MDS em manutenção)          |
+
+*Como as duas se completam:* a Receita dá o universo, atualizado, e o CNEAS diz
+quem é reconhecido pela rede SUAS e o que oferta. Quando o CNEAS voltar, o
+cruzamento pelo =cnpj= marca cada entidade da Receita como "no CNEAS" ou "fora do
+CNEAS", e traz os serviços e o nível de proteção para as que estiverem.
+
+* A rede SUAS
+
+** O que é o SUAS
+
+O *SUAS (Sistema Único de Assistência Social)* é o sistema público que organiza a
+assistência social no Brasil, nos moldes do SUS na saúde. Foi desenhado pela
+Política Nacional de Assistência Social (PNAS, 2004), regulamentado pela NOB/SUAS
+(2005) e passou a constar em lei em 2011, quando a Lei 12.435 alterou a LOAS (Lei
+Orgânica da Assistência Social, Lei 8.742/1993).
+
+A gestão é compartilhada entre União, estados, DF e municípios. Cada esfera tem um
+*órgão gestor*, um *fundo* de assistência social (por onde passa o dinheiro) e um
+*conselho* com participação da sociedade (CNAS, conselhos estaduais e conselhos
+municipais, os CMAS). Os serviços estão padronizados na *Tipificação Nacional dos
+Serviços Socioassistenciais* (Resolução CNAS 109/2009).
+
+** Os níveis de proteção
+
+| Proteção                        | Para quem                                         | Unidades e serviços típicos                                              |
+|---------------------------------+---------------------------------------------------+--------------------------------------------------------------------------|
+| *Básica*                        | Famílias em vulnerabilidade, para prevenir riscos | CRAS (PAIF), Serviço de Convivência e Fortalecimento de Vínculos (SCFV), centros de convivência |
+| *Especial de média complexidade* | Direitos violados, mas vínculo familiar mantido  | CREAS (PAEFI), Centro POP (população de rua), Centro-Dia (pessoa com deficiência), abordagem social, medidas socioeducativas em meio aberto |
+| *Especial de alta complexidade* | Quem precisa sair de casa, temporária ou definitivamente | Acolhimento institucional (abrigos, casas-lar, ILPIs, residências inclusivas, repúblicas), família acolhedora |
+
+** A rede socioassistencial: pública e privada
+
+A *rede SUAS* (ou rede socioassistencial) é o conjunto de quem presta esses serviços:
+
+- *Rede pública (estatal):* as unidades dos municípios e estados: CRAS, CREAS,
+  Centros POP, unidades de acolhimento públicas. São milhares (mais de 8 mil CRAS).
+- *Rede privada:* as *entidades de assistência social* (associações, fundações,
+  organizações religiosas sem fins lucrativos, art. 3º da LOAS) que ofertam serviços,
+  programas ou projetos. Para fazer parte do SUAS, a entidade precisa estar *inscrita
+  no conselho municipal de assistência social* (art. 9º da LOAS), e a inscrição é
+  registrada no *CNEAS*. Muitos serviços de acolhimento e de convivência são feitos
+  por elas, às vezes com recursos públicos.
+
+É por isso que o projeto tem duas camadas possíveis de "assistência social":
+
+| Camada                    | Fonte                                              | Nosso caso                     |
+|---------------------------+----------------------------------------------------+--------------------------------|
+| Rede pública (CRAS, CREAS) | MDS: Unidades de Atendimento, CadSUAS, Censo SUAS | Aguardando o VIS DATA          |
+| Rede privada inscrita     | MDS: CNEAS                                         | Aguardando o VIS DATA          |
+| Universo das entidades    | Receita: CNPJ com CNAE de assistência social       | *Tarefa 1, em andamento*       |
+
+A Receita não diz se a entidade é da rede SUAS: uma entidade com CNAE de
+assistência social pode não estar inscrita no conselho, e portanto não ser da rede.
+Só o cruzamento com o CNEAS responde.
+
+** Quais dados do SUAS existem e onde estão
+
+Verificado em 2026-11-23.
+
+| Base                        | O que tem                                                                 | Granularidade             | Onde                                        | Situação         |
+|-----------------------------+---------------------------------------------------------------------------+---------------------------+---------------------------------------------+------------------|
+| *CNEAS*                     | Entidades privadas inscritas e suas ofertas (serviço, nível de proteção, endereço) | Por entidade e oferta | VIS DATA (dados.gov.br)                     | Fora do ar       |
+| *Unidades de Atendimento*   | CRAS, CREAS, Centro POP, Centro-Dia, acolhimento, *com coordenada*        | Por unidade               | VIS DATA (dados.gov.br)                     | Fora do ar       |
+| *Censo SUAS*                | Questionário anual de CRAS, CREAS, Centros POP, acolhimento, centros de convivência, conselhos e gestão (estrutura, equipe, serviços) | Por unidade (microdados) | Vigilância Socioassistencial (=aplicacoes.mds.gov.br/snas/vigilancia/=) | Fora do ar |
+| *CadSUAS*                   | Cadastro de unidades, órgãos gestores, fundos, conselhos e profissionais | Totais por município no dados.gov.br | VIS DATA                      | Fora do ar       |
+| *RMA*                       | Atendimentos mensais registrados por CRAS, CREAS e Centros POP            | Por unidade e mês         | VIS DATA                                    | Fora do ar       |
+| Prontuário Eletrônico, SISC, SUASWEB, IGD | Atendimentos, convivência, repasses, índices de gestão      | Totais por município      | VIS DATA                                    | Fora do ar       |
+| MOPS (Mapas Estratégicos)   | Mapas prontos de equipamentos e programas                                 | Por município             | =aplicacoes.mds.gov.br/sagi/mops/=          | Fora do ar       |
+| Wiki SAGI                   | Documentação dos programas e indicadores                                  | —                         | [[https://wiki-sagi.mds.gov.br/home/DS]]    | No ar            |
+| CNPJ da Receita             | Universo aproximado da rede privada                                       | Por estabelecimento       | Receita Federal                             | No ar (em uso)   |
+| Mapa das OSC (IPEA)         | Todas as OSCs, com área de atuação; CEBAS-Assistência                    | Por organização           | [[https://mapaosc.ipea.gov.br/base-dados]]  | No ar            |
+
+Resumo: *o SUAS tem muitos dados abertos*, inclusive com endereço e coordenada das
+unidades, mas *todos* passam hoje pelos servidores do MDS, em manutenção. Quando
+voltarem, as prioridades são o CNEAS (rede privada) e as Unidades de Atendimento
+(rede pública, já com coordenada); o Censo SUAS vem depois, para caracterizar
+cada unidade.
+
+* Fonte 1: Receita Federal (CNPJ), em uso
+
+** Por que a Receita
+
+O CNEAS, a fonte oficial, está inacessível desde 2026-11-21 (ver
+[[*Situação: fora do ar][Situação: fora do ar]]). O cadastro de CNPJ da Receita está no ar, é atualizado
+todo mês e cobre todas as organizações, inclusive as de assistência social.
+
+*Isto não é o CNEAS.* O CNEAS lista as organizações inscritas no conselho de
+assistência social e reconhecidas como parte da rede SUAS. A Receita só sabe qual
+atividade a organização declarou. O resultado é um *universo aproximado*: maior que o
+CNEAS, com organizações que nunca se inscreveram, e possivelmente sem algumas que
+declararam outra atividade.
+
+** Onde estão os arquivos
+
+- Página: [[https://arquivos.receitafederal.gov.br/index.php/s/gn672Ad4CF8N6TK]]
+  (o antigo =dadosabertos.rfb.gov.br/CNPJ/= não responde mais)
+- Caminho: =Dados/Cadastros/CNPJ/AAAA-MM/=, uma pasta por mês desde 2023-05
+  (~6 a 7 GB cada). A mais recente é =2026-11=.
+- Link direto de um arquivo (WebDAV público, sem login):
+  =https://arquivos.receitafederal.gov.br/public.php/dav/files/gn672Ad4CF8N6TK/Dados/Cadastros/CNPJ/2026-11/Cnaes.zip=
+- O layout dos campos está em =Documentos/= na raiz do compartilhamento.
+
+| Arquivo                   | Conteúdo                                          | Tamanho (2026-11) |
+|---------------------------+---------------------------------------------------+-------------------|
+| =Estabelecimentos0..9.zip= | Endereço, CEP, município, CNAE, situação          | ~5,5 GB (o 0 tem 2,3 GB) |
+| =Empresas0..9.zip=         | Razão social, *natureza jurídica*                 | ~1,4 GB           |
+| =Municipios.zip=           | Código de município da Receita -> nome            | 43 KB             |
+| =Cnaes.zip=, =Naturezas.zip= | Tabelas de códigos                              | poucos KB         |
+
+Os CSVs não têm cabeçalho, usam =;=, aspas e Latin-1.
+
+** Os arquivos e as colunas
+
+Os CSVs não têm cabeçalho; os nomes abaixo vêm do layout oficial
+(=Documentos/= na raiz do compartilhamento). Para as entidades bastam
+*Estabelecimentos + Empresas + Municipios*.
+
+*** Estabelecimentos (=Estabelecimentos0..9.zip=, ~5,5 GB): essencial
+
+Uma linha por unidade (matriz e cada filial). Tem o endereço e a atividade.
+
+|   # | Coluna                                                       | Uso para as entidades                    |
+|-----+--------------------------------------------------------------+------------------------------------------|
+| 1–3 | CNPJ básico (8 dígitos), ordem (4), dígito verificador (2)   | Identificação; juntos formam o CNPJ      |
+|   4 | Matriz/filial (1 = matriz, 2 = filial)                       | Separar sede de unidades                 |
+|   5 | Nome fantasia                                                | Nome no popup                            |
+|   6 | Situação cadastral (01 nula, 02 ativa, 03 suspensa, 04 inapta, 08 baixada) | Filtro: só 02              |
+| 7–8 | Data e motivo da situação                                    | Quando e por que fechou                  |
+| 9–10 | Cidade e país no exterior                                   | —                                        |
+|  11 | Data de início da atividade                                  | Idade da entidade                        |
+|  12 | CNAE principal                                               | *Filtro de atividade*                    |
+|  13 | CNAEs secundários (lista separada por vírgula)               | *Filtro de atividade*                    |
+| 14–19 | Tipo de logradouro, logradouro, número, complemento, bairro, CEP | *Endereço, para geocodificar*       |
+|  20 | UF                                                           |                                          |
+|  21 | Código do município (Receita/SIAFI)                          | Mantido em =municipio_rfb= e convertido em =codigo_ibge= |
+| 22–27 | DDD e telefones 1 e 2, DDD e fax                           | Fora (dado de contato)                   |
+|  28 | E-mail                                                       | Fora (pode ser dado pessoal)             |
+| 29–30 | Situação especial e data                                   | Raro                                     |
+
+*** Empresas (=Empresas0..9.zip=, ~1,4 GB): essencial
+
+Uma linha por CNPJ básico (a organização como um todo).
+
+| # | Coluna                                   | Uso                                                      |
+|---+------------------------------------------+----------------------------------------------------------|
+| 1 | CNPJ básico                              | Liga com Estabelecimentos                                |
+| 2 | Razão social                             | Nome oficial                                             |
+| 3 | Natureza jurídica                        | *Filtro: associação, fundação ou organização religiosa*  |
+| 4 | Qualificação do responsável              | Pouco útil                                               |
+| 5 | Capital social                           | Quase sempre 0 em associações                            |
+| 6 | Porte (00, 01 micro, 03 pequeno, 05 demais) | Pouco útil para associações                           |
+| 7 | Ente federativo responsável              | Só para órgãos públicos                                  |
+
+*** Os outros arquivos da pasta
+
+| Arquivo                     | Conteúdo                                                        | Uso aqui                       |
+|-----------------------------+-----------------------------------------------------------------+--------------------------------|
+| =Socios0..9.zip=            | Dirigentes: nome, CPF/CNPJ mascarado, qualificação, data de entrada, faixa etária | Não usar: dados de pessoas |
+| =Simples.zip=               | Opção pelo Simples Nacional e MEI                               | Não serve a associações        |
+| =Municipios.zip=            | Código de município da Receita → nome                           | *Ponte para o IBGE*            |
+| =Cnaes.zip=                 | Código CNAE → descrição                                         | Nomes das atividades           |
+| =Naturezas.zip=             | Código de natureza jurídica → descrição                         | Nomes das naturezas            |
+| =Qualificacoes.zip=, =Motivos.zip=, =Paises.zip= | Tabelas de códigos                         | Não usadas                     |
+
+As tabelas de códigos têm 2 colunas: código e descrição.
+
+** Os filtros
+
+Os códigos foram conferidos nas tabelas da própria Receita (=Cnaes.zip=,
+=Naturezas.zip=) de 2026-11.
+
+*Atividade (CNAE)*, principal ou secundária:
+
+| CNAE    | Descrição                                                        | Padrão    |
+|---------+------------------------------------------------------------------+-----------|
+| 8800600 | Serviços de assistência social sem alojamento                    | sim       |
+| 8730101 | Orfanatos                                                        | sim       |
+| 8730102 | Albergues assistenciais                                          | sim       |
+| 8730199 | Assistência social em residências coletivas e particulares n.e.  | sim       |
+| 8711502 | Instituições de longa permanência para idosos                    | =--ampliado= |
+| 8711503 | Assistência a deficientes físicos, imunodeprimidos, convalescentes | =--ampliado= |
+| 8711504 | Centros de apoio a pacientes com câncer e com AIDS               | =--ampliado= |
+| 8720401 | Centros de assistência psicossocial                              | =--ampliado= |
+| 8720499 | Assistência psicossocial a portadores de distúrbios psíquicos etc. | =--ampliado= |
+
+Os do grupo ampliado aparecem no CNEAS (ILPIs, APAEs, comunidades terapêuticas),
+mas misturam muitas clínicas com fins lucrativos; por isso ficam de fora por padrão.
+O filtro de natureza jurídica abaixo já tira as empresas.
+
+*Natureza jurídica* (só organizações da sociedade civil, como no CNEAS):
+=3999= Associação Privada, =3069= Fundação Privada, =3220= Organização Religiosa.
+As unidades públicas (CRAS, CREAS) não entram: estão no conjunto "Unidades de
+Atendimento" do MDS.
+
+*Situação cadastral:* só =02= (ativa).
+
+** O script
+
+=scripts/commands/receita_cnpj__extrair_assistencia_social.py= (só biblioteca padrão
+do Python):
+
+#+begin_src sh
+python3 scripts/commands/receita_cnpj__extrair_assistencia_social.py            # 2026-11, Brasil
+python3 scripts/commands/receita_cnpj__extrair_assistencia_social.py --mes 2026-10
+python3 scripts/commands/receita_cnpj__extrair_assistencia_social.py --ampliado
+python3 scripts/commands/receita_cnpj__extrair_assistencia_social.py --partes 9  # teste rápido
+#+end_src
+
+Como funciona:
+
+1. *Estabelecimentos:* baixa um ZIP por vez, lê o CSV de dentro sem descompactar
+   no disco, guarda as linhas ativas com CNAE de assistência social e *apaga o ZIP*
+   (=--manter-zip= para guardar). O pico de espaço é o maior ZIP, ~2,3 GB.
+2. *Empresas:* a natureza jurídica não está em Estabelecimentos, e sim em Empresas,
+   ligada pelos 8 primeiros dígitos do CNPJ (=cnpj_basico=). O script lê Empresas e
+   descarta o que não for associação, fundação privada ou organização religiosa.
+3. *Município IBGE:* o código de município da Receita é o do SIAFI/TOM, *não o do
+   IBGE*. O script converte por UF + nome normalizado contra a malha municipal.
+   Dos 5.572 municípios da Receita, 16 não batiam pelo nome (grafia antiga: PARATI,
+   BRASOPOLIS, BOA SAUDE = Januário Cicco...) e estão numa tabela fixa no script.
+4. Grava =data/receita_cnpj/assistencia_social_2026-11.csv= (fora do git).
+
+Telefone e e-mail ficam de fora de propósito: não servem ao mapa e podem ser
+dados pessoais.
+
+Colunas da saída: =cnpj=, =razao_social=, =nome_fantasia=, =matriz_filial=,
+=natureza_juridica=, =natureza_descricao=, =cnae=, =cnae_descricao=, =cnae_onde=
+(principal/secundário), =inicio_atividade=, =logradouro=, =numero=, =complemento=,
+=bairro=, =cep=, =uf=, =municipio_rfb=, =municipio=, =codigo_ibge=.
+
+O município sai em três colunas, sem perder o código original da Receita:
+
+| Coluna          | Exemplo    | Origem                                                         | Para quê                                   |
+|-----------------+------------+----------------------------------------------------------------+--------------------------------------------|
+| =municipio_rfb= | =0643=     | Coluna 21 de Estabelecimentos, como veio da Receita (SIAFI/TOM) | Rastrear a origem; juntar com outros dados da Receita e do Portal da Transparência |
+| =municipio=     | ACRELANDIA | =Municipios.zip= da Receita (código → nome)                    | Leitura humana                             |
+| =codigo_ibge=   | =1200013=  | Malha do IBGE, por UF + nome normalizado (ou tabela fixa dos 16 nomes antigos) | Juntar com a malha, o CNEFE e o MDS |
+
+Se =codigo_ibge= ficar vazio (município não reconhecido), o script lista os casos no
+fim da execução, e =municipio_rfb= continua preenchido para corrigir depois.
+
+** Teste (2026-11-23)
+
+Com =--partes 9= (1 de 10 arquivos, 4,75 milhões de estabelecimentos, 2,5 min):
+4.009 estabelecimentos ativos com CNAE de assistência social. Só 94 passaram para a
+saída porque, no teste, a natureza vem só de =Empresas9=, que não corresponde a
+=Estabelecimentos9= (o script avisa). Nas 94, o código IBGE saiu em 100%.
+Projeção para o Brasil: ~40 mil candidatos antes do filtro de natureza.
+
+O teste mostrou um ponto de interpretação: *71% entraram só pelo CNAE secundário*.
+Muitas igrejas e associações declaram assistência social como atividade
+secundária. A coluna =cnae_onde= permite separar:
+
+- =principal=: a organização *é* de assistência social. Mais perto do CNEAS.
+- =secundario=: ela *também* faz assistência social. Universo amplo.
+
+No mapa, a sugestão é mostrar as duas com cores diferentes, ou só =principal= por padrão.
+
+** O que a Receita não tem
+
+- *Inscrição no conselho de assistência social:* não dá para saber se a entidade é
+  da rede SUAS. Só o CNEAS responde isso.
+- *Serviços ofertados e nível de proteção:* a Receita só tem o CNAE, bem genérico.
+- *Unidades públicas:* CRAS e CREAS são órgãos das prefeituras e não aparecem com
+  essas naturezas jurídicas. Estão no conjunto "Unidades de Atendimento" do MDS.
+- *Coordenada:* como o CNEAS, só endereço.
+
+Uma vantagem: as *filiais*. Uma entidade grande (uma APAE estadual, uma rede
+religiosa) tem várias unidades com endereço próprio, parecido com as "Ofertas" do
+CNEAS, e o script guarda todas.
+
+* Fonte 2: MDS, aguardando o VIS DATA
+
+** Situação: fora do ar
+
+Em 2026-11-21 e de novo em 2026-11-23, o VIS DATA e os serviços da SAGI
+(=aplicacoes.mds.gov.br/sagi/...=), de onde vêm quase todos os recursos,
+redirecionavam para a página de aviso de manutenção do MDS (ver
+[[file:features/mapa-cneas.md][mapa-cneas.md]] e a tabela de verificação na seção
+do catálogo). Enquanto eles não voltarem, os downloads dos tipos A, B e C estão
+travados. No CNEAS, todos os 16 recursos apontam para esse serviço; não há cópia
+direta no dados.gov.br.
+
+Para checar se voltou:
+
+#+begin_src sh
+curl -sL -o /dev/null -w '%{url_effective}\n' https://aplicacoes.mds.gov.br/sagi/vis/data3/
+# fora do ar: termina em https://www.gov.br/mds/pt-br/avisos
+#+end_src
+
+** O catálogo do MDS (=data/mdasfcf/conjunto-dados.csv=)
+
+O arquivo =data/mdasfcf/conjunto-dados.csv= *não é uma tabela de pontos*. É o
+*catálogo* dos conjuntos de dados que o MDS (Ministério do Desenvolvimento e
+Assistência Social, Família e Combate à Fome) publica no
+[[https://dados.gov.br/dados/organizacoes/visualizar/ministerio-do-desenvolvimento-e-assistencia-social-familia-e-combate-a-fome][dados.gov.br]]:
+45 linhas, uma por conjunto, com nome, descrição (dicionário de variáveis), tags e
+contagem de recursos e downloads. Ele serve para *escolher o que baixar*.
+
+O CSV usa =;= como separador, UTF-8 com BOM, e as descrições têm quebras de linha
+dentro das aspas. Para ler:
+
+#+begin_src python
+import csv
+
+with open("data/mdasfcf/conjunto-dados.csv", encoding="utf-8-sig") as f:
+    conjuntos = list(csv.DictReader(f, delimiter=";"))
+
+# Colunas: Organização, Nome, Descrição, Tags,
+#          Quantidade Recursos, Quantidade Reusos, Quantidade Downloads
+#+end_src
+
+A classificação abaixo foi feita procurando, na =Descrição=, as variáveis
+=codigo_ibge= / =ibge=, =latitude= / =georef=, =endereco= / =logradouro= / =cep=.
+
+Os 45 conjuntos caem em quatro tipos, conforme a informação geográfica:
+
+| Tipo | O que o conjunto traz                | Conjuntos | Como entra no mapa                                  |
+|------+--------------------------------------+-----------+-----------------------------------------------------|
+| A    | Coordenada (lat/lon) pronta          |         2 | Pontos, direto                                      |
+| B    | Endereço, sem coordenada             |         1 | Pontos, depois de geocodificar no CNEFE             |
+| C    | Totais por município (=codigo_ibge=) |        29 | Cores na malha municipal (coroplético), não pontos  |
+| D    | Sem chave geográfica no dicionário   |        13 | Fora, por enquanto                                  |
+
+** Os conjuntos do MDS que interessam às entidades
+
+| Conjunto                                       | Tipo | O que traz                                                  | Papel                                   |
+|------------------------------------------------+------+-------------------------------------------------------------+-----------------------------------------|
+| *CNEAS*                                        | B    | Entidades (sede) e Ofertas (serviços), com endereço, 2023–2026 | *A fonte oficial das entidades*      |
+| *Unidades de Atendimento da Assistência Social* | A   | CRAS, CREAS, Centro POP, Centro Dia, Acolhimento, com coordenada | A rede *pública*, que a Receita não cobre |
+| *CEBAS*                                        | C    | Entidades certificadas como beneficentes                    | Marcar entidades certificadas           |
+| *CADSUAS*                                      | C    | Quantidade de CRAS, CREAS, conselhos por município          | Conferir totais                         |
+
+O plano do CNEAS (campos, geocodificação G1 a G4) está em
+[[file:features/mapa-cneas.md][features/mapa-cneas.md]].
+
+*** Tipo A: já têm coordenada
+
+| Conjunto                                                  | Recursos | Campos de posição                       | Observação                                   |
+|-----------------------------------------------------------+----------+-----------------------------------------+----------------------------------------------|
+| Unidades de Atendimento da Assistência Social             |       65 | =georef_location=, =endereco=, =cep=, =ibge= | CRAS, CREAS, Centro POP, Centro Dia, Acolhimento |
+| Equipamentos Públicos de Segurança Alimentar e Nutricional - 2019 |        2 | =p_latitude=, =p_longitude=, =ibge=        | Restaurantes populares, cozinhas, bancos de alimentos; só 2019 |
+
+*Unidades de Atendimento* é o melhor ponto de partida: é a rede pública do SUAS
+(CRAS e CREAS estão em quase todo município), é o conjunto mais baixado entre os
+geográficos (3.551 downloads) e já vem com coordenada. Além disso, completa o
+CNEAS: o CNEAS cobre as *entidades privadas*, as Unidades cobrem os *equipamentos
+públicos*.
+
+O formato exato de =georef_location= ainda precisa ser conferido depois do
+download (provavelmente o texto ="lat,lon"=, mas pode ser outra ordem).
+
+*** Tipo B: endereço sem coordenada
+
+| Conjunto | Campos de posição                                    | Plano                                    |
+|----------+------------------------------------------------------+------------------------------------------|
+| CNEAS    | =codigo_ibge=, logradouro, número, bairro, CEP        | Geocodificar no CNEFE 2022 (níveis G1 a G4) |
+
+Este já tem plano próprio: [[file:features/mapa-cneas.md][features/mapa-cneas.md]].
+
+*** Tipo C: totais por município
+
+Estes conjuntos trazem =codigo_ibge= + =anomes= + contagens e valores. Não há
+um ponto por família ou por benefício: há um número por município e por mês.
+
+- Transferência de renda: Bolsa Família, Bolsa Família - Benefícios Básicos e
+  Variáveis, Auxílio Brasil (descontinuado), Auxílio Gás, BPC por município pagador
+- Cadastro Único: Famílias inscritas, Pessoas inscritas, faixas de renda per capita,
+  cadastro atualizado, Cadastro Único por faixas de renda (descontinuado)
+- Rede SUAS: CADSUAS (quantidade de CRAS, CREAS, Centro POP, conselhos, profissionais...),
+  SUASWEB, Prontuário Eletrônico do SUAS, SISC, SIMPETI, CEBAS
+- Condicionalidades: SICON Educação, Saúde, Acompanhamento Familiar, Repercussões
+- Segurança alimentar e inclusão produtiva: PAA, ADA, Programa Cisternas,
+  Fomento Rural, Plano Progredir (descontinuado), Criança Feliz
+- Gestão: IGD-M, IGD-E
+
+Para o projeto, os mais interessantes ao lado das escolas são *SICON - Educação*
+(frequência escolar dos beneficiários do Bolsa Família) e *Cadastro Único por faixa
+de renda*.
+
+*** Tipo D: sem chave geográfica no dicionário
+
+Pagamentos e saques do Bolsa Família, Auxílio Brasil e BPC, Auxílio Emergencial,
+Microdados amostrais do Cadastro Único, Censo SUAS, CNAS, RMA, Acessuas, Postos de
+Cadastramento do Cadastro Único, gestores e coordenadores do Bolsa Família 2018.
+
+A descrição destes não lista as variáveis. Alguns podem ter município ou endereço
+dentro dos arquivos (Censo SUAS e Postos de Cadastramento são candidatos); só
+abrindo para saber.
+
+** Como obter os conjuntos do MDS
+
+O =conjunto-dados.csv= é a exportação da lista de conjuntos da organização MDS no
+dados.gov.br. Cada linha é um conjunto, e a coluna =Descrição= traz, na maioria
+dos casos, o dicionário de variáveis (=* __campo__: descrição=). As tabelas abaixo
+foram geradas a partir dessa coluna. Quando a descrição não lista os campos, o
+dicionário precisa ser consultado na página do conjunto ou na Wiki SAGI.
+
+1. *Abrir a página do conjunto no dados.gov.br.* Entrar em
+   [[https://dados.gov.br/dados/organizacoes/visualizar/ministerio-do-desenvolvimento-e-assistencia-social-familia-e-combate-a-fome][dados.gov.br > Organização MDS]]
+   e buscar pelo nome do conjunto. A página só carrega pelo navegador (é feita em
+   JavaScript). Endereços confirmados:
+   - [[https://dados.gov.br/dados/conjuntos-dados/cneas--cadastro-nacional-de-entidades-de-assistencia-social][CNEAS]]
+   - [[https://dados.gov.br/dados/conjuntos-dados/indice-de-gestao-descentralizada-dos-municipios---igd-m][IGD-M]]
+2. *Aba "Recursos" > "Acessar o recurso".* Cada recurso é um arquivo (CSV ou JSON)
+   de um ano ou recorte. No CNEAS, cada recurso é uma consulta ao serviço
+   =aplicacoes.mds.gov.br/sagi/servicos/misocial_mes_equipamento/= (um Solr do MDS
+   com parâmetros =q=, =fq=, =fl=, =rows=, =wt=). O mesmo serviço alimenta o
+   VIS DATA, então quase todos os conjuntos dependem dele.
+3. *Por script:* a API do dados.gov.br (=/dados/api/publico/...=) responde 401 sem
+   chave. A chave é gratuita: entrar com a conta gov.br no portal e gerar o token
+   em "Minha conta". Com ela dá para listar os recursos e os links de cada conjunto
+   sem o navegador, e escrever o =mds_*__baixar_dados.py=.
+4. *Alternativas fora do MDS:* pagamentos e saques de Bolsa Família, BPC, Auxílio
+   Brasil e Auxílio Emergencial estão também no
+   [[https://portaldatransparencia.gov.br/download-de-dados][Portal da Transparência]]
+   (download direto, por mês).
+5. *Documentação:* a [[https://wiki-sagi.mds.gov.br/home/DS][Wiki SAGI]] (Documenta
+   Wiki) explica cada programa e indicador, e está no ar.
+6. *O que não estiver publicado* (por exemplo, coordenadas do CNEAS): pedido pela
+   Lei de Acesso à Informação no [[https://falabr.cgu.gov.br][Fala.BR]].
+
+*** Como a disponibilidade foi verificada (2026-11-23)
+
+| Endereço                                                            | Resultado                                  |
+|---------------------------------------------------------------------+--------------------------------------------|
+| =aplicacoes.mds.gov.br/sagi/vis/data3/= (VIS DATA)                  | Redireciona para gov.br/mds/pt-br/avisos   |
+| =aplicacoes.mds.gov.br/sagi/servicos/misocial_mes_equipamento/=     | Redireciona para a página de avisos        |
+| =aplicacoes.mds.gov.br/sagi/servicos/misocial/=                     | Redireciona para a página de avisos        |
+| =aplicacoes.mds.gov.br/sagi/portal/= (microdados do CadÚnico)       | Redireciona para a página de avisos        |
+| =aplicacoes.mds.gov.br/sagi-paineis/= (painéis)                     | Redireciona para a página de avisos        |
+| =dados.gov.br= (páginas dos conjuntos)                              | No ar (só pelo navegador)                  |
+| =dados.gov.br/dados/api/publico/...=                                | 401: exige chave                           |
+| =portaldatransparencia.gov.br/download-de-dados/...=                | No ar (BPC, Novo Bolsa Família, Auxílio Brasil, Auxílio Emergencial) |
+| =wiki-sagi.mds.gov.br= (Wiki SAGI)                                  | No ar                                      |
+
+A página de avisos diz que o serviço está temporariamente indisponível, em
+manutenção preventiva de segurança.
+
+Significado da coluna "Situação":
+
+- *Indisponível:* os arquivos ficam no VIS DATA/SAGI, que está fora do ar.
+  Conferido recurso a recurso no CNEAS. Nos demais, a descrição aponta para o
+  VIS DATA ou para =aplicacoes.mds.gov.br=.
+- *Alternativa no ar:* há download no Portal da Transparência. A página abre, mas
+  os arquivos ainda não foram baixados nem conferidos contra o conjunto do
+  dados.gov.br.
+- *Não verificado:* a descrição não diz onde ficam os arquivos. O mais provável é
+  que também estejam na SAGI do MDS, mas isso só se confirma abrindo "Recursos".
+
+*** Resumo: os 45 conjuntos e a situação em 2026-11-23
+
+| Conjunto | Tipo | Recursos | Downloads | Situação | Onde baixar |
+|-|-|-|-|-|-|
+| Equipamentos Públicos de Segurança Alimentar e Nutricional - 2019 | A | 2 | 476 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| Unidades de Atendimento da Assistência Social | A | 65 | 3551 | Indisponível | VIS DATA / SAGI do MDS |
+| CNEAS – Cadastro Nacional de Entidades de Assistência Social | B | 16 | 1542 | Indisponível | VIS DATA / SAGI do MDS |
+| Auxílio Brasil (Descontinuado) | C | 4 | 1807 | Indisponível | VIS DATA / SAGI do MDS |
+| Auxílio Gás dos Brasileiros | C | 10 | 1181 | Indisponível | VIS DATA / SAGI do MDS |
+| Ação de Distribuição de Alimentos (ADA) | C | 32 | 808 | Indisponível | VIS DATA / SAGI do MDS |
+| BPC por município pagador | C | 46 | 4508 | Indisponível | VIS DATA / SAGI do MDS |
+| Bolsa Família | C | 109 | 19317 | Indisponível | VIS DATA / SAGI do MDS |
+| Bolsa Família - Benefícios Básicos e Variáveis | C | 24 | 6513 | Indisponível | VIS DATA / SAGI do MDS |
+| CADSUAS - Sistema de Cadastro do Sistema Único de Assistência Social (SUAS) | C | 40 | 1569 | Indisponível | VIS DATA / SAGI do MDS |
+| Cadastro Único - Famílias/Pessoas por faixas de renda per capita (Descontinuado) | C | 59 | 5837 | Indisponível | VIS DATA / SAGI do MDS |
+| Certificação de Entidades Beneficentes de Assistência Social - CEBAS | C | 6 | 6814 | Indisponível | VIS DATA / SAGI do MDS |
+| Famílias inscritas no Cadastro Único | C | 15 | 3602 | Indisponível | VIS DATA / SAGI do MDS |
+| Famílias inscritas no Cadastro Único por faixa de renda per capita | C | 16 | 2433 | Indisponível | VIS DATA / SAGI do MDS |
+| Famílias por faixa de renda com cadastro atualizado no Cadastro Único | C | 12 | 1755 | Indisponível | VIS DATA / SAGI do MDS |
+| Pessoas inscritas no Cadastro Único | C | 15 | 3367 | Indisponível | VIS DATA / SAGI do MDS |
+| Pessoas inscritas no Cadastro Único por faixa de renda per capita | C | 16 | 2948 | Indisponível | VIS DATA / SAGI do MDS |
+| Plano Progredir (Descontinuado) | C | 15 | 458 | Indisponível | VIS DATA / SAGI do MDS |
+| Programa Cisternas | C | 23 | 1951 | Indisponível | VIS DATA / SAGI do MDS |
+| Programa Criança Feliz | C | 41 | 1521 | Indisponível | VIS DATA / SAGI do MDS |
+| Programa Fomento Rural | C | 90 | 2939 | Indisponível | VIS DATA / SAGI do MDS |
+| Programa de Aquisição de Alimentos (PAA) | C | 28 | 6693 | Indisponível | VIS DATA / SAGI do MDS |
+| Prontuário Eletrônico do SUAS | C | 2 | 405 | Indisponível | VIS DATA / SAGI do MDS |
+| SICON - Sistema de Condicionalidades de Educação | C | 30 | 769 | Indisponível | VIS DATA / SAGI do MDS |
+| SICON - Sistema de Condicionalidades de Recursos Online e Acompanhamento Familiar | C | 54 | 886 | Indisponível | VIS DATA / SAGI do MDS |
+| SICON - Sistema de Condicionalidades de Saúde | C | 36 | 915 | Indisponível | VIS DATA / SAGI do MDS |
+| SICON - Sistema de Repercussões por Descumprimento de Condicionalidades no Programa Bolsa Família | C | 34 | 662 | Indisponível | VIS DATA / SAGI do MDS |
+| SIMPETI - Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil | C | 6 | 408 | Indisponível | VIS DATA / SAGI do MDS |
+| SISC - Sistema de Informações do Serviço de Convivência e Fortalecimento de Vínculos | C | 8 | 1055 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| SUASWEB – Sistema de Gestão do SUAS | C | 146 | 2895 | Indisponível | VIS DATA / SAGI do MDS |
+| Índice de Gestão Descentralizada dos Estados - IGD-E | C | 72 | 425 | Indisponível | VIS DATA / SAGI do MDS |
+| Índice de Gestão Descentralizada dos Municípios - IGD-M | C | 72 | 4699 | Indisponível | VIS DATA / SAGI do MDS |
+| Auxílio Brasil - Pagamentos (Descontinuado) | D | 17 | 908 | Alternativa no ar | Portal da Transparência |
+| Auxílio Emergencial (AE) - (Descontinuado) | D | 2 | 913 | Alternativa no ar | Portal da Transparência |
+| BPC - Pagamentos | D | 2 | 1604 | Alternativa no ar | Portal da Transparência |
+| Bolsa Família - Pagamentos | D | 103 | 6863 | Alternativa no ar | Portal da Transparência |
+| Bolsa Família - Saques | D | 60 | 865 | Alternativa no ar | Portal da Transparência |
+| Censo SUAS | D | 1 | 1354 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| Conselho Nacional de Assistência Social (CNAS) | D | 7 | 197 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| Coordenador Estadual Bolsa Família - 2018 | D | 1 | 165 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| Gestor Municipal Bolsa Família - 2018 | D | 1 | 160 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| Microdados amostrais do Cadastro Único | D | 9 | 2308 | Indisponível | VIS DATA / SAGI do MDS |
+| Postos de Cadastramento do Cadastro Único | D | 1 | 334 | Indisponível | VIS DATA / SAGI do MDS |
+| Registro Mensal de Atendimentos - RMA | D | 21 | 2028 | Não verificado | origem não informada na descrição; provavelmente SAGI do MDS |
+| SIS Acessuas - Programa de Promoção do Acesso ao Mundo do Trabalho | D | 2 | 231 | Indisponível | VIS DATA / SAGI do MDS |
+
+*** Campos e acesso de cada conjunto
+
+**** Equipamentos Públicos de Segurança Alimentar e Nutricional - 2019
+:PROPERTIES:
+:TIPO: A
+:RECURSOS: 2
+:DOWNLOADS: 476
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* A  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "Equipamentos Públicos de Segurança Alimentar e Nutricional - 2019"
+- *Tags:* Equipamentos Públicos,mds,segurança alimentar
+- *Campos (11):*
+
+| Campo | Descrição |
+|-+-|
+| =ibge= | Código IBGE |
+| =uf= | Sigla da Unidade Federativa |
+| =cidade= | Nome do município |
+| =tipo_equipamento= | Tipo do equipamento |
+| =nome= | Nome do equipamento |
+| =endereco= | Endereço |
+| =bairro= | Bairro |
+| =p_latitude= | Latitude |
+| =p_longitude= | Longitude |
+| =situacao= | Situação do equipamento |
+| =orgao_gestor= | Nome do Órgão Gestor |
+
+**** Unidades de Atendimento da Assistência Social
+:PROPERTIES:
+:TIPO: A
+:RECURSOS: 65
+:DOWNLOADS: 3551
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* A  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Unidades de Atendimento da Assistência Social"
+- *Tags:* CENTRO POP,CRAS,CREAS,SNAS,assistência social,atendimento ao cidadão,mi social,vis data
+- *Campos (15):*
+
+| Campo | Descrição |
+|-+-|
+| =id_equipamento= | código que identifica o equipamento |
+| =ibge= | código ibge da cidade no qual o equipamento se encontra |
+| =uf= | sigla da uF onde o equipamento se encontra |
+| =cidade= | nome do município em que o equipamento se encontra |
+| =nome= | nome do equipamento |
+| =responsavel= | nome do gestor responsável pelo equipamento |
+| =telefone= | telefone de contato do equipamento |
+| =endereco= | endereço onde se localiza o equipamento |
+| =numero= | número referente ao endereço |
+| =complemento= | complemento do endereço |
+| =referencia= | referência do endereço |
+| =bairro= | bairo em que se localiza o equipamento |
+| =cep= | CEP do equipamento |
+| =georef_location= | ponto de georeferenciamento do equipamento |
+| =data_atualizacao= | data em que estas informações foram atualizadas. |
+
+**** CNEAS – Cadastro Nacional de Entidades de Assistência Social
+:PROPERTIES:
+:TIPO: B
+:RECURSOS: 16
+:DOWNLOADS: 1542
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* B  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "CNEAS – Cadastro Nacional de Entidades de Assistência Social"
+- *Tags:* Assistencia Social,CNEAS,MI Social,Ministério da Cidadania,mi social,misocial,vistada
+- *Campos (30):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =cneas_entidade_nome_municipio_s= | Nome do Município |
+| =cneas_entidade_sigla_uf_s= | UF |
+| =cneas_cod_entidade_s= | Código da Entidade |
+| =cneas_entidade_numero_cnpj_s= | CNPJ |
+| =cneas_entidade_razao_social_s= | Nome Empresarial |
+| =cneas_entidade_nome_fantasia_s= | Nome Fantasia |
+| =cneas_entidade_endereco_logradouro_s= | Logradouro do Endereço |
+| =cneas_entidade_endereco_numero_s= | Número do endereço |
+| =cneas_entidade_endereco_complemento_s= | Complemento do endereço |
+| =cneas_entidade_endereco_bairro_s= | Bairro |
+| =cneas_entidade_endereco_cep_s= | CEP |
+| =cneas_entidade_situacao_cadastro_s= | Situação do cadastro |
+| =cneas_entidade_dt_extracao_s= | Data de extração |
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =cneas_oferta_nome_municipio_s= | Nome do Município |
+| =cneas_oferta_sigla_uf_s= | UF |
+| =cneas_oferta_numero_cnpj_s= | CNPJ |
+| =cneas_oferta_cod_servico_s= | Código do Serviço |
+| =cneas_oferta_nome_servico_s= | Nome do Serviço |
+| =cneas_oferta_cod_nivel_protecao_s= | Código do nível de proteção |
+| =cneas_oferta_desc_nivel_protecao_s= | Nível de Proteção |
+| =cneas_oferta_endereco_logradouro_s= | Logradouro do Endereço |
+| =cneas_oferta_endereco_numero_s= | Número do endereço |
+| =cneas_oferta_endereco_complemento_s= | Complemento do Endereço |
+| =cneas_oferta_endereco_bairro_s= | Bairro |
+| =cneas_oferta_endereco_cep_s= | CEP |
+| =cneas_oferta_dt_extracao_s= | Data de extração |
+
+**** Auxílio Brasil (Descontinuado)
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 4
+:DOWNLOADS: 1807
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Auxílio Brasil (Descontinuado)"
+- *Tags:* MI Social,auxilio brasil,benefício,combate à pobreza,mi social,programa auxílio brasil,programa social,renda básica
+- *Campos (15):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código IBGE do município da família beneficiária. |
+| =anomes_s= | Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família. |
+| =pab_qtd_fam_benef_i= | Famílias Beneficiárias do Auxílio Brasil |
+| =pab_valor_pago_d= | Valor Total repassado do Auxílio Brasil |
+| =pab_valor_medio_d= | Valor médio do Auxílio Brasil |
+| =pab_extraordinario_qtd_fam_i= | Famílias beneficiárias ao Benefício Extraordinário |
+| =pab_extraordinario_valor_pago_d= | Valores repassados do Benefício Extraordinário |
+| =pab_extraordinario_valor_medio_d= | Valor médio do Benefício Extraordinário |
+| =pab_qtd_beneficios_primeira_infancia_i= | Total de Benefícios Primeira Infância (BPI) |
+| =pab_qtd_beneficios_comp_familiar_crianca_i= | Total de Benefícios Composição Familiar - Criança (BCC) |
+| =pab_qtd_beneficios_comp_familiar_adolescente_i= | Total de Benefícios Composição Familiar - Adolescente (BCA) |
+| =pab_qtd_beneficios_comp_familiar_jovem_i= | Total de Benefícios Composição Familiar - Jovem (BCJ) |
+| =pab_qtd_beneficios_comp_familiar_gestante_i= | Total de Benefícios Composição Familiar - Gestante (BCG) |
+| =pab_qtd_beneficios_superacao_extr_pobreza_i= | Total de Benefícios para Superação da Extrema Pobreza (BSP) |
+| =pab_qtd_beneficios_compensatorio_transitorio_i= | Total de Benefícios Compensatórios Transitórios (BCOMP) |
+
+**** Auxílio Gás dos Brasileiros
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 10
+:DOWNLOADS: 1181
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Auxílio Gás dos Brasileiros"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/PAG
+- *Tags:* Assistência social,MI Social,MISocial,Ministério da Cidadania,auxílio gás,inclusão social,mds,visdata
+- *Campos (8):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_fam_benef_aux_gas= | quantidade de famílias beneficiárias do Auxílio Gás |
+| =valor_total_fam_benef_aux_gas= | valor total repassado às famílias beneficiárias do Auxílio Gás |
+| =valor_medio_aux_gas= | valor médio do benefício Auxílio Gás |
+| =qtd_pessoas_benef_aux_gas= | quantidade de pessoas beneficiárias do Auxílio Gás |
+| =qtd_rf_feminino_benef_aux_gas= | quantidade de responsáveis familiares do sexo feminino beneficiárias do Auxílio Gás |
+| =perc_rf_feminino_aux_gas= | percentual de responsáveis familiares do sexo feminino beneficiárias do Auxílio Gás |
+
+**** Ação de Distribuição de Alimentos (ADA)
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 32
+:DOWNLOADS: 808
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Ação de Distribuição de Alimentos (ADA)"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/ADA
+- *Tags:* ADA,MI Social,alimentos,emergência,emergências,misocial,segurança alimentar,visdata
+- *Campos (24):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_cestas_alim_entr_fam_indigenas= | quantidade de cestas de alimentos entregues às famílias indígenas |
+| =qtd_cestas_alim_entr_fam_quilombolas= | quantidade de cestas de alimentos entregues às famílias quilombolas |
+| =qtd_cestas_alim_entr_fam_extrativistas= | quantidade de cestas de alimentos entregues às famílias extrativistas |
+| =qtd_cestas_alim_entr_fam_pescadores= | quantidade de cestas de alimentos entregues às famílias de pescadores |
+| =qtd_cestas_alim_entr_fam_atend_emergencial= | quantidade de cestas de alimentos entregues às famílias em atendimentos emergenciais |
+| =qtd_cestas_alim_entr_fam_assentados= | quantidade de cestas de alimentos entregues às famílias assentadas/acampadas |
+| =qtd_cestas_alim_entr_fam_catadores= | quantidade de cestas de alimentos entregues às famílias de catadores de material reciclável |
+| =qtd_cestas_alim_entr_fam_ciganas= | quantidade de cestas de alimentos entregues às famílias ciganas |
+| =qtd_cestas_alim_entr_fam_rural= | quantidade de cestas de alimentos entregues às familias de população rural |
+| =qtd_total_cestas_alim_entr= | quantidade de cestas de alimentos entregues a todos os segmentos |
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =kg_alim_entr_fam_indigenas= | quilos de alimentos entregues às famílias indígenas |
+| =kg_alim_entr_fam_quilombolas= | quilos de alimentos entregues às famílias quilombolas |
+| =kg_alim_entr_fam_extrativistas= | quilos de alimentos entregues às famílias extrativistas |
+| =kg_alim_entr_fam_pescadores= | quilos de alimentos entregues às famílias de pescadores |
+| =kg_alim_entr_fam_atendimento_emergencial= | quilos de alimentos entregues às famílias em atendimentos emergenciais |
+| =kg_alim_entr_fam_assentados= | quilos de alimentos entregues às famílias assentadas/acampadas |
+| =kg_alim_entr_fam_catadores= | quilos de alimentos entregues às famílias de catadores de material reciclável |
+| =kg_alim_entr_fam_ciganas= | quilos de alimentos entregues às famílias ciganas |
+| =kg_alim_entr_fam_rural= | quilos de alimentos entregues às familias de população rural |
+| =kg_total_alim_entregues= | quilos de alimentos entregues a todos os segmentos |
+
+**** BPC por município pagador
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 46
+:DOWNLOADS: 4508
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "BPC por município pagador"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/BPC
+- *Tags:* assistencial,beneficio,bpc,matriz informação social,mi social,misocial
+- *Campos (8):*
+
+| Campo | Descrição |
+|-+-|
+| =ibge= | código ibge do município. |
+| =anomes= | Ano/mês de referência do dado. |
+| =bpc_ben= | quantidade bpc beneficiário total. |
+| =bpc_pcd_ben= | quantidade bpc portador deficiência beneficiário. |
+| =bpc_idoso_ben= | quantidade bpc idoso beneficiário. |
+| =bpc_pcd_val= | valor bpc portador deficiência. |
+| =bpc_idoso_val= | valor bpc idoso. |
+| =bpc_val= | valor bpc total. |
+
+**** Bolsa Família
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 109
+:DOWNLOADS: 19317
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Bolsa Família"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* MI Social,MISocial,Matriz de informação social,PBF,benefício,bolsa família,misocial,programa bolsa família,quantidade de famílias,vis data
+- *Campos (9):*
+
+| Campo | Descrição |
+|-+-|
+| =ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_familias_beneficiarias_bolsa_familia_s= | Quantidade de famílias beneficiárias do Programa Bolsa Família |
+| =valor_repassado_bolsa_familia_s= | Valor repassado para pagamento de benefícios do Programa Bolsa Família |
+| =pbf_vlr_medio_benef_f= | Valor médio dos benefícios pagos do Programa Bolsa Família |
+| =ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_familias_beneficiarias_bolsa_familia= | Quantidade de famílias beneficiárias do Programa Bolsa Família |
+| =valor_repassado_bolsa_familia= | Valor repassado para pagamento de benefícios do Programa Bolsa Família |
+
+**** Bolsa Família - Benefícios Básicos e Variáveis
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 24
+:DOWNLOADS: 6513
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Bolsa Família - Benefícios Básicos e Variáveis"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* PBF,beneficios,bolsa familia,matriz informacao social,mi social,misocial,programa bolsa familia,vis data
+- *Campos (21):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_ben_brc= | Qtde de Benefícios de Renda de Cidadania (BRC) |
+| =qtd_ben_bco= | Qtde de Benefícios Complementares (BCO) |
+| =qtd_ben_bpi= | Qtde de Benefícios Primeira Infância (BPI) |
+| =qtd_ben_bvg= | Qtde de Benefícios Variáveis Familiares Gestante (BVG) |
+| =qtd_ben_bvn= | Qtde Repassado de Benefícios Variáveis Familiares Nutriz (BVN) |
+| =qtd_ben_bva= | Qtde de Benefícios Variáveis Familiares Adolescente (BVA) |
+| =qtd_ben_bv= | Qtde de Benefícios Variáveis Familiares Criança (BV) |
+| =qtd_ben_bf= | Qtde de benefícios familiares |
+| =qtd_ben_bvbva= | Qtde de Benefícios Variáveis Familiares Criança (BV) e Adolescente (BVA) somados |
+| =qtd_ben_bet= | Qtde de Benefícios Extraordinários de Transição (BET) |
+| =qtd_ben_sus= | Qtde de Famílias com suspensão parcial do benefício pelo Seguro Defeso |
+| =ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_ben_bas= | Quantidade de benefícios básicos |
+| =qtd_ben_var= | Quantidade de benefícios variáveis |
+| =qtd_ben_bvj= | Quantidade de benefícios jovem |
+| =qtd_ben_bvn= | Quantidade de benefícios nutriz |
+| =qtd_ben_bvg= | Quantidade de benefícios gestantes |
+| =qtd_ben_bsp= | Quantidade de benefícios superação extrema pobreza |
+
+**** CADSUAS - Sistema de Cadastro do Sistema Único de Assistência Social (SUAS)
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 40
+:DOWNLOADS: 1569
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "CADSUAS - Sistema de Cadastro do Sistema Único de Assistência Social (SUAS)"
+- *Tags:* SUAS,cadastro,cadsuas,mi social,misocial,socioassistencial
+- *Campos (43):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =cadsuas_qtd_centro_convivencia_i= | Quantidade de Centro de Convivência |
+| =cadsuas_qtd_centro_pop_i= | Quantidade de Centro POP |
+| =cadsuas_qtd_centro_dia_similares_i= | Quantidade de Centro Dia e Similares |
+| =cadsuas_qtd_conselho_df_i= | Quantidade de Conselho DF |
+| =cadsuas_qtd_conselho_uf_i= | Quantidade de Conselho Estadual |
+| =cadsuas_qtd_conselho_mun_i= | Quantidade de Conselho Municipal |
+| =cadsuas_qtd_cras_i= | Quantidade de CRAS |
+| =cadsuas_qtd_creas_i= | Quantidade de CREAS |
+| =cadsuas_qtd_creas_regional_i= | Quantidade de CREAS Regional |
+| =cadsuas_qtd_fundo_df_i= | Quantidade de Fundo DF |
+| =cadsuas_qtd_fundo_uf_i= | Quantidade de Fundo Estadual |
+| =cadsuas_qtd_fundo_mun_i= | Quantidade de Fundo Municipal |
+| =cadsuas_qtd_conselho_nacional_i= | Quantidade de Conselho Nacional |
+| =cadsuas_qtd_outras_redes_socio_assist_i= | Quantidade de outras redes socio assistencial |
+| =cadsuas_qtd_secretaria_nac_i= | Quantidade de Secretaria Nacional |
+| =cadsuas_qtd_secretaria_df_i= | Quantidade de Secretaria DF |
+| =cadsuas_qtd_secretaria_uf_i= | Quantidade de Secretaria Estadual |
+| =cadsuas_qtd_mun_i= | Quantidade de Secretaria Municipal |
+| =cadsuas_qtd_unidade_acolhimento_i= | Quantidade de Unidade de Acolhimento |
+| =cadsuas_qtd_fundo_nac_i= | Quantidade de Fundo Nacional |
+| =cadsuas_qtd_profissionais_distintos_i= | Quantidade de Profissionais distintos |
+| =cadsuas_qtd_profissionais_centro_convivencia_i= | Quantidade de Profissionais em Centros de Convivência |
+| =cadsuas_qtd_profissionais_centro_pop_i= | Quantidade de Profissionais em Centro POP |
+| =cadsuas_qtd_profissionais_centro_dia_similares_i= | Quantidade de Profissionais em Centro Dia e Similares |
+| =cadsuas_qtd_profissionais_conselho_df_i= | Quantidade de Profissionais em Conselho DF |
+| =cadsuas_qtd_profissionais_conselho_uf_i= | Quantidade de Profissionais em Conselho Estadual |
+| =cadsuas_qtd_profissionais_conselho_mun_i= | Quantidade de Profissionais em Conselho Municipal |
+| =cadsuas_qtd_profissionais_cras_i= | Quantidade de Profissionais em CRAS |
+| =cadsuas_qtd_profissionais_creas_i= | Quantidade de Profissionais em CREAS |
+| =cadsuas_qtd_profissionais_creas_regional_i= | Quantidade de Profissionais em CREAS Regional |
+| =cadsuas_qtd_profissionais_fundo_df_i= | Quantidade de Profissionais em Fundo DF |
+| =cadsuas_qtd_profissionais_fundo_uf_i= | Quantidade de Profissionais em Fundo Estadual |
+| =cadsuas_qtd_profissionais_fundo_mun_i= | Quantidade de Profissionais em Fundo Municipal |
+| =cadsuas_qtd_profissionais_conselho_nacional_i= | Quantidade de Profissionais em Conselho Nacional |
+| =cadsuas_qtd_profissionais_outras_redes_socio_assist_i= | Quantidade de Profissionais em Outras redes socio assistencial |
+| =cadsuas_qtd_profissionais_secretaria_nacional_i= | Quantidade de Profissionais em Secretaria Nacional |
+| =cadsuas_qtd_profissionais_secretaria_df_i= | Quantidade de Profissionais em Secretaria DF |
+| =cadsuas_qtd_profissionais_secretaria_uf_i= | Quantidade de Profissionais em Secretaria Estadual |
+| =cadsuas_qtd_profissionais_secretaria_mun_i= | Quantidade de Profissionais em Secretaria Municipal |
+| =cadsuas_qtd_profissionais_unidade_acolhimento_i= | Quantidade de Profissionais em Unidade de Acolhimento |
+| =cadsuas_qtd_profissionais_fundo_nacional_i= | Quantidade de Profissionais em Fundo Nacional |
+
+**** Cadastro Único - Famílias/Pessoas por faixas de renda per capita (Descontinuado)
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 59
+:DOWNLOADS: 5837
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Cadastro Único - Famílias/Pessoas por faixas de renda per capita (Descontinuado)"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata
+- *Campos (12):*
+
+| Campo | Descrição |
+|-+-|
+| =ibge= | código ibge do município |
+| =anomes= | Ano/mês de referência do dado |
+| =cadunico_tot_fam= | total de famílias cadastradas |
+| =cadunico_tot_pes= | total de pessoas cadastradas |
+| =cadunico_tot_fam_rpc_ate_meio_sm= | total de famílias com renda per capita até meio salário mínimo |
+| =cadunico_tot_pes_rpc_ate_meio_sm= | total de pessoas com renda per capita até meio salário mínimo |
+| =cadunico_tot_fam_pob= | total de famílias em situação de pobreza |
+| =cadunico_tot_pes_pob= | total de pessoas em situação de pobreza |
+| =cadunico_tot_fam_ext_pob= | total de famílias em situação de extrema pobreza |
+| =cadunico_tot_pes_ext_pob= | total de pessoas em situação de extrema pobreza |
+| =cadunico_tot_fam_pob_e_ext_pob= | total de famílias em situação de pobreza e de extrema pobreza |
+| =cadunico_tot_pes_pob_e_ext_pob= | total de pessoas em situação de pobreza e de extrema pobreza |
+
+**** Certificação de Entidades Beneficentes de Assistência Social - CEBAS
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 6
+:DOWNLOADS: 6814
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Certificação de Entidades Beneficentes de Assistência Social - CEBAS"
+- *Tags:* CEBAS,mds,mi social,misocial,visdata
+- *Campos (11):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município. |
+| =anome_s= | ano e mês de referência. |
+| =cebas_cnpj_entidade_s= | Número de identificação do Cadastro Nacional de Pessoa Jurídica (CNPJ). |
+| =cebas_razao_social_entidade_s= | Nome da Entidade constante no CNPJ. |
+| =cebas_status_certificacao_s= | Status da Certificação, podendo ser válida (possui requerimento de renovação protocolado tempestivamente, aguardando decisão de mérito) ou vigente (CEBAS deferido com data da validade da Certificação constante na portaria de deferimento publicada no Diário Oficial da União). |
+| =cebas_cod_status_certificacao_i= | Código do status da certificação, 1 - Válida, 2 - Vigente. |
+| =cebas_dt_inicio_certificacao_s= | Data de início da certificação. |
+| =cebas_dt_fim_certificacao_s= | Data fim da certificação. |
+| =cebas_dt_extracao_dados_s= | Data da extração dos dados. |
+| =cebas_qtd_certif_status_valida_i= | Quantidade de Entidades com status de Certificação válida. |
+| =cebas_qtd_certif_status_vigente_i= | Quantidade de Entidades com status de Certificação vigente. |
+
+**** Famílias inscritas no Cadastro Único
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 15
+:DOWNLOADS: 3602
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Famílias inscritas no Cadastro Único"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata
+- *Campos (3):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município. |
+| =anomes= | Ano/mês de referência do dado. |
+| =cadun_qtd_familias_cadastradas_i= | Quantidade total de famílias inscritas no Cadastro Único. |
+
+**** Famílias inscritas no Cadastro Único por faixa de renda per capita
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 16
+:DOWNLOADS: 2433
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Famílias inscritas no Cadastro Único por faixa de renda per capita"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata
+- *Campos (5):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município. |
+| =anomes= | Ano/mês de referência do dado. |
+| =qtd_fam_pob= | Quantidade de famílias em situação de pobreza, segundo a faixa do Programa Bolsa Família, inscritas no Cadastro Único |
+| =qtd_fam_baixa_renda= | Quantidade de famílias de baixa renda** inscritas no Cadastro Único |
+| =qtd_fam_acima_meio_sm= | Quantidade de famílias com renda per capita mensal acima de meio salário-mínimo*** inscritas no Cadastro Único |
+
+**** Famílias por faixa de renda com cadastro atualizado no Cadastro Único
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 12
+:DOWNLOADS: 1755
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Famílias por faixa de renda com cadastro atualizado no Cadastro Único"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata
+- *Campos (10):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município. |
+| =anomes= | Ano/mês de referência do dado. |
+| =cadun_qtd_familias_atualizadas_i= | Quantidade total de famílias com cadastro atualizado |
+| =cadun_qtd_familias_atualizadas_pobreza_pbf_i= | Quantidade de famílias em situação de pobreza, segundo a faixa do Programa Bolsa Família*, com cadastro atualizado |
+| =cadun_qtd_familias_atualizadas_baixa_renda_i= | Quantidade de famílias de baixa renda** com cadastro atualizado |
+| =cadun_qtd_familias_atualizadas_rfpc_ate_meio_sm_i= | Quantidade de famílias com renda per capita mensal até meio salário mínimo (Pobreza + Baixa renda) com cadastro atualizado |
+| =cadun_qtd_familias_atualizadas_rfpc_acima_meio_sm_i= | Quantidade de famílias com renda per capita mensal maior que meio salário-mínimo*** com cadastro atualizado |
+| =cadun_qtd_familias_atualizadas_renda_zero_i= | Quantidade de famílias com renda zero com cadastro atualizado |
+| =cadun_taxa_atualizacao_cadastral_d= | Taxa geral de atualização cadastral |
+| =cadun_taxa_atualizacao_cadastral_rfpc_ate_meio_sm_d= | Taxa de atualização cadastral das famílias com renda per capita mensal até meio salário mínimo (Pobreza + Baixa renda) |
+
+**** Pessoas inscritas no Cadastro Único
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 15
+:DOWNLOADS: 3367
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Pessoas inscritas no Cadastro Único"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* MISocial,cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata
+- *Campos (3):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município. |
+| =anomes= | Ano/mês de referência do dado. |
+| =cadun_qtd_pessoas_cadastradas_i= | Quantidade total de pessoas inscritas no Cadastro Único. |
+
+**** Pessoas inscritas no Cadastro Único por faixa de renda per capita
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 16
+:DOWNLOADS: 2948
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Pessoas inscritas no Cadastro Único por faixa de renda per capita"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* cadunico,extrema pobreza,matriz de informações sociais,mi social,ministério da cidadania,misocial,pobreza,renda per capita,visdata
+- *Campos (5):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município. |
+| =anomes= | Ano/mês de referência do dado. |
+| =qtd_pes_pob= | Quantidade de pessoas inscritas no Cadastro Único em famílias em situação de pobreza, segundo a faixa do Programa Bolsa Família |
+| =qtd_pes_baixa_renda= | Quantidade de pessoas inscritas no Cadastro Único em famílias de baixa renda |
+| =qtd_fam_acima_meio_sm= | Quantidade de pessoas inscritas no Cadastro Único em famílias com renda per capita mensal acima de meio salário mínimo |
+
+**** Plano Progredir (Descontinuado)
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 15
+:DOWNLOADS: 458
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Plano Progredir (Descontinuado)"
+- *Tags:* cadunico,emprego,mi social,misocial,progredir,qualificação profissional,visdata
+- *Campos (4):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código IBGE do município do cidadão cadastrado no Portal Progredir. |
+| =anome_s= | Ano e mês em que o cidadão realizou seu cadastro no Portal Progredir. |
+| =qtd_pessoas_inscritas_progredir_i= | Cadastros realizados no Portal Progredir - Quantidade de novos cadastros realizados por mês no Portal Progredir. |
+| =progredir_qtd_usuarios_ativos_cadastrados_i= | Usuários ativos no Portal Progredir - Quantidade de cidadãos que estão com seus cadastros ativos no Portal Progredir no mês de referência. (Dados disponíveis a partir de 11/2022). |
+
+**** Programa Cisternas
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 23
+:DOWNLOADS: 1951
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Programa Cisternas"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/PC
+- *Tags:* MI Social,cisternas,famílias rurais,mi social,programas sociais,seca,água
+- *Campos (4):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_cisternas_entregues_consumo= | quantidade de cisternas familiares de água para consumo entregues pelo MDS (acumulado) |
+| =qtd_cisternas_entregues_producao= | quantidade de cisternas familiares de água para produção entregues pelo MDS (acumulado) |
+
+**** Programa Criança Feliz
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 41
+:DOWNLOADS: 1521
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Programa Criança Feliz"
+- *Tags:* Direitos Humanos,assistência social,criança feliz,família,infância,mi social,misocial,primeira infância,visdata
+- *Campos (10):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =qtd_criancas_visitadas_pcf= | quantidade de crianças visitadas |
+| =visitas_realizadas_criancas_pcf= | total de visitas realizadas à crianças |
+| =qtd_gestantes_visitadas_pcf= | quantidade de gestantes visitadas |
+| =visitas_realizadas_gestantes_pcf= | total de visitas realizadas à gestantes |
+| =total_pessoas_visitadas_pcf= | total de pessoas visitadas |
+| =visitas_realizadas_gestantes_pcf= | total de visitas realizadas à gestantes |
+| =municipios_elegiveis_pcf= | municípios elegíveis |
+| =municipios_adesao_pcf= | adesão de municípios |
+
+**** Programa Fomento Rural
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 90
+:DOWNLOADS: 2939
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Programa Fomento Rural"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/PFR
+- *Tags:* Desenvolvimento Social,fomento rural,inclusão social,mds,mi social,misocial,visdata
+- *Campos (26):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código IBGE do município da família beneficiária. |
+| =anomes_s= | Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família. |
+| =formento_qtd_familias_beneficiarias_i= | Famílias beneficiárias do Programa Fomento Rural (ACUMULADO). |
+| =codigo_ibge= | Código IBGE do município da família beneficiária. |
+| =anomes_s= | Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família. |
+| =formento_qtd_fam_benef_indinegas_i= | Nº de famílias indígenas beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_quilombolas_i= | Nº de famílias quilombolas beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_ciganas_i= | Nº de famílias ciganas beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_comun_terreiro_i= | Nº de famílias pertencentes a comunidades de terreiro beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_extrativistas_i= | Nº de famílias extrativistas beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_pescadores_artesanais_i= | Nº de famílias de pescadores artesanais beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_ribeirinhas_i= | Nº de famílias ribeirinhas beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_agrilcultores_familiares_i= | Nº de famílias de agricultores familiares beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_assentados_ref_agraria_i= | Nº de famílias assentadas da Reforma Agrária beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_acampados_rurais_i= | Nº de famílias acampadas rurais beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_credito_fundiario_i= | Nº de famílias atendidas pelo Programa Nacional de Crédito Fundiário beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_atingidas_empr_infra_i= | Nº de famílias atingidas por empreendimentos de infraestrutura beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_presos_sist_carcerario_i= | Nº de famílias de presos do sistema carcerário beneficiárias do Programa Fomento Rural |
+| =formento_qtd_fam_benef_catadores_material_reciclado_i= | Nº de famílias de catadores de material reciclável beneficiárias do Programa Fomento Rural |
+| =formento_qtd_total_familias_benef_i= | Nº total de famílias beneficiárias do Programa Fomento Rural |
+| =codigo_ibge= | Código IBGE do município da família beneficiária. |
+| =anomes_s= | Ano e mês de referência da disponibilização da primeira parcela dos recursos para a família. |
+| =formento_qtd_rf_sexo_feminino_i= | Nº de mulheres beneficiárias do Programa Fomento Rural |
+| =formento_qtd_rf_sexo_masculino_i= | Nº de homens beneficiários do Programa Fomento Rural |
+| =formento_qtd_rf_sem_info_sexo_i= | Nº de beneficiários do Programa Fomento Rural sem informação de sexo |
+| =formento_qtd_total_rf_i= | Nº total de famílias beneficiárias do Programa Fomento Rural |
+
+**** Programa de Aquisição de Alimentos (PAA)
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 28
+:DOWNLOADS: 6693
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Programa de Aquisição de Alimentos (PAA)"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/PAA
+- *Tags:* Compra com doação simultânea,PAA,Pagamentos,Programa de Aquisição de Alimentos,Termo de Adesão,agricultura familiar,alimentação,alimentos,execução financeira,mi social,msocial,visdata
+- *Campos (25):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código IBGE do município |
+| =anomes_s= | Ano e mês de referência |
+| =agricultores_fornec_paa_i= | Agricultores familiares fornecedores do PAA |
+| =recur_pagos_agricul_paa_f= | Recursos financeiros pagos aos agricultores familiares |
+| =paa_qtd_agricul_familiar_sexo_masculino_i= | Agricultores familiares - sexo masculino |
+| =paa_qtd_agricul_familiar_sexo_feminino_i= | Agricultores familiares - sexo feminino |
+| =paa_qtd_agricul_familiar_sem_info_sexo_i= | Agricultores familiares - sem informação de sexo |
+| =paa_qtd_agricul_familiar_modal_compra_doacao_simul_i= | Agricultores familiares - compra com doação simultânea |
+| =paa_qtd_agricul_familiar_modal_incentivo_leite_i= | Agricultores familiares - incentivo a produção e consumo de leite |
+| =paa_qtd_agricul_familiar_modal_compra_direta_i= | Agricultores familiares - compra direta |
+| =paa_qtd_agricul_familiar_modal_formacao_estoque_i= | Agricultores familiares - apoio a formação de estoques |
+| =paa_qtd_agricul_familiar_modal_aquisicao_sementes_i= | Agricultores familiares - aquisição de sementes |
+| =paa_qtd_agricul_familiar_exec_compra_doacao_simul_i= | Agricultores familiares fornecedores do PAA |
+| =paa_vlr_pago_exec_compra_doacao_simul_d= | Recursos financeiros pagos aos agricultores familiares |
+| =paa_qtd_alim_adquiridos_exec_compra_doacao_simul_d= | Quantidade de quilos de alimentos adquiridos |
+| =paa_qtd_agricul_familiar_exec_incentivo_leite_i= | Agricultores familiares fornecedores do PAA |
+| =paa_vlr_pago_exec_incentivo_leite_d= | Recursos financeiros pagos aos agricultores familiares |
+| =paa_qtd_alim_adquiridos_exec_incentivo_leite_i= | Quantidade de litros de leite adquiridos |
+| =UF= | Sigla do estado da unidade executora (município, estado ou Distrito Federal) |
+| =Valor pactuado= | Recursos financeiros pactuados no âmbito do Plano Operacional |
+| =Valor pago= | Recursos financeiros pagos |
+| =Status= | Indica se os recursos estão liberados, bloqueados ou cancelados |
+| =paa_indicador_adesao_municipio_i= | Municípios com adesão ao programa de aquisição de alimentos |
+| =sigla_uf= | Uf do município aderido |
+| =municipio= | Nome do município aderido |
+
+**** Prontuário Eletrônico do SUAS
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 2
+:DOWNLOADS: 405
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Prontuário Eletrônico do SUAS"
+- *Tags:* Assistência Social,Ministério da Cidadania,SNAS,SUAS,mi social,misocial,visdata
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** SICON - Sistema de Condicionalidades de Educação
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 30
+:DOWNLOADS: 769
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SICON - Sistema de Condicionalidades de Educação"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* EDUCAÇÃO,RI social,Relatório de informações sociais,SAÚDE,bolsa família,condicionalidades,pbf,programa bolsa familia,sicon,visdata
+- *Campos (114):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =sicon_qtde_benef_perfil_educacao_4_5_anos_apartir_2023_l= | Total de beneficiários com perfil da condicionalidade de Educação (4 a 5 anos) |
+| =sicon_qtde_benef_acomp_educacao_4_5_anos_apartir_2023_l= | Beneficiários acompanhados na Educação (4 a 5 anos) |
+| =sicon_perc_benef_acomp_educacao_4_5_anos_apartir_2023_d= | Percentual de beneficiários acompanhados pela educação  (4 a 5 anos) |
+| =sicon_qtde_acomp_freq_acima_4_5_anos_apartir_2023_l= | Beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%) |
+| =sicon_perc_acomp_freq_acima_4_5_anos_apartir_2023_d= | Percentual de beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%) |
+| =sicon_qtde_benef_sem_info_freq_4_5_anos_apartir_2023_l= | Total de beneficiários sem informação de frequência escolar (4 a 5 anos) |
+| =sicon_perc_benef_sem_info_freq_4_5_anos_apartir_2023_d= | Beneficiários sem informação de frequência escolar (4 a 5 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_4_5_anos_apartir_2023_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 5 anos) |
+| =sicon_qtde_benef_nao_localizados_4_5_anos_apartir_2023_l= | Beneficiários não localizados no acompanhamento pela educação (4 a 5 anos) |
+| =sicon_perc_benef_nao_localizados_4_5_anos_apartir_2023_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 5 anos) |
+| =sicon_qtde_benef_perfil_educacao_6_15_anos_apartir_2023_l= | Total de beneficiários com perfil da condicionalidade de Educação (6 a 15 anos) |
+| =sicon_qtde_benef_acomp_educacao_6_15_anos_apartir_2023_l= | Beneficiários acompanhados na Educação  (6 a 15 anos) |
+| =sicon_perc_benef_acomp_educacao_6_15_anos_apartir_2023_d= | Percentual de beneficiários acompanhados pela educação (6 a 15 anos) |
+| =sicon_qtde_acomp_freq_acima_6_15_anos_apartir_2023_l= | Beneficiários acompanhados com frequência acima da exigida ( 6 a 15 anos - 75%) |
+| =sicon_perc_acomp_freq_acima_6_15_anos_apartir_2023_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (6 a 15 anos - 75%) |
+| =sicon_qtde_benef_sem_info_freq_6_15_anos_apartir_2023_l= | Beneficiários sem informação de frequência escolar (6 a 15 anos) |
+| =sicon_perc_benef_sem_info_freq_6_15_anos_apartir_2023_d= | Percentual de beneficiários sem informação de frequência escolar (6 a 15 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_6_15_anos_apartir_2023_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (6 a 15 anos) |
+| =sicon_qtde_benef_nao_localizados_6_15_anos_apartir_2023_l= | Beneficiários não localizados no acompanhamento pela educação (6 a 15 anos) |
+| =sicon_perc_benef_nao_localizados_6_15_anos_apartir_2023_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (6 a 15 anos) |
+| =sicon_qtde_benef_perfil_educacao_16_17_anos_apartir_2023_l= | Total de beneficiários com perfil educação (16 e 17 anos) - BCA |
+| =sicon_qtde_benef_acomp_educacao_16_17_anos_apartir_2023_l= | Beneficiários acompanhados na Educação (16 e 17 anos) - BCA |
+| =sicon_perc_benef_acomp_educacao_16_17_anos_apartir_2023_d= | Percentual de beneficiários acompanhados pela educação (16 e 17 anos) - BCA |
+| =sicon_qtde_acomp_freq_acima_16_17_anos_apartir_2023_l= | Beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA |
+| =sicon_perc_acomp_freq_acima_16_17_anos_apartir_2023_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA |
+| =sicon_qtde_benef_sem_info_freq_16_17_anos_apartir_2023_l= | Beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA |
+| =sicon_perc_benef_sem_info_freq_16_17_anos_apartir_2023_d= | Percentual de beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA |
+| =sicon_qtde_benef_acomp_sem_info_freq_16_17_anos_apartir_2023_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (16 a 17 anos) - BCA |
+| =sicon_qtde_benef_nao_localizados_16_17_anos_apartir_2023_l= | Beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA |
+| =sicon_perc_benef_nao_localizados_16_17_anos_apartir_2023_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA |
+| =sicon_qtde_benef_perfil_educacao_4_17_anos_apartir_2023_l= | Total de beneficiários com perfil da condicionalidade de Educação (4 a 17 anos) |
+| =sicon_qtde_benef_acomp_educacao_4_17_anos_apartir_2023_l= | Beneficiários acompanhados na Educação (4 a 17 anos) |
+| =sicon_perc_benef_acomp_educacao_4_17_anos_apartir_2023_d= | Percentual de beneficiários acompanhados pela educação (4 a 17 anos) |
+| =sicon_qtde_acomp_freq_acima_4_17_anos_apartir_2023_l= | Beneficiários acompanhados com frequência acima da exigida (4 a 17 anos) |
+| =sicon_perc_acomp_freq_acima_4_17_anos_apartir_2023_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (4 a 17 anos) |
+| =sicon_qtde_benef_sem_info_freq_4_17_anos_apartir_2023_l= | Beneficiários sem informação de frequência escolar (4 a 17 anos) |
+| =sicon_perc_benef_sem_info_freq_4_17_anos_apartir_2023_d= | Percentual de beneficiários sem informação de frequência escolar (4 a 17 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_4_17_anos_apartir_2023_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 17 anos) |
+| =sicon_qtde_benef_nao_localizados_4_17_anos_apartir_2023_l= | Beneficiários não localizados no acompanhamento pela educação (4 a 17 anos) |
+| =sicon_perc_benef_nao_localizados_4_17_anos_apartir_2023_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 17 anos) |
+| =sicon_qtde_benef_perfil_educacao_6_17_anos_apartir_2023_l= | Total de beneficiários com perfil da condicionalidade de Educação (6 a 17 anos) |
+| =sicon_qtde_benef_acomp_educacao_6_17_anos_apartir_2023_l= | Beneficiários acompanhados na Educação  (6 a 17 anos) |
+| =sicon_perc_benef_acomp_educacao_6_17_anos_apartir_2023_d= | Percentual de beneficiários acompanhados pela educação (6 a 17 anos) |
+| =sicon_qtde_acomp_freq_acima_6_17_anos_apartir_2023_l= | Beneficiários acompanhados com frequência acima da exigida ( 6 a 17 anos - 75%) |
+| =sicon_perc_acomp_freq_acima_6_17_anos_apartir_2023_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (6 a 17 anos - 75%) |
+| =sicon_qtde_benef_sem_info_freq_6_17_anos_apartir_2023_l= | Beneficiários sem informação de frequência escolar (6 a 17 anos) |
+| =sicon_perc_benef_sem_info_freq_6_17_anos_apartir_2023_d= | Percentual de beneficiários sem informação de frequência escolar (6 a 17 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_6_17_anos_apartir_2023_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência(6 a 17 anos) |
+| =sicon_qtde_benef_nao_localizados_6_17_anos_apartir_2023_l= | Beneficiários não localizados no acompanhamento pela educação (6 a 17 anos) |
+| =sicon_perc_benef_nao_localizados_6_17_anos_apartir_2023_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (6 a 17 anos) |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =sicon_qtde_benef_perfil_educacao_4_5_anos_pab_l= | Total de beneficiários com perfil da condicionalidade de Educação (4 a 5 anos) |
+| =sicon_qtde_benef_acomp_educacao_4_5_anos_pab_l= | Total de beneficiários com perfil da condicionalidade de Educação  (4 a 5 anos) |
+| =sicon_perc_benef_acomp_educacao_4_5_anos_pab_d= | Percentual de beneficiários acompanhados pela educação  (4 a 5 anos) |
+| =sicon_qtde_acomp_freq_acima_4_5_anos_pab_l= | Beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%) |
+| =sicon_perc_acomp_freq_acima_4_5_anos_pab_d= | Percentual de beneficiários acompanhados com frequência acima da exigida ( 4 a 5 anos - 60%) |
+| =sicon_qtde_benef_sem_info_freq_4_5_anos_pab_l= | Beneficiários sem informação de frequência escolar (4 a 5 anos) |
+| =sicon_perc_benef_sem_info_freq_4_5_anos_pab_d= | Percentual de beneficiários sem informação de frequência escolar (4 a 5 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_4_5_anos_pab_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 5 anos) |
+| =sicon_qtde_benef_nao_localizados_4_5_anos_pab_l= | Beneficiários não localizados no acompanhamento pela educação (4 a 5 anos) |
+| =sicon_perc_benef_nao_localizados_4_5_anos_pab_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 5 anos) |
+| =sicon_qtde_benef_perfil_educacao_6_15_anos_pab_l= | Total de beneficiários com perfil da condicionalidade de Educação (6 a 15 anos) |
+| =sicon_qtde_benef_acomp_educacao_6_15_anos_pab_l= | Beneficiários acompanhados na Educação (6 a 15 anos) |
+| =sicon_perc_benef_acomp_educacao_6_15_anos_pab_d= | Percentual de beneficiários acompanhados pela educação (6 a 15 anos) |
+| =sicon_qtde_acomp_freq_acima_6_15_anos_pab_l= | Beneficiários acompanhados com frequência acima da exigida (6 a 15 anos - 75%) |
+| =sicon_perc_acomp_freq_acima_6_15_anos_pab_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (6 a 15 anos - 75%) |
+| =sicon_qtde_benef_sem_info_freq_6_15_anos_pab_l= | Total de beneficiários sem informação de frequência escolar (6 a 15 anos) |
+| =sicon_perc_benef_sem_info_freq_6_15_anos_pab_d= | Beneficiários sem informação de frequência escolar (6 a 15 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_6_15_anos_pab_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (6 a 15 anos) |
+| =sicon_qtde_benef_nao_localizados_6_15_anos_pab_l= | Beneficiários não localizados no acompanhamento pela educação (6 a 15 anos) |
+| =sicon_perc_benef_nao_localizados_6_15_anos_pab_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (6 a 15 anos) |
+| =sicon_qtde_benef_perfil_educacao_16_17_anos_pab_l= | Total de beneficiários com perfil da condicionalidade de Educação (16 e 17 anos) - BCA |
+| =sicon_qtde_benef_acomp_educacao_16_17_anos_pab_l= | Beneficiários acompanhados na Educação (16 e 17 anos) - BCA |
+| =sicon_perc_benef_acomp_educacao_16_17_anos_pab_d= | Percentual de beneficiários acompanhados pela educação (16 e 17 anos) - BCA |
+| =sicon_qtde_acomp_freq_acima_16_17_anos_pab_l= | Beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA |
+| =sicon_perc_acomp_freq_acima_16_17_anos_pab_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) - BCA |
+| =sicon_qtde_benef_sem_info_freq_16_17_anos_pab_l= | Beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA |
+| =sicon_perc_benef_sem_info_freq_16_17_anos_pab_d= | Percentual de beneficiários sem informação de frequência escolar (16 a 17 anos) - BCA |
+| =sicon_qtde_benef_acomp_sem_info_freq_16_17_anos_pab_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (16 a 17 anos) - BCA |
+| =sicon_qtde_benef_nao_localizados_16_17_anos_pab_l= | Beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA |
+| =sicon_perc_benef_nao_localizados_16_17_anos_pab_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (16 e 17 anos) - BCA |
+| =sicon_qtde_benef_perfil_educacao_18_21_anos_pab_l= | Total de beneficiários com perfil da condicionalidade de Educação (18 a 21 anos) - BCJ |
+| =sicon_qtde_benef_acomp_educacao_18_21_anos_pab_l= | Beneficiários acompanhados na Educação (18 a 21 anos) - BCJ |
+| =sicon_perc_benef_acomp_educacao_18_21_anos_pab_d= | Percentual de beneficiários acompanhados pela educação (18 a 21 anos) - BCJ |
+| =sicon_qtde_acomp_freq_acima_18_21_anos_pab_l= | Beneficiários acompanhados com frequência acima da exigida (18 a 21 anos - 75%) - BCJ |
+| =sicon_perc_acomp_freq_acima_18_21_anos_pab_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (18 a 21 anos - 75%) - BCJ |
+| =sicon_qtde_benef_sem_info_freq_18_21_anos_pab_l= | Beneficiários sem informação de frequência escolar (18 a 21 anos) - BCJ |
+| =sicon_perc_benef_sem_info_freq_18_21_anos_pab_d= | Percentual de beneficiários sem informação de frequência escolar (18 a 21 anos) - BCJ |
+| =sicon_qtde_benef_acomp_sem_info_freq_18_21_anos_pab_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (18 a 21 anos) - BCJ |
+| =sicon_qtde_benef_nao_localizados_18_21_anos_pab_l= | Beneficiários não localizados no acompanhamento pela educação (18 a 21 anos) - BCJ |
+| =sicon_perc_benef_nao_localizados_18_21_anos_pab_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (18 a 21 anos) - BCJ |
+| =sicon_qtde_benef_perfil_educacao_4_21_anos_pab_l= | Total de beneficiários com perfil da condicionalidade de Educação (4 a 21 anos) |
+| =sicon_qtde_benef_acomp_educacao_4_21_anos_pab_l= | Beneficiários acompanhados na Educação (4 a 21 anos) |
+| =sicon_perc_benef_acomp_educacao_4_21_anos_pab_d= | Percentual de beneficiários acompanhados pela educação (4 a 21 anos) |
+| =sicon_qtde_acomp_freq_acima_4_21_anos_pab_l= | Beneficiários acompanhados com frequência acima da exigida (4 a 21 anos) |
+| =sicon_perc_acomp_freq_acima_4_21_anos_pab_d= | Percentual de beneficiários acompanhados com frequência acima da exigida (4 a 21 anos) |
+| =sicon_qtde_benef_sem_info_freq_4_21_anos_pab_l= | Beneficiários sem informação de frequência escolar (4 a 21 anos) |
+| =sicon_perc_benef_sem_info_freq_4_21_anos_pab_d= | Percentual de beneficiários sem informação de frequência escolar (4 a 21 anos) |
+| =sicon_qtde_benef_acomp_sem_info_freq_4_21_anos_pab_l= | Beneficiários localizados no acompanhamento pela educação mas sem informação de frequência (4 a 21 anos) |
+| =sicon_qtde_benef_nao_localizados_4_21_anos_pab_l= | Beneficiários não localizados no acompanhamento pela educação (4 a 21 anos) |
+| =sicon_perc_benef_nao_localizados_4_21_anos_pab_d= | Percentual de beneficiários não localizados no acompanhamento pela educação (4 a 21 anos) |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =sicon_qtde_benef_perfil_educacao_6_15_anos_ate_2019_l= | Total de beneficiários com perfil da condicionalidade de Educação (6 a 15 anos) |
+| =sicon_qtde_benef_acomp_educacao_6_15_anos_ate_2019_l= | Total de beneficiários acompanhados pela educação (6 a 15 anos) |
+| =sicon_qtde_acomp_freq_acima_6_15_anos_ate_2019_l= | Beneficiários acompanhados com frequência acima da exigida ( 6 a 15 anos - 85%) |
+| =sicon_qtde_benef_sem_info_6_15_anos_ate_2019_l= | Beneficiários sem informação de frequência escolar (6 a 15 anos) |
+| =sicon_qtde_benef_perfil_educacao_16_17_anos_ate_2019_l= | Total de beneficiários com perfil da condicionalidade de Educação (16 a 17 anos) |
+| =sicon_qtde_benef_acomp_educacao_16_17_anos_ate_2019_l= | Beneficiários acompanhados na Educação (16 a 17 anos) |
+| =sicon_qtde_acomp_freq_acima_16_17_anos_ate_2019_l= | Beneficiários acompanhados com frequência acima da exigida (16 a 17 anos - 75%) |
+| =sicon_qtde_benef_sem_info_16_17_anos_ate_2019_l= | Total de beneficiários sem informação de frequência escolar (16 a 17 anos) |
+
+**** SICON - Sistema de Condicionalidades de Recursos Online e Acompanhamento Familiar
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 54
+:DOWNLOADS: 886
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SICON - Sistema de Condicionalidades de Recursos Online e Acompanhamento Familiar"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* Assistência  Social,PBF,Proteção Social,RI social,Relatório de informações sociais,SAÚDE,bolsa familia,condicionalidades,programa bolsa família,sicon
+- *Campos (29):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =qtde_recursos= | Recursos online |
+| =qtde_rec_cadastrados_avaliados= | Recursos cadastrados e avaliados |
+| =qtde_rec_deferidos= | Recursos cadastrados e deferidos |
+| =qtde_rec_indeferidos= | Recursos cadastrados e indeferidos |
+| =qtde_rec_nao_avaliados= | Recursos cadastrados e não avaliados |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =qtde_recursos= | Recursos online |
+| =qtde_rec_cadastrados_avaliados= | Recursos cadastrados e avaliados |
+| =qtde_recursos_deferidos= | Recursos cadastrados e deferidos |
+| =qtde_recu_indeferidos= | Recursos cadastrados e indeferidos |
+| =qtde_rec_nao_avaliados= | Recursos cadastrados e não avaliados |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =qtde_rec_cadastrados_avaliados= | Recursos cadastrados e avaliados |
+| =qtde_rec_deferidos= | Recursos cadastrados e deferidos |
+| =qtde_rec_indeferidos= | Recursos cadastrados e indeferidos |
+| =qtde_rec_nao_avaliados= | Recursos cadastrados e não avaliados |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =qtd_fam_fase_suspensao= | Famílias em situação de não cumprimento de condicionalidades |
+| =qtd_fam_fase_susp_acomp_registrado= | Famílias em situação de não cumprimento de condicionalidades com acompanhamento familiar |
+| =perc_fam_fase_susp_acomp_registrado= | Taxa de Acompanhamento Familiar |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes= | Ano e mês de referência. |
+| =qtd_fam_fase_suspensao= | Famílias em situação de não cumprimento de condicionalidades |
+| =qtd_fam_fase_susp_acomp_registrado= | Famílias em situação de não cumprimento de condicionalidades com acompanhamento familiar |
+
+**** SICON - Sistema de Condicionalidades de Saúde
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 36
+:DOWNLOADS: 915
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SICON - Sistema de Condicionalidades de Saúde"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* Assistência social,Educação,MISocial,PBF,Saúde,bolsa família,condicionalidades,matriz informacao social,mi social,programa bolsa familia,sicon,vis data
+- *Campos (61):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtde_gestantes_acomp= | Total de gestantes acompanhadas |
+| =qtde_gestantes_prenatal_em_dia= | Total de gestantes com pré natal em dia |
+| =perc_gestantes_prenatal_em_dia= | Percentual de gestantes que cumpriram as condicionalidades da saúde |
+| =qtde_criancas_perf_saude_0a7= | Total de crianças com perfil saúde (com crianças até 7 anos) |
+| =qtde_criancas_acomp= | Total de crianças acompanhadas |
+| =perc_criancas_acomp= | Percentual de crianças acompanhadas |
+| =qtde_criancas_vacinacao_em_dia= | Total de crianças com vacinação em dia |
+| =qtde_criancas_dados_nutricionais= | Total de crianças com dados nutricionais |
+| =qtde_pess_perfil_saude_0a7_14a44= | Quantidade de pessoas com perfil saúde (crianças até 7 anos e mulheres de 14 a 44 anos) |
+| =qtde_pess_acomp_saude= | Quantidade de pessoas acompanhadas pela saúde |
+| =perc_acomp_saude= | Percentual de acompanhamento na saúde |
+| =qtde_mulheres_perfil_saude_14a44= | Total de mulheres com perfil saúde (de 14 a 44 anos) |
+| =qtde_mulheres_acomp= | Total de mulheres acompanhadas |
+| =perc_mulheres_acomp= | Percentual de mulheres acompanhadas |
+| =qtde_pess_perfil_saude_nao_acomp_motiv_inform= | Quantidade de pessoas com perfil saúde não acompanhadas com informação de motivo de não acompanhamento |
+| =qtde_pess_perfil_saude_nao_acomp_motiv_n_inform= | Quantidade de pessoas com perfil saúde não acompanhadas sem informação de motivo de não acompanhamento |
+| =qtde_criancas_cumpriram_saude= | Total de crianças que cumpriram as condicionalidades da saúde |
+| =perc_criancas_cumpriram_saude= | Percentual de crianças que cumpriram as condicionalidades da saúde |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtd_gestantes_acomp= | Total de gestantes acompanhadas |
+| =qtd_gestantes_prenatal_em_dia= | Total de gestantes com pré natal em dia |
+| =qtd_criancas_perf_saude_0a7= | Total de crianças com perfil saúde (com crianças até 7 anos) |
+| =qtd_criancas_acomp= | Total de crianças acompanhadas |
+| =perc_criancas_acomp= | Percentual de crianças acompanhadas |
+| =qtd_criancas_vacinacao_em_dia= | Total de crianças com vacinação em dia |
+| =qtde_criancas_dados_nutricionais= | Total de crianças com dados nutricionais |
+| =qtd_pessoas_perfil_saude_0a7_14a44= | Quantidade de pessoas com perfil saúde (crianças até 7 anos e mulheres de 14 a 44 anos) |
+| =qtd_pess_acomp_saude= | Quantidade de pessoas acompanhadas pela saúde |
+| =perc_acomp_saude= | Percentual de acompanhamento na saúde |
+| =qtde_pess_perfil_saude_nao_acomp= | Quantidade de pessoas com perfil saúde não acompanhadas nas condicionalidades de saúde |
+| =qtde_pess_sem_inf_saude= | Quantidade de pessoas sem informação nas condicionalidades de saúde |
+| =qtd_mulheres_perfil_saude_14a44= | Total de mulheres com perfil saúde (de 14 a 44 anos) |
+| =qtd_mulheres_acomp= | Total de mulheres acompanhadas |
+| =perc_mulheres_acomp= | Percentual de mulheres acompanhadas |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtde_gestantes_acomp= | Total de gestantes acompanhadas |
+| =qtde_gestantes_prenatal_em_dia= | Total de gestantes com pré natal em dia |
+| =qtde_criancas_acomp= | Total de crianças acompanhadas |
+| =qtde_criancas_vacinacao_em_dia= | Total de crianças com vacinação em dia |
+| =qtde_criancas_dados_nutricionais= | Total de crianças com dados nutricionais |
+| =qtde_pess_perfil_saude_0a7_14a44= | Quantidade de pessoas com perfil saúde (crianças até 7 anos e mulheres de 14 a 44 anos) |
+| =qtde_pess_acomp_saude= | Quantidade de pessoas acompanhadas pela saúde |
+| =qtde_pessoas_perfil_saude_nao_acomp= | Quantidade de pessoas com perfil saúde não acompanhadas nas condicionalidades de saúde |
+| =qtde_pessoas_sem_inf_saude= | Quantidade de pessoas sem informação nas condicionalidades de saúde |
+| =qtde_mulheres_perfil_saude_14a44= | Total de mulheres com perfil saúde (de 14 a 44 anos) |
+| =qtde_mulheres_acomp= | Total de mulheres acompanhadas |
+| =qtde_criancas_perf_saude_0a7= | Total de crianças com perfil saúde (com crianças até 7 anos) |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtde_familias_perf_saude= | Total de famílias com perfil saúde (com crianças até 7 anos e mulheres de 14 a 44 anos) |
+| =qtde_familias_acomp_saude= | Total de famílias acompanhadas pela saúde |
+| =qtde_gestantes_acomp= | Total de gestantes acompanhadas |
+| =qtde_gestantes_prenatal_em_dia= | Total de gestantes com pré natal em dia |
+| =qtde_criancas_acomp= | Total de crianças acompanhadas |
+| =qtde_criancas_vacinacao_em_dia= | Total de crianças com vacinação em dia |
+| =qtde_criancas_dados_nutricionais= | Total de crianças com dados nutricionais |
+| =qtde_fam_perf_saude_nao_acomp= | Quantidade de famílias com perfil saúde não acompanhadas nas condicionalidades de saúde |
+
+**** SICON - Sistema de Repercussões por Descumprimento de Condicionalidades no Programa Bolsa Família
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 34
+:DOWNLOADS: 662
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SICON - Sistema de Repercussões por Descumprimento de Condicionalidades no Programa Bolsa Família"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* Assistência  Social,EDUCAÇÃO,PBF,RI social,Relatório de informações sociais,Repercussões,Saúde,bolsa família,condicionalidades,programa bolsa família,sicon,visdata
+- *Campos (48):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtde_repercursoes_desc_cond_bf= | Total de repercussões por descumprimento de condicionalidades (BF) |
+| =qtde_advertencia_bf= | Total de advertências (BF) |
+| =qtde_bloqueio_bf= | Total de bloqueios (BF) |
+| =qtde_suspensao_bf= | Total de suspensões (BF) |
+| =qtde_cancelamento_bf= | Total de cancelamentos (BF) |
+| =qtde_repercursoes_desc_cond_bva= | Total de repercussões por descumprimento de condicionalidades (BVA) |
+| =qtde_advertencia_bva= | Total de advertências (BVA) |
+| =qtde_bloqueio_bva= | Total de bloqueios (BVA) |
+| =qtde_suspensao_bva= | Total de suspensões (BVA) |
+| =qtde_cancelamento_bva= | Total de cancelamentos (BVA) |
+| =qtde_repercursoes_desc_cond_bcj= | Total de repercussões por descumprimento de condicionalidades (BCJ) |
+| =qtde_advertencia_bcj= | Total de advertências (BCJ) |
+| =qtde_bloqueio_bcj= | Total de bloqueios (BCJ) |
+| =qtde_suspensao_bcj= | Total de suspensões (BCJ) |
+| =qtde_cancelamento_bcj= | Total de cancelamentos (BCJ) |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtde_repercursoes_desc_cond_bf= | Total de repercussões por descumprimento de condicionalidades (BF) |
+| =qtde_advertencia_bf= | Total de advertências (BF) |
+| =qtde_bloqueio_bf= | Total de bloqueios (BF) |
+| =qtde_suspensao_bf= | Total de suspensões (BF) |
+| =qtde_cancelamento_bf= | Total de cancelamentos (BF) |
+| =qtde_repercursoes_desc_cond_bca= | Total de repercussões por descumprimento de condicionalidades (BCA) |
+| =qtde_advertencia_bca= | Total de advertências (BCA) |
+| =qtde_bloqueio_bca= | Total de bloqueios (BCA) |
+| =qtde_suspensao_bca= | Total de suspensões (BCA) |
+| =qtde_cancelamento_bca= | Total de cancelamentos (BCA) |
+| =qtde_repercursoes_desc_cond_bcj= | Total de repercussões por descumprimento de condicionalidades (BCJ) |
+| =qtde_advertencia_bcj= | Total de advertência (BCJ) |
+| =qtde_bloqueio_bcj= | Total de bloqueio (BCJ) |
+| =qtde_suspensao_bcj= | Total de suspensão (BCJ) |
+| =qtde_cancelamento_bcj= | Total de cancelamentos (BCJ) |
+| =codigo_ibge= | Código ibge do município. |
+| =anomes_s= | Ano e mês de referência. |
+| =qtde_repercursoes_desc_cond_bfa= | Total de repercussões por descumprimento de condicionalidades (BFA - saúde e educação) |
+| =qtde_advertencia_bfa= | Total de advertência - BFA |
+| =qtde_bloqueio_bfa= | Total de bloqueio - BFA |
+| =qtde_primeira_susp_bfa= | Total de 1ª suspensão - BFA |
+| =qtde_segunda_susp_bfa= | Total de 2ª suspensão - BFA |
+| =qtde_susp_reiterada= | Total de Suspensão Reiterada (Port. 251/12) |
+| =qtde_cancelamentos_bfa= | Total de cancelamentos - BFA |
+| =qtde_repercursoes_desc_cond_bvj= | Total de repercussões por descumprimento de condicionalidades (BVJ) |
+| =qtde_advertencia_bvj= | Total de advertências - BVJ |
+| =qtde_suspensao_bvj= | Total de suspensão - BVJ |
+| =qtde_cancelamento_bvj= | Total de cancelamentos - BVJ |
+| =qtde_bloqueio_bvj= | Total de Bloqueio para BVJ |
+
+**** SIMPETI - Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 6
+:DOWNLOADS: 408
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SIMPETI - Sistema de Monitoramento do Programa de Erradicação do Trabalho Infantil"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/PETI
+- *Tags:* AEPETI,Ações Estratégicas de Enfrentamento ao Trabalho Infantil,MISocial,SUAS
+- *Campos (24):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código ibge do município |
+| =nome_municipio= | Nome do município |
+| =sigla_uf= | Estado do município |
+| =data_inicial= | Data início da atividade |
+| =data_final= | Data final da atividade |
+| =cod_seq_eixo= | Código sequencial dos eixos |
+| =nome_eixo= | Nome do eixo |
+| =cod_seq_acao= | Código sequencial das ações |
+| =nome_acao= | Nome da ação. As ações estratégicas do PETI foram organizadas devido ao eixo escolhido |
+| =data_extracao_dados= | Data que foi realizada a pesquisa |
+| =codigo_ibge= | Código ibge do município |
+| =data_extracao_dados= | Data que foi realizada a pesquisa |
+| =qtd_acoes_eixo_01= | Quantidade de ações no Eixo 01 - Informação e Mobilização - Município |
+| =qtd_acoes_eixo_02= | Quantidade de ações no Eixo 02 - Identificação - Município |
+| =qtd_acoes_eixo_03= | Quantidade de ações no Eixo 03 - Proteção Social - Município |
+| =qtd_acoes_eixo_04= | Quantidade de ações no Eixo 04 - Defesa e Responsabilização - Município |
+| =qtd_acoes_eixo_05= | Quantidade de ações no Eixo 05 - Monitoramento - Município |
+| =codigo_ibge= | Código ibge do estado |
+| =data_extracao_dados= | Data que foi realizada a pesquisa |
+| =qtd_acoes_eixo_01= | Quantidade de ações no Eixo 01 - Informação e Mobilização - UF |
+| =qtd_acoes_eixo_02= | Quantidade de ações no Eixo 02 - Identificação - UF |
+| =qtd_acoes_eixo_03= | Quantidade de ações no Eixo 03 - Proteção Social - UF |
+| =qtd_acoes_eixo_04= | Qtde de ações no Eixo 04 - Defesa e Responsabilização - UF |
+| =qtd_acoes_eixo_05= | Qtde de ações no Eixo 05 - Monitoramento - UF |
+
+**** SISC - Sistema de Informações do Serviço de Convivência e Fortalecimento de Vínculos
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 8
+:DOWNLOADS: 1055
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "SISC - Sistema de Informações do Serviço de Convivência e Fortalecimento de Vínculos"
+- *Tags:* convivência,mi social,misocial,snas,visdata,vínculos
+- *Campos (8):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | código ibge do município |
+| =anomes= | ano e mês de referência |
+| =sisc_qtd_usuarios_situacao_isolamento_i= | Em situação de isolamento. |
+| =sisc_qtd_usuarios_trabalho_infantil_i= | Trabalho infantil. |
+| =sisc_qtd_usuarios_vivencia_violencia_negligencia_i= | Vivência de violência e/ou negligência. |
+| =sisc_qtd_usuarios_fora_escola_defasagem_escolar_i= | Fora da escola ou com defasagem escolar superior a 2 anos. |
+| =sisc_qtd_usuarios_situacao_acolhimento_i= | Usuários em situação de acolhimento. |
+| =sisc_qtd_usuarios_medida_socioedutativa_meio_abe= | Idioma:__ |
+
+**** SUASWEB – Sistema de Gestão do SUAS
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 146
+:DOWNLOADS: 2895
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SUASWEB – Sistema de Gestão do SUAS"
+- *Tags:* SUAS,SUASWEB,cadsuas,mi social,misocial,socioassistencial
+- *Campos (48):*
+
+| Campo | Descrição |
+|-+-|
+| =codigo_ibge= | Código ibge do município |
+| =anomes_s= | Ano e mês de referência |
+| =suas_repasse_mun_vl_gestao_suas_f= | Valores repassados para a Gestão do SUAS |
+| =suas_repasse_mun_vl_psb_f= | Valores repassados para a Proteção Social Básica |
+| =suas_repasse_mun_vl_pse_alta_complexidade_f= | Valores repassados para a Proteção Social Especial de Alta Complexidade |
+| =suas_repasse_mun_vl_pse_media_complexidade_f= | Valores repassados para a Proteção Social Especial de Média Complexidade |
+| =suas_repasse_mun_vl_grupo_programas_f= | Valores repassados para Grupo de Programas |
+| =suas_repasse_mun_vl_sem_classificacao_f= | Valores repassados sem classificação |
+| =suas_repasse_mun_vl_fundo_a_fundo_f= | Transferências voluntárias Fundo a Fundo |
+| =suas_repasse_mun_vl_total_fundo_f= | Valor total repassado via Fundo Municipal |
+| =suas_repasse_mun_vl_gestao_pbf_cadun_f= | Valores repassados para a Gestão do Programa Bolsa Família e do Cadastro Único |
+| =suas_repasse_mun_vl_pcf_f= | Valores repassados para Criança Feliz |
+| =suas_repasse_mun_vl_gestao_pab_f= | Valores repassados para a Gestão do Programa Auxílio Brasil |
+| =suas_repasse_mun_vl_pse_f= | Valores repassados para a Proteção Social Especial de Média e Alta Complexidade |
+| =suas_repasse_mun_dt_atualizacao_s= | Data de atualização |
+| =codigo_ibge= | Código ibge do município |
+| =anomes_s= | Ano e mês de referência |
+| =suas_repasse_uf_vl_gestao_suas_f= | Valores repassados para a Gestão do SUAS |
+| =suas_repasse_uf_vl_psb_f= | Valores repassados para a Proteção Social Básica |
+| =suas_repasse_uf_vl_pse_alta_complexidade_f= | Valores repassados para a Proteção Social Especial de Alta Complexidade |
+| =suas_repasse_uf_vl_pse_media_complexidade_f= | Valores repassados para a Proteção Social Especial de Média Complexidade |
+| =suas_repasse_uf_vl_grupo_programas_f= | Valores repassados para Grupo de Programas |
+| =suas_repasse_uf_vl_sem_classificacao_f= | Valores repassados sem classificação |
+| =suas_repasse_uf_vl_fundo_a_fundo_f= | Transferências voluntárias Fundo a Fundo |
+| =suas_repasse_uf_vl_total_fundo_f= | Valor total repassado via Fundo Estadual |
+| =suas_repasse_uf_vl_gestao_pbf_cadun_f= | Valores repassados para a Gestão do Programa Bolsa Família e do Cadastro Único |
+| =suas_repasse_uf_vl_pcf_f= | Valores repassados para Criança Feliz |
+| =suas_repasse_uf_vl_gestao_pab_f= | Valores repassados para a Gestão do Programa Auxílio Brasil |
+| =suas_repasse_uf_vl_pse_f= | Valores repassados para a Proteção Social Especial de Média e Alta Complexidade |
+| =suas_repasse_uf_dt_atualizacao_s= | Data de atualização |
+| =codigo_ibge= | Código ibge do município |
+| =anomes_s= | Ano e mês de referência |
+| =suas_saldo_cc_mun_vl_bloco_gestao_pbf_cadun_f= | Bloco da Gestão do Programa Bolsa Família e do Cadastro Único - Municipal |
+| =suas_saldo_cc_mun_vl_bloco_gestao_suas_f= | Bloco da Gestão do SUAS - Municipal |
+| =suas_saldo_cc_mun_vl_bloco_psb_f= | Bloco da Proteção Social Básica - Municipal |
+| =suas_saldo_cc_mun_vl_bloco_pse_media_complexidade_f= | Bloco da Proteção Social Especial de Média Complexidade - Municipal |
+| =suas_saldo_cc_mun_vl_bloco_pse_alta_complexidade_f= | Bloco da Proteção Social Especial de Alta Complexidade - Municipal |
+| =suas_saldo_cc_mun_vl_convenio_f= | Convênio - Municipal |
+| =suas_saldo_cc_mun_vl_gestao_f= | Gestão - Municipal |
+| =suas_saldo_cc_mun_vl_grupo_programas_f= | Grupo de Programas - Municipal |
+| =suas_saldo_cc_mun_vl_programas_f= | Programas - Municipal |
+| =suas_saldo_cc_mun_vl_psb_f= | Proteção Social Básica - Municipal |
+| =suas_saldo_cc_mun_vl_pse_f= | Proteção Social Especial - Municipal |
+| =suas_saldo_cc_mun_vl_serv_acao_continuada_f= | Serviço de Ação Continuada - Municipal |
+| =suas_saldo_cc_mun_vl_total_geral_f= | Total geral do saldo em conta corrente - Municipal |
+| =suas_saldo_cc_mun_vl_pcf_f= | Criança Feliz (parte do Grupo de Programas - Municipal) |
+| =suas_saldo_cc_mun_vl_procad_suas_f= | PROCAD-SUAS (parte do Grupo de Programas - Municipal) |
+| =suas_saldo_cc_mun_dt_atualizacao_s= | Data de atualização |
+
+**** Índice de Gestão Descentralizada dos Estados - IGD-E
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 72
+:DOWNLOADS: 425
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Índice de Gestão Descentralizada dos Estados - IGD-E"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* Igd,Indice gestao descentralizada,MI Social,MISocial,matriz de informação social,visdata
+- *Campos (55):*
+
+| Campo | Descrição |
+|-+-|
+| =PBF= | Programa Bolsa Família |
+| =PAB= | Programa Auxílio Brasil |
+| =codigo_ibge= | Código IBGE do município |
+| =anomes_s= | Ano e mês de referência |
+| =igde_pbf_tafe_d= | TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Bolsa Família no município) |
+| =igde_pbf_taas_d= | TAAS - Taxa de Acompanhamento de Agenda de Saúde |
+| =igde_pbf_tac_d= | TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo) |
+| =igde_pbf_fator_calculo_1_d= | Fator 1 PBF: Fator de cálculo operação |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | ano e mês de referência |
+| =igde_pbf_vlr_teto_mensal_repasse_d= | Teto Mensal de repasse ao Estado |
+| =igde_pbf_vlr_sem_incentivos_d= | Valor Calculado de Repasse sem Incentivos |
+| =igde_pbf_vlr_incentivo_1_d= | Incentivo 1 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAFE ≥ 0,85 |
+| =igde_pbf_vlr_incentivo_2_d= | Incentivo 2 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAAS ≥ 0,70 |
+| =igde_pbf_vlr_incentivo_3_d= | Incentivo 3 - 10% dos 20% do Teto proporcional a quantidade de municípios com TAC ≥ 0,80 |
+| =igde_pbf_vlr_total_incentivos_d= | Valor Total de Incentivos |
+| =igde_pbf_vlr_repasse_com_incentivos_d= | Total Calculado |
+| =igde_pbf_vlr_repassado_d= | Valor Repassado no mês |
+| =igde_pbf_indice_gestao_descentralizada_d= | IGD-E |
+| =igde_pbf_fator_redutor_d= | Fator redutor conforme o saldo |
+| =igde_pbf_motivo_impeditor_repasse_s= | Motivo(s) que impede(m) o repasse |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | Ano e mês de referência |
+| =igde_pbf_qtde_pessoas_acomp_escolar_l= | Crianças e adolescentes das famílias do PBF no Estado com frequência escolar |
+| =igde_pbf_qtde_criancas_adolescentes_l= | Total de crianças e adolescentes das famílias do PBF no Estado |
+| =igde_pbf_qtde_publico_com_cond_saude_informada_l= | Público do PBF com perfil saúde no Estado com acompanhamento de condicionalidades informada |
+| =igde_pbf_qtde_publico_perfil_saude_l= | Total de público com perfil saúde no Estado |
+| =igde_pbf_qtde_atualizacoes_perfil_cadunico_l= | Atualizações de cadastros no Estado - Perfil CadÚnico |
+| =igde_pbf_qtde_familias_perfil_cadunico_inscritas_l= | Somatório dos Cadastros de Famílias no Estado com Perfil CadÚnico |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | ano e mês de referência |
+| =igde_pab_tafe_d= | TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Auxílio Brasil no município) |
+| =igde_pab_taas_d= | TAAS - Taxa de Acompanhamento de Agenda de Saúde |
+| =igde_pab_tac_d= | TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo) |
+| =igde_pab_fator_calculo_1_d= | Fator 1 PBF: Fator de cálculo operação |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | ano e mês de referência |
+| =igde_pab_vlr_teto_mensal_repasse_d= | Teto Mensal de repasse ao Estado |
+| =igde_pab_vlr_sem_incentivos_d= | Cálculo do valor de Repasse sem Incentivos |
+| =igde_pab_vlr_incentivo_1_d= | Incentivo 1 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAFE ≥ 0,85 |
+| =igde_pab_vlr_incentivo_2_d= | Incentivo 2 - 5% dos 20% do Teto proporcional a quantidade de municípios com TAAS ≥ 0,70 |
+| =igde_pab_vlr_incentivo_3_d= | Incentivo 3 - 10% dos 20% do Teto proporcional a quantidade de municípios com TAC ≥ 0,80 |
+| =igde_pab_vlr_total_incentivos_d= | Valor Total de Incentivos |
+| =igde_pab_vlr_repasse_com_incentivos_d= | Total Calculado |
+| =igde_pab_vlr_repassado_d= | Valor Repassado no mês |
+| =igde_pab_fator_redutor_d= | Fator redutor conforme saldo |
+| =igde_pab_motivo_impeditor_repasse_s= | Motivo(s) que impede(m) o repasse |
+| =codigo_ibge= | Código IBGE do município |
+| =anomes_s= | Ano e mês de referência |
+| =igde_pab_qtde_pessoas_acomp_escolar_l= | Crianças e adolescentes das famílias do Programa Auxílio Brasil no Estado com frequência escolar informada |
+| =igde_pab_qtde_criancas_adolescentes_l= | Total de crianças e adolescentes das famílias do Programa Auxílio Brasil no Estado |
+| =igde_pab_qtde_publico_com_cond_saude_informada_l= | Público do Programa Auxílio Brasil com perfil saúde no Estado com acompanhamento de condicionalidades informada |
+| =igde_pab_qtde_publico_perfil_saude_l= | Total de público com perfil saúde no Estado |
+| =igde_pab_qtde_atualizacoes_perfil_cadunico_l= | Atualizações de cadastros no Estado - Perfil Cadastro Único |
+| =igde_pab_qtde_familias_perfil_cadunico_inscritas_l= | Somatório dos Cadastros de Famílias no Estado com Perfil Cadastro Único |
+
+**** Índice de Gestão Descentralizada dos Municípios - IGD-M
+:PROPERTIES:
+:TIPO: C
+:RECURSOS: 72
+:DOWNLOADS: 4699
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* C  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Índice de Gestão Descentralizada dos Municípios - IGD-M"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* Igd,Indice gestao descentralizada,MI Social,MISocial,beneficio,matriz de informação social,visdata
+- *Campos (52):*
+
+| Campo | Descrição |
+|-+-|
+| =PBF= | Programa Bolsa Família |
+| =PAB= | Programa Auxílio Brasil |
+| =codigo_ibge= | Código IBGE do município |
+| =anomes_s= | Ano e mês de referência |
+| =tx_acomp_freq_escol_f= | TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Bolsa Família no município) |
+| =tx_acomp_agenda_saude_f= | TAAS - Taxa de Acompanhamento de Agenda de Saúde |
+| =tx_atual_cad_f= | TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo) |
+| =igdm_f= | Índice de Gestão Descentralizada por Município |
+| =igd_pbf_fator_redutor_conforme_saldo_f= | Fator redutor conforme saldo (a partir de 2023). |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | ano e mês de referência |
+| =vl_cal_sem_icent_f= | valor calculado sem incentivos |
+| =prop_fam_em_desc_cond_acom_f= | Proporção de famílias em descumprimento de condicionalidades acompanhadas |
+| =gst_mun_sigpbf_at_menos_1_f= | Dados da gestão municipal no SIGPBF atualizados há menos de 1 ano |
+| =vl_tot_incent_f= | Valor Total de Incentivos |
+| =vl_cal_com_incent_f= | Valor Calculado com Incentivos |
+| =teto_rep_igdm_f= | Teto de repasse do IGD-M |
+| =vl_rep_mes_f= | Valor repassado no mês |
+| =mt_imp_rep_s= | Motivo(s) que impede(m) o repasse |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | Ano e mês de referência |
+| =igd_pbf_qtd_pessoas_com_freq_escolar_informada_i= | Crianças e adolescentes das famílias do Programa Bolsa Família com frequência escolar informada |
+| =igd_pbf_qtd_total_criancas_adolescentes_pbf_i= | Total de crianças e adolescentes das famílias do Programa Bolsa Família no município |
+| =igd_pbf_qtd_pessoas_cond_saude_informada_i= | Público do Programa Bolsa Família com condicionalidades de saúde informada |
+| =igd_pbf_qtd_total_publico_saude_i= | Total de público com perfil saúde no município |
+| =igd_pbf_qtd_atualizacoes_cad_ate_meio_sm_i= | Atualizações de cadastros  - Perfil CadÚnico até 1/2 salário mínimo |
+| =igd_pbf_qtd_familias_cad_ate_meio_sm_i= | Cadastros  de Famílias com Perfil CadÚnico até 1/2 salário mínimo |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | ano e mês de referência |
+| =igd_pab_tafe_f= | TAFE - Taxa de Acompanhamento de Frequência Escolar - (relação entre a quantidade de crianças e adolescentes com informações de frequência escolar e o total de crianças e adolescentes de 6 a 15 anos de idade que pertencem a famílias beneficiárias do Auxílio Brasil no município) |
+| =igd_pab_taas_f= | TAAS - Taxa de Acompanhamento de Agenda de Saúde |
+| =igd_pab_tac_f= | TAC - Taxa de Atualização Cadastral - (relação entre a quantidade de famílias que tiveram seus dados cadastrais atualizados nos últimos dois anos e a quantidade de famílias incluídas no Cadastro Único (com renda mensal per capita de até meio salário mínimo) |
+| =igd_pab_igdm_f= | Índice de Gestão Descentralizada por Município - IGD-M |
+| =igd_pab_fator_redutor_f= | Fator redutor conforme saldo (a partir de 2023) |
+| =codigo_ibge= | código ibge do município |
+| =anomes_s= | ano e mês de referência |
+| =igd_pab_vl_teto_repasse_igdm_f= | Teto de repasse do IGD-M |
+| =igd_pab_vl_calculado_sem_incentivos_f= | Valor Calculado sem Incentivos |
+| =igd_pab_vl_incentivo_1_f= | Incentivo 1 - Proporção de famílias em descumprimento de condicionalidades acompanhadas |
+| =igd_pab_vl_incentivo_2_f= | Incentivo 2 - Dados da gestão municipal no SIGPAB atualizados há menos de 1 ano |
+| =igd_pab_vl_total_incentivos_f= | Valor Total de Incentivos |
+| =igd_pab_vl_calculado_com_incentivos_f= | Valor Calculado com Incentivos |
+| =igd_pab_vl_repassado_igdm_f= | Valor repassado no mês |
+| =igd_pab_motiv_imped_repasse_s= | Motivos que impedem o repasse |
+| =codigo_ibge= | Código IBGE do município |
+| =anomes_s= | Ano e mês de referência |
+| =igd_pab_qtd_pessoas_com_freq_escolar_informada_i= | Crianças e adolescentes das famílias do Programa Auxílio Brasil  com frequência escolar informada |
+| =igd_pab_qtd_total_criancas_adolescentes_pab_i= | Total de crianças e adolescentes das famílias do Programa Auxílio Brasil no município |
+| =idg_pab_qtd_pessoas_cond_saude_informada_i= | Público do Programa Auxílio Brasil com condicionalidades de saúde informada |
+| =igd_pbf_qtd_total_publico_saude_i= | Total de público com perfil saúde no município |
+| =igd_pbf_qtd_atualizacoes_cad_ate_meio_sm_i= | Atualizações de cadastros  - Perfil CadÚnico até 1/2 salário mínimo |
+| =igd_pbf_qtd_familias_cad_ate_meio_sm_i= | Cadastros  de Famílias com Perfil CadÚnico até 1/2 salário mínimo |
+
+**** Auxílio Brasil - Pagamentos (Descontinuado)
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 17
+:DOWNLOADS: 908
+:SITUACAO: Alternativa no ar
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Alternativa no ar (página do Portal abre; arquivos não baixados)
+- *Onde estão os arquivos:* Portal da Transparência — https://portaldatransparencia.gov.br/download-de-dados/auxilio-brasil
+- *Página:* dados.gov.br > organização MDS > "Auxílio Brasil - Pagamentos (Descontinuado)"
+- *Tags:* auxílio Brasil,mds
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Auxílio Emergencial (AE) - (Descontinuado)
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 2
+:DOWNLOADS: 913
+:SITUACAO: Alternativa no ar
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Alternativa no ar (página do Portal abre; arquivos não baixados)
+- *Onde estão os arquivos:* Portal da Transparência — https://portaldatransparencia.gov.br/download-de-dados/auxilio-emergencial
+- *Página:* dados.gov.br > organização MDS > "Auxílio Emergencial (AE) - (Descontinuado)"
+- *Tags:* AE,Auxilio Emergencial,PBF,baixa renda,beneficiarios,beneficio,coronavirus,covid-19,extracad,pandemia,renda mínima
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** BPC - Pagamentos
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 2
+:DOWNLOADS: 1604
+:SITUACAO: Alternativa no ar
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Alternativa no ar (página do Portal abre; arquivos não baixados)
+- *Onde estão os arquivos:* Portal da Transparência — https://portaldatransparencia.gov.br/download-de-dados/bpc
+- *Página:* dados.gov.br > organização MDS > "BPC - Pagamentos"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/BPC
+- *Tags:* assistencial,beneficios,bpc,portal da transparencia
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Bolsa Família - Pagamentos
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 103
+:DOWNLOADS: 6863
+:SITUACAO: Alternativa no ar
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Alternativa no ar (página do Portal abre; arquivos não baixados)
+- *Onde estão os arquivos:* Portal da Transparência — https://portaldatransparencia.gov.br/download-de-dados/novo-bolsa-familia
+- *Página:* dados.gov.br > organização MDS > "Bolsa Família - Pagamentos"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* PBF,bolsa familia,combate à pobreza,pagamentos,renda mínima
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Bolsa Família - Saques
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 60
+:DOWNLOADS: 865
+:SITUACAO: Alternativa no ar
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Alternativa no ar (página do Portal abre; arquivos não baixados)
+- *Onde estão os arquivos:* Portal da Transparência — https://portaldatransparencia.gov.br/download-de-dados/novo-bolsa-familia
+- *Página:* dados.gov.br > organização MDS > "Bolsa Família - Saques"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* PBF,mds,saques
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Censo SUAS
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 1
+:DOWNLOADS: 1354
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "Censo SUAS"
+- *Tags:* assistencia social,censo,snas,suas
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Conselho Nacional de Assistência Social (CNAS)
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 7
+:DOWNLOADS: 197
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "Conselho Nacional de Assistência Social (CNAS)"
+- *Tags:* CNAS,Conselho Nacional de Assistência Social
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Coordenador Estadual Bolsa Família - 2018
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 1
+:DOWNLOADS: 165
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "Coordenador Estadual Bolsa Família - 2018"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* bolsa família
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Gestor Municipal Bolsa Família - 2018
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 1
+:DOWNLOADS: 160
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "Gestor Municipal Bolsa Família - 2018"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/NBF
+- *Tags:* bolsa família
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Microdados amostrais do Cadastro Único
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 9
+:DOWNLOADS: 2308
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Microdados amostrais do Cadastro Único"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* Cadastro Único,amostra,bolsa familia,desidentificada
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Postos de Cadastramento do Cadastro Único
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 1
+:DOWNLOADS: 334
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "Postos de Cadastramento do Cadastro Único"
+- *Documentação (Wiki SAGI, no ar):* https://wiki-sagi.mds.gov.br/home/DS/Cad
+- *Tags:* cadastramento,cadastro unico,mi social,misocial,postos,rede,socioassistencial,visdata
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** Registro Mensal de Atendimentos - RMA
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 21
+:DOWNLOADS: 2028
+:SITUACAO: Não verificado
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Não verificado
+- *Onde estão os arquivos:* origem não informada na descrição; provavelmente SAGI do MDS
+- *Página:* dados.gov.br > organização MDS > "Registro Mensal de Atendimentos - RMA"
+- *Tags:* RMA,Registro Mensal de Atendimentos,SNAS,Vigilânia Social,assistência social
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+**** SIS Acessuas - Programa de Promoção do Acesso ao Mundo do Trabalho
+:PROPERTIES:
+:TIPO: D
+:RECURSOS: 2
+:DOWNLOADS: 231
+:SITUACAO: Indisponível
+:END:
+
+- *Tipo:* D  |  *Situação em 2026-11-23:* Indisponível
+- *Onde estão os arquivos:* VIS DATA / SAGI do MDS (em manutenção)
+- *Página:* dados.gov.br > organização MDS > "SIS Acessuas - Programa de Promoção do Acesso ao Mundo do Trabalho"
+- *Tags:* Acessuas,Assistência Social,Ministério da Cidadania,SNAS,SUAS,mi social,misocial,visdata
+- *Campos:* a descrição não lista as variáveis; ver o dicionário na página ou na Wiki.
+
+** Outras alternativas ao CNEAS
+
+- *Pedido pela Lei de Acesso à Informação* no [[https://falabr.cgu.gov.br][Fala.BR]]: pedir ao MDS a
+  extração 2026 de Entidades e Ofertas do CNEAS (e, se houver, a coordenada).
+  Prazo de 20 dias, prorrogável por 10. Feito com a conta gov.br do usuário.
+- *Mapa das OSC (IPEA)*, [[https://mapaosc.ipea.gov.br/base-dados]], no ar em 2026-11-23:
+  - Base principal (todas as OSCs, coleta de agosto/2026, 344 MB):
+    [[https://mapaosc.ipea.gov.br/download/20260806_MOSC_baseDivulgacao.csv]]
+  - Dicionário de variáveis:
+    [[https://mapaosc.ipea.gov.br/arquivos/subitems/4038-dicionario-de-dados-mapa-oscs.xlsx]]
+  - Áreas e subáreas de atuação (86 MB):
+    [[https://mapaosc.ipea.gov.br/download/area_subarea.xlsx]]
+  - CEBAS – Assistência Social (3,7 MB), na mesma página.
+  - Código de construção: [[https://github.com/Plataformas-Cidadania/mapa-osc-data-import]]
+- *Sistema do CNEAS* (=aplicacoes.mds.gov.br/cneas/=): responde, mas é área restrita
+  (login de entidades e gestores). Não serve.
+
+** Portal da Transparência (pagamentos)
+
+*Estes arquivos foram baixados e depois removidos do disco (2026-11-23),
+porque o foco passou a ser as entidades. Ficam aqui como referência para quando
+os totais por município voltarem a interessar.*
+
+
+Baixados do Portal da Transparência para =data/mdasfcf/portal_transparencia/=
+(fora do git, ver =.gitignore=), o último mês disponível de cada conjunto no ar.
+Todos passaram em =unzip -t=.
+
+| Arquivo                                | Mês     | ZIP    | CSV dentro | Linhas de        |
+|----------------------------------------+---------+--------+------------+------------------|
+| =novo-bolsa-familia_202610.zip=        | 10/2026 | 331 MB | 2,07 GB    | parcela paga     |
+| =bpc_202609.zip=                       | 09/2026 | 193 MB | 1,24 GB    | benefício pago   |
+| =auxilio-brasil_202302.zip=            | 02/2023 | 356 MB | 2,33 GB    | parcela paga     |
+| =bolsa-familia-pagamentos_202111.zip=  | 11/2021 | 266 MB | 1,63 GB    | parcela paga     |
+| =bolsa-familia-saques_202110.zip=      | 10/2021 |  99 MB | 0,60 GB    | saque            |
+
+O Auxílio Emergencial ficou de fora: o último mês (11/2024) tem 484 bytes, vazio.
+
+Para baixar outro mês, trocar =AAAAMM= no fim do endereço:
+
+#+begin_src sh
+curl -L -o novo-bolsa-familia_202609.zip \
+  https://portaldatransparencia.gov.br/download-de-dados/novo-bolsa-familia/202609
+#+end_src
+
+*** O que tem dentro
+
+CSV com =;=, aspas e *Latin-1* (ler com =encoding="latin-1"=), valor com vírgula
+decimal. Uma linha por beneficiário e parcela:
+
+#+begin_example
+"MÊS COMPETÊNCIA";"MÊS REFERÊNCIA";"UF";"CÓDIGO MUNICÍPIO SIAFI";"NOME MUNICÍPIO";
+"CPF FAVORECIDO";"NIS FAVORECIDO";"NOME FAVORECIDO";"VALOR PARCELA"
+#+end_example
+
+O BPC tem também representante legal, número do benefício e se foi concedido
+judicialmente. Os saques têm a =DATA SAQUE=.
+
+*** Cuidados
+
+- *O código de município é do SIAFI, não do IBGE.* Para juntar com a malha é
+  preciso uma tabela de correspondência SIAFI x IBGE (o Tesouro Nacional publica
+  uma). Sem ela, só dá para juntar por UF + nome do município, que falha com
+  acentos e homônimos.
+- *São dados pessoais* (nome, NIS, CPF parcialmente mascarado). São públicos, mas
+  o projeto deve usar só os *totais por município* (famílias e valor) e nunca
+  publicar as linhas individuais no mapa.
+- *Não descompactar no disco:* os CSVs somam ~7,9 GB e o disco tem pouco espaço
+  livre. Dá para agregar lendo direto do ZIP:
+
+#+begin_src python
+import pandas as pd, zipfile
+
+with zipfile.ZipFile("data/mdasfcf/portal_transparencia/novo-bolsa-familia_202610.zip") as z:
+    nome = z.namelist()[0]
+    partes = []
+    with z.open(nome) as f:
+        for bloco in pd.read_csv(f, sep=";", encoding="latin-1", dtype=str, chunksize=1_000_000,
+                                 usecols=["UF", "CÓDIGO MUNICÍPIO SIAFI", "NIS FAVORECIDO", "VALOR PARCELA"]):
+            bloco["valor"] = bloco["VALOR PARCELA"].str.replace(".", "", regex=False).str.replace(",", ".").astype(float)
+            partes.append(bloco.groupby(["UF", "CÓDIGO MUNICÍPIO SIAFI"]).agg(
+                parcelas=("valor", "size"), valor=("valor", "sum")))
+total = pd.concat(partes).groupby(level=[0, 1]).sum()
+# Atenção: "parcelas" conta parcelas, não famílias (há parcelas retroativas do mesmo NIS).
+#+end_src
+
+Agregado por município (com o código convertido para IBGE), esse total vira um
+coroplético do tipo C na malha municipal.
+
+* Do dado ao mapa (comum às duas fontes)
+
+** Pipeline
+
+Seguindo o padrão de =scripts/commands/= (uma etapa por script, nome =fonte__acao.py=):
+
+| Etapa                 | Receita (agora)                                     | MDS (quando voltar)                  |
+|-----------------------+-----------------------------------------------------+--------------------------------------|
+| 1. Baixar e filtrar   | =receita_cnpj__extrair_assistencia_social.py= (pronto) | =mds_cneas__baixar_dados.py=      |
+| 2. Geocodificar       | =entidades__georreferenciar.py= (CNEFE, G1 a G4)    | o mesmo script                       |
+| 3. Dados do mapa      | =entidades__gerar_dados_web.py= → =web/data/entidades/= | o mesmo, com a marca "no CNEAS" |
+| 4. Camada no Leaflet  | =web/js/entidades.js=                               | idem                                 |
+
+As etapas 2 a 4 servem às duas fontes: a entrada é sempre uma tabela com CNPJ,
+nome, endereço, CEP e código IBGE do município.
+
+** O pano de fundo: as malhas que já temos
+
+As malhas estão em =web/data/= (cópia de =data/ibge_malha_municipal/geojsonfiles/=),
+qualidade mínima, 2024. O =web/js/app.js= troca a malha pelo zoom:
+
+| Zoom  | Malha       | Arquivo                               | Feições | Tamanho |
+|-------+-------------+---------------------------------------+---------+---------|
+| 0 a 3 | País        | =BR_pais_2024_minima.geojson=          |       1 | 15 KB   |
+| 4     | Regiões     | =BR_regioes_2024_minima.geojson=       |       5 | 33 KB   |
+| 5 a 7 | UF          | =BR_uf_2024_minima.geojson=            |      27 | 117 KB  |
+| 8+    | Municípios  | =BR_municipios_2024_minima.geojson=    |   5.571 | 5,3 MB  |
+| —     | Imediatas   | =BR_imediatas_2024_minima.geojson=     |         | 1,4 MB  |
+| —     | Intermediárias | =BR_intermediarias_2024_minima.geojson= |      | 0,8 MB  |
+
+Cada município da malha já traz toda a hierarquia nas =properties=, o que facilita
+somar valores para os níveis de cima:
+
+#+begin_example
+{'codarea': '2410900', 'nome': 'Riachuelo',
+ 'cd_rg_intermediaria': '2401', 'cd_rg_imediata': '240006',
+ 'cd_uf': '24', 'sigla_uf': 'RN', 'cd_regiao': '2', 'sigla_regiao': 'NE'}
+#+end_example
+
+** O código do município: IBGE (7 ou 6 dígitos) e Receita (SIAFI)
+
+A malha usa o código IBGE de *7 dígitos* (=codarea=). As fontes usam outros:
+
+- *Receita e Portal da Transparência:* código do *SIAFI/TOM* (4 dígitos, ex.:
+  =0643= para Acrelândia). O script da Receita já converte, por UF + nome, com uma
+  tabela fixa para os 16 nomes que não batem.
+- *MDS (VIS DATA/SAGI):* código IBGE, em geral de *6 dígitos* (sem o verificador).
+
+A malha usa o código IBGE de *7 dígitos* (=codarea=). Os dados do VIS DATA/SAGI
+costumam usar *6 dígitos* (sem o dígito verificador). A junção deve ser feita pelos
+6 primeiros:
+
+#+begin_src python
+chave = str(codigo_ibge).zfill(6)[:6]      # lado do MDS
+chave_malha = feature["properties"]["codarea"][:6]  # lado da malha
+#+end_src
+
+Confirmar no primeiro arquivo baixado: se vier com 7 dígitos, compara-se direto.
+
+** Como se obtém a latitude e a longitude de cada entidade
+:PROPERTIES:
+:CUSTOM_ID: coordenadas
+:END:
+
+Nem a Receita nem o CNEAS trazem coordenada: só o endereço. A coordenada vem do
+*CNEFE 2022* (Cadastro Nacional de Endereços para Fins Estatísticos), a lista de
+endereços que o IBGE percorreu no Censo 2022, com latitude e longitude de cada um.
+O projeto já tem o CNEFE em =data/ibge_cnefe/zipfiles/= (um ZIP por UF, cerca de 106
+milhões de endereços). A ideia é simples: *achar no CNEFE o endereço da entidade e
+usar a coordenada dele*. Quando o endereço exato não existe no CNEFE, a busca vai
+afrouxando, em quatro níveis.
+
+Script: =scripts/commands/entidades__georreferenciar.py=. Serve à Receita agora e ao
+CNEAS depois: a entrada é qualquer CSV com =logradouro=, =numero=, =cep=, =uf= e
+=codigo_ibge=.
+
+*** O papel do CNEFE: endereço, não lista de entidades
+
+O CNEFE *não* diz quem é entidade de assistência social. Ele é usado só como
+"dicionário" de endereço → coordenada: a *lista* de entidades vem da Receita (e do
+CNEAS, quando voltar), e o CNEFE só informa onde fica o endereço que a Receita deu,
+seja ele uma casa, uma sala comercial ou uma igreja.
+
+O CNEFE classifica cada endereço por *espécie* (=COD_ESPECIE=), e nenhuma é
+"assistência social". Contagem no DF:
+
+| Código | Espécie                                                        | Endereços no DF |
+|--------+----------------------------------------------------------------+-----------------|
+|      1 | Domicílio particular                                           |       1.172.001 |
+|      2 | Domicílio coletivo (albergues, asilos, abrigos, mas também hotéis, pensões, presídios...) | 688 |
+|      3 | Estabelecimento agropecuário                                   |           4.515 |
+|      4 | Estabelecimento de ensino                                      |           2.175 |
+|      5 | Estabelecimento de saúde                                       |           2.279 |
+|      6 | Estabelecimento de outras finalidades                          |         100.889 |
+|      7 | Edificação em construção                                       |          30.911 |
+|      8 | Estabelecimento religioso                                      |           5.429 |
+
+As entidades ficam misturadas nas espécies 6 (com o comércio), 2 e 8. O único
+indício é o nome anotado pelo recenseador (=DSC_ESTABELECIMENTO=), texto livre e
+ruidoso: buscando palavras-chave no DF aparecem "CRAS", "CREAS", "ALBERGUE", "CASA
+DO IDOSO", "LAR BEZERRA DE MENEZES", mas também "ASSISTENCIA TECNICA", "MOBILAR
+MOVEIS" e "CONSTRULAR". Sem CNPJ, sem situação cadastral e sem atividade, não dá
+para usar o CNEFE como cadastro de entidades.
+
+Nas escolas foi diferente: o CNEFE tem uma espécie própria para ensino (4), por isso
+lá ele serviu também para conferir quais escolas existem.
+
+*** Passo 1: o endereço de partida
+
+Da Receita vem, para a *sede* (matriz) de cada organização: tipo e nome do
+logradouro, número, CEP, UF e o código de município da Receita, já convertido para o
+código IBGE (ver [[*O código do município: IBGE (7 ou 6 dígitos) e Receita (SIAFI)][O código do município]]). O código IBGE é
+o que liga a entidade aos endereços do CNEFE do mesmo município.
+
+*** Passo 2: deixar os dois endereços no mesmo formato
+
+A Receita e o CNEFE escrevem o mesmo endereço de jeitos diferentes. A Receita tem
+"RUA MARECHAL RONDON" num campo só; o CNEFE separa tipo ("RUA"), título
+("MARECHAL") e nome ("RONDON"). As duas bases passam pelas *mesmas funções* de
+=scripts/utils/escolas_normalizacao.py=, já usadas e testadas nas escolas:
+
+| Campo      | Regra                                                                                       | Exemplo                                      |
+|------------+---------------------------------------------------------------------------------------------+----------------------------------------------|
+| CEP        | Só dígitos, 8 posições                                                                      | "38181-098" → =38181098=                      |
+| Número     | Só dígitos, sem zero à esquerda; S/N, SN e 0 viram vazio                                    | "0036" → =36=; "S/N" → vazio                 |
+| Logradouro | Sem acento e pontuação, caixa alta; tira o tipo do início (RUA, AV, TRAVESSA...); expande títulos (PROF → PROFESSOR, DR → DOUTOR, STA → SANTA...); tira DE, DA, DO, DOS, DAS, E | "AV. PROF. JOSÉ DA SILVA" → =PROFESSOR JOSE SILVA= |
+
+No CNEFE, tipo + título + nome são juntados e passam pela mesma regra.
+
+*** Passo 3: ler o CNEFE e montar os "centros"
+
+Para cada UF, o script lê o CNEFE uma única vez (as UFs rodam em paralelo) e olha
+só os municípios que têm entidades. Para cada endereço do CNEFE nesses municípios,
+soma latitude e longitude em quatro grupos:
+
+| Grupo                                    | Chave                                   |
+|------------------------------------------+-----------------------------------------|
+| Mesmo endereço                           | município + CEP + logradouro + número   |
+| Mesma rua no mesmo CEP                   | município + CEP + logradouro            |
+| Mesmo CEP                                | município + CEP                         |
+| Mesmo município                          | município                               |
+
+A coordenada de um grupo é a *média* dos pontos do CNEFE que caem nele, e o número
+de pontos usados fica na coluna =cnefe_n=. Por que média:
+
+- *Mesmo endereço:* o CNEFE pode ter vários registros no mesmo número (apartamentos,
+  salas, casas no mesmo lote). Em 5.448 das 14.828 sedes em G1 havia mais de um
+  registro; os pontos são praticamente o mesmo lugar.
+- *Rua, CEP e município:* a média dos endereços é o "centro de onde há endereços".
+  No município, isso cai na área urbana, onde as pessoas moram, e não no centro
+  geométrico do polígono, que em municípios grandes pode cair no meio da mata.
+
+*** Passo 4: a cascata G1 → G4
+
+Para cada entidade, o script tenta do nível mais preciso ao menos preciso e para no
+primeiro que encontrar:
+
+| Nível | Precisa encontrar no CNEFE                     | Coordenada usada                         | Precisão típica                  |
+|-------+------------------------------------------------+------------------------------------------+----------------------------------|
+| G1    | Mesmo município, CEP, logradouro *e número*    | Média dos registros desse endereço       | O lote (metros)                  |
+| G2    | Mesmo município, CEP e logradouro              | Média dos endereços da rua naquele CEP   | A rua ou o trecho do CEP (dezenas a centenas de metros) |
+| G3    | Mesmo município e CEP, se o CEP *não* for genérico | Média dos endereços do CEP          | O bairro ou trecho (centenas de metros) |
+| G4    | Só o município                                 | Média de todos os endereços do município | A cidade (quilômetros)           |
+
+Regras de exceção:
+
+- *CEP genérico* (terminado em =000=) é o CEP-base de uma cidade pequena, que vale
+  para a cidade inteira. Ele *pode* ser usado em G1 e G2 (no CNEFE, as ruas dessas
+  cidades têm o mesmo CEP), mas *não* em G3, porque o "centro do CEP" seria o centro
+  da cidade, e isso já é o G4.
+- *Sem número* (S/N): pula o G1 e começa no G2.
+- *Sem código IBGE*: fica sem coordenada (=sem_municipio=). Não aconteceu nas sedes.
+- *Município fora do CNEFE*: fica sem coordenada (=sem_cnefe=). Aconteceu uma vez:
+  Boa Esperança do Norte (MT), criado depois do Censo 2022.
+
+Como toda chave inclui o código IBGE, *o ponto sempre cai dentro do município
+declarado* pela Receita: nunca se pega uma rua de mesmo nome em outra cidade.
+
+*** Passo 5: juntar a linha do CNEFE (=cnefe_juncao=)
+
+Para o usuário saber *o que o CNEFE diz sobre o ponto usado*, a linha do CNEFE é
+juntada à entidade, com as 34 colunas originais e o prefixo =cnefe_= (o mesmo padrão
+do ETL das escolas, [[file:features/campos-rastreio-etl-2025.md][campos-rastreio-etl-2025.md]]). Só existe "a linha" quando
+a coordenada veio de um endereço do CNEFE; nas médias, não há uma linha, e o que se
+guarda é o tamanho da área.
+
+| =cnefe_juncao=         | Quando                                   | O que vem junto                                              | Sedes  |
+|------------------------+------------------------------------------+--------------------------------------------------------------+--------|
+| =linha_unica=          | G1, um registro no endereço              | A linha do CNEFE                                             |  9.380 |
+| =linha_representativa= | G1, vários registros no mesmo número (apartamentos, salas, casas no lote) | Uma linha, escolhida pela regra abaixo     |  5.448 |
+| =media_sem_linha=      | G2, G3, G4                               | Só =cnefe_n= e =cnefe_dispersao_m=                           | 17.716 |
+| =sem_cnefe=            | Sem coordenada                           | Nada                                                         |      1 |
+
+*Regra da linha representativa*, nesta ordem: (1) ser *estabelecimento* (espécie
+diferente de domicílio e de edificação em construção); (2) ter o *nome mais parecido*
+com o da entidade (nome fantasia ou razão social, =rapidfuzz.token_set_ratio=);
+(3) ter a *coordenada original* do Censo (=NV_GEO_COORD= 1); (4) o menor
+=COD_UNICO_ENDERECO=, para o resultado ser sempre o mesmo.
+
+Colunas novas:
+
+| Coluna                    | Conteúdo                                                                       |
+|---------------------------+--------------------------------------------------------------------------------|
+| =cnefe_juncao=            | Tipo de junção (tabela acima)                                                  |
+| =cnefe_n=                 | Quantos endereços do CNEFE entraram na média (antes =n_cnefe=)                 |
+| =cnefe_dispersao_m=       | "Raio" da área: distância média quadrática (RMS), em metros, dos endereços usados até o ponto |
+| =cnefe_similaridade_nome= | 0 a 100: semelhança entre o nome anotado pelo IBGE e o nome da entidade (só com linha) |
+| =cnefe_cod_unico_endereco= ... =cnefe_cod_tipo_especi= | As 34 colunas do CNEFE, entre elas o setor censitário (=cnefe_cod_setor=), a espécie (=cnefe_cod_especie=), o nome do estabelecimento (=cnefe_dsc_estabelecimento=) e a qualidade da coordenada (=cnefe_nv_geo_coord=) |
+
+O código do setor censitário é uma ponte útil: liga a sede aos dados do Censo 2022
+daquele pedaço da cidade (população, renda, domicílios).
+
+*Resultado (2026-11-23).* Espalhamento mediano das médias: G2 178 m, G3 140 m, G4
+7,9 km. Nas 14.828 sedes com linha juntada, o que o CNEFE diz sobre o endereço:
+
+| Espécie no CNEFE                         | Sedes | %     |
+|------------------------------------------+-------+-------|
+| 6 Estabelecimento de outras finalidades  | 6.705 | 45,2% |
+| 1 Domicílio particular                   | 4.990 | 33,7% |
+| 8 Estabelecimento religioso              |   998 |  6,7% |
+| 4 Estabelecimento de ensino              |   897 |  6,0% |
+| 5 Estabelecimento de saúde               |   534 |  3,6% |
+| 2 Domicílio coletivo                     |   509 |  3,4% |
+| 7 Edificação em construção               |   190 |  1,3% |
+| 3 Estabelecimento agropecuário           |     5 |  0,0% |
+
+- *Um terço das sedes localizadas no endereço exato está numa casa* (domicílio
+  particular). É o limite "a sede pode ser a casa de um dirigente", agora medido.
+- *Em 2.530 sedes o nome anotado pelo recenseador confirma a entidade*
+  (semelhança de 80 ou mais; 2.192 com 90 ou mais), como "OBRA SOCIAL E ASSISTENCIAL
+  SANTA INES" ↔ "OBRA SOCIAL ASSISTENCIAL SANTA INES". Nesses casos o ponto está
+  praticamente confirmado.
+- 9.603 das linhas juntadas têm algum nome de estabelecimento no CNEFE; as demais
+  são, em geral, domicílios.
+
+*** Exemplos reais (Araxá, MG)
+
+| Nível | Entidade                                         | Endereço na Receita                    | O que aconteceu                                                                 | cnefe_n |
+|-------+--------------------------------------------------+----------------------------------------+---------------------------------------------------------------------------------+---------|
+| G1    | Associação Missão Liberdade                      | RUA FRANCELINO CARDOSO, 36, CEP 38183232 | O CNEFE tem "Francelino Cardoso, 36" nesse CEP: coordenada do próprio lote      |       1 |
+| G2    | Associação Escola Geração de Vencedores          | RUA UBERABA, 1205, CEP 38180001        | A rua existe no CEP, mas o número 1205 não: média dos 73 endereços da rua no CEP |      73 |
+| G3    | Casa da Amizade do Rotary Club de Araxá Norte    | AVENIDA GERALDO *PORF* BOTELHO, 2335, CEP 38180232 | Erro de digitação na Receita ("PORF" em vez de "PROF"): a rua não casa; média dos 12 endereços do CEP | 12 |
+| G4    | Associação Comunitária Caminhos da Vida          | RUA AVELINO GUIMARAES, 10, CEP 38181406 | O CEP não existe no CNEFE de Araxá (CEP novo ou errado): média dos 57.379 endereços do município | 57.379 |
+
+*** Resultado nacional
+
+Das 32.545 sedes: G1 14.828 (45,6%), G2 8.209 (25,2%), G3 4.011 (12,3%), G4 5.496
+(16,9%), sem coordenada 1. Detalhes por UF em
+=data/receita_cnpj/assistencia_social_organizacoes_2026-11_geo_resumo.json= e na seção
+[[*Resultado (2026-11-23)][Resultado]] da Tarefa 1.
+
+*** O que sai do script
+
+O CSV de entrada com as colunas da geocodificação e da junção (=..._geo.csv=):
+
+| Coluna      | Conteúdo                                                      |
+|-------------+---------------------------------------------------------------|
+| =lat=, =lon= | Coordenada em graus decimais (WGS84, como o CNEFE)           |
+| =nivel_geo= | G1, G2, G3, G4, =sem_municipio= ou =sem_cnefe=                |
+| =cnefe_juncao=, =cnefe_n=, =cnefe_dispersao_m=, =cnefe_similaridade_nome=, =cnefe_*= | A junção com o CNEFE (Passo 5) |
+
+No JSON do mapa, a coordenada é arredondada para 5 casas decimais (cerca de 1 metro)
+e o nível vira o número 1 a 4. No mapa, G1 e G2 são pontos cheios; G3 e G4 são
+anéis, e o popup avisa que o ponto é aproximado.
+
+*** Limites
+
+- *O endereço da Receita pode estar errado ou desatualizado:* é o que a organização
+  declarou, às vezes há muitos anos. Erros de digitação ("PORF") e CEPs trocados
+  derrubam o nível.
+- *A sede pode não ser onde a entidade atende:* às vezes é um escritório de
+  contabilidade ou a casa de um dirigente. A junção com o CNEFE mostra que um terço
+  das sedes em G1 está num domicílio particular. A Tarefa 2 (filiais) ajuda nisso.
+- *G2 em rua longa:* a média da rua pode ficar longe do número certo se a rua for
+  extensa e o CEP cobrir toda ela (comum em cidades pequenas).
+- *CNEFE de 2022:* ruas e loteamentos abertos depois não estão nele; municípios
+  novos também não.
+- *DF e cidades planejadas:* endereços de quadra e lote ("SQN 312 BLOCO A") não têm
+  logradouro e número no sentido comum. No DF, quase tudo cai em G3, mas o CEP lá já
+  é a quadra, então o ponto fica perto.
+- *Não há conferência por distância:* nas escolas, a coordenada do INEP permitiu medir
+  o erro do CNEFE. Aqui não há uma segunda coordenada para comparar. Quando o CNEAS
+  ou outra fonte com coordenada estiver disponível, vale medir.
+
+*** Melhorias possíveis
+
+- *G1 aproximado:* quando o número não existe, usar o número mais próximo na mesma
+  rua (ou interpolar entre os vizinhos), em vez da média da rua toda.
+- *Logradouro parecido:* comparar nomes com tolerância a erro de digitação
+  (=rapidfuzz=, já usado nas escolas), para recuperar casos como "PORF".
+- *Rua sem CEP:* se o CEP estiver errado, procurar o logradouro no município inteiro.
+- *Nome do estabelecimento no CNEFE:* nos casos G3/G4, procurar no mesmo CEP ou
+  município um registro do CNEFE (espécies 2, 6 ou 8) com nome parecido com o da
+  entidade, como os níveis N3/N4 das escolas. Serve só para *melhorar o ponto* de uma
+  entidade que já está na lista da Receita, nunca para descobrir entidades.
+
+** Validar contra a malha
+
+O exemplo abaixo usa as Unidades de Atendimento do MDS, que já trazem coordenada
+(=georef_location=). Para a Receita e o CNEAS, =lat= e =lon= vêm da geocodificação
+e a validação é a mesma.
+
+
+A validação é o passo que a malha do IBGE dá "de graça": cruzar cada ponto com o
+polígono do município (/point-in-polygon/) e comparar com o =ibge= declarado.
+
+#+begin_src python
+import geopandas as gpd
+import pandas as pd
+
+df = pd.read_csv(caminho_csv, sep=";", dtype=str)  # conferir separador e encoding
+
+# georef_location -> lat, lon (conferir a ordem no arquivo real)
+partes = df["georef_location"].str.split(",", expand=True)
+df["lat"] = pd.to_numeric(partes[0], errors="coerce")
+df["lon"] = pd.to_numeric(partes[1], errors="coerce")
+
+# Caixa do Brasil: descarta zeros, trocas lat/lon e lixo
+dentro_br = df["lat"].between(-34, 6) & df["lon"].between(-74, -28)
+df.loc[~dentro_br, ["lat", "lon"]] = None
+
+pontos = gpd.GeoDataFrame(
+    df, geometry=gpd.points_from_xy(df["lon"], df["lat"]), crs="EPSG:4326"
+)
+municipios = gpd.read_file("data/ibge_malha_municipal/geojsonfiles/BR_municipios_2024_minima.geojson")
+
+cruzado = gpd.sjoin(pontos, municipios[["codarea", "geometry"]], how="left", predicate="within")
+
+cruzado["origem"] = "fora"  # sem coordenada ou fora do Brasil
+tem = cruzado["lat"].notna()
+mesmo = cruzado["codarea"].str[:6] == cruzado["ibge"].str.zfill(6).str[:6]
+cruzado.loc[tem & mesmo, "origem"] = "ok"        # ponto dentro do município declarado
+cruzado.loc[tem & ~mesmo, "origem"] = "outro"    # ponto em outro município: suspeito
+#+end_src
+
+Como a malha é de qualidade *mínima* (contornos simplificados), um ponto na
+divisa pode cair no vizinho. Antes de chamar de erro, vale medir a distância até o
+município declarado e tolerar alguns centenas de metros.
+
+Pontos sem coordenada (ou "fora") não somem: vão para o centro do município com
+=origem = "centroide"=, desenhados com outra cor, e também para um CSV de
+"sem localização", como no [[file:12-censo-2025-georreferenciado.org][doc 12]].
+
+** Formato do JSON para o navegador
+
+O mesmo formato compacto de =web/data/censo_2025/escolas.json= (colunas + linhas),
+para reaproveitar o código da camada:
+
+#+begin_src json
+{"colunas": ["id", "tipo", "nome", "uf", "municipio", "origem", "lat", "lon"],
+ "linhas": [["123", "CRAS", "CRAS CENTRO", "SP", "Campinas", "ok", -22.90, -47.06]]}
+#+end_src
+
+** A camada no Leaflet
+
+São dezenas de milhares de pontos (só a Receita deve trazer algumas dezenas de
+milhares de entidades). Por isso, a camada
+deve usar a mesma camada em /canvas/ de =web/js/escolas_censo_2025.js= (projeta
+cada ponto uma vez e só escala no zoom), e não um =L.marker= por ponto.
+
+#+begin_src javascript
+// Pano de fundo: a malha do nível atual (já resolvido por handleAutoLodByZoom em app.js)
+fetch("data/mds_unidades/unidades.json")
+  .then((r) => r.json())
+  .then(({ colunas, linhas }) => {
+    const i = Object.fromEntries(colunas.map((c, k) => [c, k]));
+    const cores = { CRAS: "#1b9e77", CREAS: "#d95f02", "Centro POP": "#7570b3" };
+    const pontos = linhas
+      .filter((l) => l[i.lat] !== null)
+      .map((l) => ({
+        lat: l[i.lat], lon: l[i.lon],
+        cor: cores[l[i.tipo]] || "#666",
+        tracejado: l[i.origem] !== "ok",   // centroide ou "outro": aviso no popup
+        popup: `${l[i.tipo]}: ${l[i.nome]}<br>${l[i.municipio]}/${l[i.uf]}`,
+      }));
+    // camadaCanvas(pontos).addTo(map)  -> mesma classe usada nas escolas
+  });
+#+end_src
+
+Para as entidades, a cor pode separar:
+
+- =cnae_onde = principal= (a organização *é* de assistência social) e =secundario=
+  (ela *também* faz), na Receita;
+- depois do cruzamento com o CNEAS: "no CNEAS" e "fora do CNEAS";
+- o nível de geocodificação (G1/G2 com contorno cheio, G3/G4 tracejado).
+
+** Pontos e níveis de zoom
+
+Mostrar dezenas de milhares de pontos no zoom do país só vira uma mancha. Proposta casada com a troca
+automática de malha que já existe:
+
+| Zoom  | Malha de fundo | O que mostrar dos dados do MDS                          |
+|-------+----------------+---------------------------------------------------------|
+| 0 a 4 | País / Regiões | Total por região (rótulo ou círculo proporcional)       |
+| 5 a 7 | UF             | Total por UF, ou pontos pequenos sem popup              |
+| 8+    | Municípios     | Cada ponto, com cor por tipo e popup                    |
+
+Os totais por UF e região saem do próprio JSON (=uf= de cada linha) ou da junção
+com =cd_uf= / =cd_regiao= da malha, sem arquivo extra.
+
+** Contexto: totais por município (dados do tipo C)
+
+Não são entidades, mas podem servir de fundo para interpretar onde elas estão
+(ex.: entidades por mil famílias no Cadastro Único).
+
+Aqui não há pontos: o dado é um número por município. A forma correta é pintar a
+malha (mapa coroplético). Plotar um ponto no centro do município passaria a ideia
+falsa de um local.
+
+#+begin_src javascript
+// valores: { "241090": 1234, ... }  (6 dígitos -> famílias no Bolsa Família, por exemplo)
+function cor(v) {
+  if (v == null) return "#eee";
+  return v > 50000 ? "#08306b" : v > 10000 ? "#2171b5" : v > 2000 ? "#6baed6" : "#c6dbef";
+}
+L.geoJSON(malhaMunicipios, {
+  style: (f) => ({
+    fillColor: cor(valores[f.properties.codarea.slice(0, 6)]),
+    fillOpacity: 0.7, weight: 0.3, color: "#fff",
+  }),
+}).addTo(map);
+#+end_src
+
+Para os zooms baixos, somar os municípios por =cd_uf= ou =cd_regiao= e pintar a
+malha de UF/regiões com o total. Dois cuidados:
+
+- *Contagens absolutas favorecem municípios grandes.* Para comparar, dividir pela
+  população (taxa por mil habitantes) ou pelo total do Cadastro Único.
+- *Escolher um mês* (=anomes=): estes conjuntos são séries mensais.
+
+Combinação útil: coroplético do tipo C de fundo (ex.: famílias no Cadastro Único
+por faixa de renda) + pontos das escolas e dos CRAS por cima.
+
+* Tarefa 1: primeiro mapa, uma organização = um ponto na sede
+
+** Objetivo
+
+Um primeiro mapa simples: *cada organização de assistência social aparece uma vez*,
+no endereço da sua *sede* (a matriz do CNPJ). As filiais ficam para a tarefa
+seguinte. Fonte: Receita Federal, pasta 2026-11.
+
+** Definições
+
+- *Organização:* um CNPJ básico (os 8 primeiros dígitos). Matriz e filiais têm o
+  mesmo CNPJ básico.
+- *Entra no mapa:* a organização com natureza jurídica de associação, fundação
+  privada ou organização religiosa, e com *pelo menos um estabelecimento ativo*
+  com CNAE de assistência social (principal ou secundário, na matriz ou numa filial).
+- *Onde fica o ponto:* no endereço da *matriz* (identificador 1 em Estabelecimentos),
+  desde que ela esteja ativa.
+- *Atributos no popup:* razão social, nome fantasia, CNPJ, natureza jurídica, a
+  atividade de assistência social e se é principal ou secundária, quantos
+  estabelecimentos da organização têm essa atividade, data de início, município
+  e o nível de geocodificação.
+
+** Mudança no script da Receita
+
+Hoje o script guarda só os estabelecimentos *com* CNAE de assistência social. Se a
+atividade estiver numa filial, a matriz não é guardada e falta o endereço da sede.
+A correção é inverter a ordem:
+
+1. *Empresas primeiro:* guardar os CNPJ básicos com natureza de OSC (associação,
+   fundação privada, organização religiosa).
+2. *Estabelecimentos, uma passagem:* para os CNPJ básicos de OSC, guardar
+   (a) os estabelecimentos ativos com CNAE de assistência social, como hoje, e
+   (b) a linha da matriz, num arquivo temporário em disco (são muitas OSCs, não
+   cabe em memória com folga).
+3. *Juntar:* para cada CNPJ básico que teve algum estabelecimento em (a), pegar a
+   matriz de (b).
+
+Saídas, em =data/receita_cnpj/=:
+
+| Arquivo                                   | Uma linha por        | Uso                          |
+|-------------------------------------------+----------------------+------------------------------|
+| =assistencia_social_2026-11.csv=          | Estabelecimento      | Tarefa 2 (filiais)           |
+| =assistencia_social_organizacoes_2026-11.csv= | Organização (sede) | *Tarefa 1*                   |
+
+Bônus da mudança: com Empresas lido primeiro, o teste com =--partes= continua
+parcial, mas a execução completa fica igual e lê Estabelecimentos uma vez só.
+
+** Passos
+
+| # | Passo                                              | Script / arquivo                                  | Situação   |
+|---+----------------------------------------------------+---------------------------------------------------+------------|
+| 1 | Inverter a ordem e gerar o arquivo de organizações | =receita_cnpj__extrair_assistencia_social.py=     | Feito      |
+| 2 | Rodar o Brasil inteiro (2026-11)                   | 23 min, ~7 GB baixados e apagados                 | Feito      |
+| 3 | Geocodificar a sede no CNEFE (G1 a G4)             | =entidades__georreferenciar.py=                   | Feito      |
+| 4 | Gerar o JSON do mapa                               | =entidades__gerar_dados_web.py= → =web/data/entidades/organizacoes.json= (9 MB) | Feito |
+| 5 | Página do mapa, com as malhas como fundo           | =web/entidades_assistencia.html= + =web/js/entidades_assistencia.js= | Feito |
+| 6 | Registrar o resultado neste documento              | Seção "Resultado" abaixo                          | Feito      |
+
+Para refazer tudo:
+
+#+begin_src sh
+python3 scripts/commands/receita_cnpj__extrair_assistencia_social.py            # ~25 min
+python3 scripts/commands/entidades__georreferenciar.py \
+    data/receita_cnpj/assistencia_social_organizacoes_2026-11.csv \
+    --filtro matriz_situacao=ativa --processos 10                               # ~2 min
+python3 scripts/commands/entidades__gerar_dados_web.py \
+    data/receita_cnpj/assistencia_social_organizacoes_2026-11_geo.csv
+#+end_src
+
+Para ver o mapa localmente:
+
+#+begin_src sh
+python3 -m http.server 8000 --directory web
+# abrir http://localhost:8000/entidades_assistencia.html
+#+end_src
+
+** Resultado (2026-11-23)
+
+*** Extração da Receita (2026-11)
+
+| Etapa                                                       | Quantidade  |
+|-------------------------------------------------------------+-------------|
+| Estabelecimentos lidos                                      | 74.373.417  |
+| CNPJ básicos de OSC (associação, fundação, org. religiosa)  | 1.592.673   |
+| Estabelecimentos ativos de OSC com CNAE de assistência      | 39.986      |
+| *Organizações* (CNPJ básico) com sede ativa                 | *32.545*    |
+| Organizações cuja matriz não está ativa                     | 0           |
+
+Estabelecimentos por CNAE: 8800600 (sem alojamento) 30.166; 8730199 (residências
+coletivas) 6.585; 8730102 (albergues) 2.082; 8730101 (orfanatos) 1.153.
+
+Organizações por natureza: associação privada 30.573, organização religiosa 1.250,
+fundação privada 722.
+
+Organizações pela atividade: *secundária 20.685 (64%)*, principal 11.860 (36%).
+
+Por UF: SP 9.465, MG 3.820, RJ 2.280, PR 1.681, GO 1.584, BA 1.550, RS 1.461, PE 1.037,
+DF 1.011, CE 997, SC 948, MA 845, AM 755, PA 746, ES 631, MT 576, MS 503, PB 453, PI 385,
+AL 357, RO 320, RN 312, TO 271, SE 166, AC 133, AP 130, RR 128.
+
+*Código IBGE:* um município ficou sem código na primeira execução: SANTA TERESINHA
+(BA), código 3869 da Receita. O nome bate com Santa Teresinha (PB), mas na Bahia o
+IBGE grafa "Santa Terezinha" (2928505). Foi incluído na tabela fixa do script e
+corrigido nos CSVs. Restam sem código só 3 filiais no exterior, o que é correto.
+
+*** Geocodificação das sedes
+
+| Nível | Compara                     | Organizações | %     |
+|-------+-----------------------------+--------------+-------|
+| G1    | CEP + logradouro + número   |       14.828 | 45,6% |
+| G2    | CEP + logradouro            |        8.209 | 25,2% |
+| G3    | Centro do CEP               |        4.011 | 12,3% |
+| G4    | Centro do município         |        5.496 | 16,9% |
+| —     | Sem CNEFE                   |            1 |  0,0% |
+
+*71% das sedes (23.037) ficaram no endereço ou na rua.* Observações:
+
+- *DF:* só 1 sede em G1 e 694 em G3. Os endereços de Brasília são de quadra e
+  bloco ("SQN 312 BLOCO A"), que não casam com o logradouro/número do CNEFE. O
+  centro do CEP, em Brasília, já é a quadra, então o ponto fica próximo.
+- *GO e TO* também têm poucos G1 (endereços de quadra e lote).
+- *Sem CNEFE:* uma associação em Boa Esperança do Norte (MT), município criado
+  depois do Censo 2022 e que por isso não existe no CNEFE.
+
+O mapa mostra *32.544 organizações* (todas menos a de Boa Esperança do Norte).
+
+*** O que o mapa mostra
+
+- Cores: azul = assistência social como atividade principal; laranja = secundária.
+- Forma: ponto cheio = endereço ou rua (G1/G2); anel = centro do CEP ou do
+  município (G3/G4), a partir do zoom 9.
+- Filtros por atividade, precisão e natureza jurídica, com contagens.
+- Malha do IBGE no fundo, trocando com o zoom (regiões, UFs, municípios); passando o
+  mouse numa UF ou município aparece o total de entidades.
+- Popup: nome, razão social, CNPJ, natureza, endereço, CEP, atividade, número de
+  estabelecimentos da organização com a atividade, ano de início, precisão do ponto
+  e link para o Google Maps.
+- Bloco "No CNEFE 2022 (IBGE)" no popup: com linha juntada, o endereço no CNEFE, o
+  tipo (ex.: domicílio particular), o nome anotado pelo IBGE com a semelhança, o setor
+  censitário, a qualidade da coordenada e o código do endereço; nas médias, "média de
+  N endereços, num raio típico de X m". O JSON passou a 9 MB.
+
+Conferido no navegador: sem erros no console; no zoom de cidade (Araxá, MG: 41
+entidades) os pontos caem na área urbana.
+
+** No mapa
+
+- *Cor* pela atividade: =principal= (a organização *é* de assistência social) e
+  =secundario= (ela *também* faz). Por padrão, as duas ligadas, com legenda.
+- *Contorno* pela geocodificação: cheio para G1/G2 (endereço ou rua), tracejado
+  para G3/G4 (CEP ou centro do município).
+- *Zoom:* totais por UF e região nos zooms baixos; pontos a partir do Z8, como na
+  tabela de níveis.
+- *Escolas:* camada opcional, para ver as duas redes juntas.
+
+** Limites deste primeiro mapa
+
+- *A sede nem sempre é onde a organização atende.* Uma rede religiosa nacional pode
+  ter sede em Brasília e atender em centenas de cidades pelas filiais. Uma pequena
+  associação pode ter a sede na casa de um dirigente. A tarefa 2 (filiais) resolve
+  boa parte disso.
+- *Não é a rede SUAS:* é o universo de quem declarou a atividade (ver
+  [[*A rede SUAS][A rede SUAS]]).
+- *Organização com matriz inativa e filial ativa:* fica fora do mapa e é contada à
+  parte no relatório.
+
+** Tarefa 2 (depois): as filiais
+
+Cada estabelecimento com a atividade de assistência social vira um ponto, ligado à
+organização pelo CNPJ básico. O arquivo =assistencia_social_2026-11.csv= já é essa
+tabela. No mapa, um clique na sede pode destacar as unidades da mesma organização.
+
+* Próximos passos
+
+1. +Tarefa 1+ *feita em 2026-11-23* (ver [[*Tarefa 1: primeiro mapa, uma organização = um ponto na sede][Tarefa 1]]): 32.544 organizações no mapa
+   =web/entidades_assistencia.html=.
+2. *Tarefa 2:* as filiais como pontos ligados à organização.
+3. Quando o VIS DATA voltar: baixar o CNEAS 2026 (Entidades e Ofertas) e as Unidades
+   de Atendimento; cruzar com a Receita pelo CNPJ e marcar quem é da rede SUAS.
+4. Enquanto isso: pedido pelo Fala.BR e, se útil, o Mapa das OSC (IPEA) para comparação.
+5. Gerar a chave da API do dados.gov.br para listar os recursos do MDS por script.
