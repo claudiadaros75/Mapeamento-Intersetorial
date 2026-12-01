@@ -1,0 +1,77 @@
+#+TITLE: Mapa Cultural do Ceará: espaços culturais (data/cultura-ceara/)
+#+LANGUAGE: pt-br
+#+OPTIONS: toc:nil num:nil ^:{}
+
+Arquivo gerado por =scripts/commands/cultura_ceara__baixar_espacos.py=.
+Não edite à mão: rode o script de novo.
+
+* Arquivos
+
+| Arquivo | Conteúdo |
+|---------+----------|
+| =parciais/2026-12-01/pagina_NNN.json= | as 8 páginas da API, como vieram |
+| =espacos_bruto_2026-12-01.json= | todas as páginas juntadas num arquivo só (sem e-mails e telefones) |
+| =espacos_2026-12-01.csv= | uma linha por espaço, com lat/lon (UTF-8, vírgula) |
+| =resumo_2026-12-01.json= | contagens da execução |
+| =sobre_os_dados.org= | este arquivo |
+
+* Fonte
+- Site: https://mapacultural.secult.ce.gov.br
+- API (software Mapas Culturais): https://mapacultural.secult.ce.gov.br/api/space/find
+- Campos disponíveis: https://mapacultural.secult.ce.gov.br/api/space/describe
+- Termo de uso: https://mapacultural.secult.ce.gov.br/files/project/1057/termo_de_uso_-_mapa_cultural_do_ceara_v1.0.pdf
+- Contato da Secult-CE: mapa@secult.ce.gov.br
+
+* Situação como dado aberto (verificado em 2026-12-01)
+
+Resposta curta: os dados são *acessíveis como dado aberto na prática*, mas *não
+estão publicados formalmente como dado aberto*.
+
+** O que atende aos critérios de dado aberto
+- API pública, sem cadastro, senha ou chave: https://mapacultural.secult.ce.gov.br/api/space/find
+- Formato legível por máquina (JSON), com a base inteira baixável.
+- Atualizada: registro mais recente em 2026-11-30.
+- O termo de uso diz que as informações públicas "poderão ser visualizadas por
+  qualquer cidadão": https://mapacultural.secult.ce.gov.br/files/project/1057/termo_de_uso_-_mapa_cultural_do_ceara_v1.0.pdf
+
+** O que falta para ser dado aberto formal
+- *Licença*: o termo de uso não traz licença de reuso (Creative Commons ou
+  similar) nem fala em download ou reaproveitamento dos dados.
+- *Catálogo*: a base não foi encontrada em portal de dados abertos (dados.ce.gov.br
+  ou dados.gov.br).
+- *Documentação*: não há dicionário de dados oficial, só a descrição técnica
+  gerada pela própria API: https://mapacultural.secult.ce.gov.br/api/space/describe
+
+** Coordenadas geográficas
+- Sim: campo location (latitude/longitude, WGS84), preenchido no cadastro.
+- 7463 espaços; 3293 com coordenada
+  (44.1%), 3271 delas dentro do Ceará.
+- 4170 sem coordenada (0,0 na API); muitos têm endereço e podem
+  ser georreferenciados pelo CNEFE (scripts/commands/entidades__georreferenciar.py).
+
+** Recomendações de uso
+- Citar: "Mapa Cultural do Ceará, Secretaria da Cultura do Estado do Ceará
+  (Secult-CE). Dados extraídos da API pública em 2026-12-01: https://mapacultural.secult.ce.gov.br/api/space/find".
+- Usar só os dados dos espaços; e-mails e telefones foram deixados de fora.
+- Para republicar com segurança jurídica, pedir à Secult a licença de reuso
+  (mapa@secult.ce.gov.br) ou fazer pedido pela LAI.
+
+* Tipos de espaço com coordenada (mais comuns)
+
+| Tipo | Espaços |
+|------+---------|
+| Outros | 527 |
+| Espaço para Eventos | 207 |
+| Ponto de Cultura | 200 |
+| Outros Equipamentos Culturais | 168 |
+| Bens culturais de natureza material | 160 |
+| Centro Cultural Público | 141 |
+| Ateliê | 109 |
+| Biblioteca Pública | 103 |
+| Estúdio | 96 |
+| Centro Cultural Privado | 88 |
+| Museu Público | 87 |
+| Praça dos esportes e da cultura | 85 |
+| Bens culturais de natureza imaterial | 79 |
+| Biblioteca Comunitária (incluí­dos os pontos de leitura) | 72 |
+| Igreja | 69 |

@@ -1,0 +1,74 @@
+{
+  "data_extracao": "2026-12-01",
+  "fonte": "https://mapacultural.secult.ce.gov.br/api/space/find",
+  "parciais": 8,
+  "ids_repetidos_descartados": 0,
+  "total": 7463,
+  "com_coordenada": 3293,
+  "pct_com_coordenada": 44.1,
+  "coord_no_ceara": 3271,
+  "sem_coordenada": 4170,
+  "ultima_atualizacao": "2026-11-30",
+  "tipos_com_coordenada": [
+    [
+      "Outros",
+      527
+    ],
+    [
+      "Espaço para Eventos",
+      207
+    ],
+    [
+      "Ponto de Cultura",
+      200
+    ],
+    [
+      "Outros Equipamentos Culturais",
+      168
+    ],
+    [
+      "Bens culturais de natureza material",
+      160
+    ],
+    [
+      "Centro Cultural Público",
+      141
+    ],
+    [
+      "Ateliê",
+      109
+    ],
+    [
+      "Biblioteca Pública",
+      103
+    ],
+    [
+      "Estúdio",
+      96
+    ],
+    [
+      "Centro Cultural Privado",
+      88
+    ],
+    [
+      "Museu Público",
+      87
+    ],
+    [
+      "Praça dos esportes e da cultura",
+      85
+    ],
+    [
+      "Bens culturais de natureza imaterial",
+      79
+    ],
+    [
+      "Biblioteca Comunitária (incluí­dos os pontos de leitura)",
+      72
+    ],
+    [
+      "Igreja",
+      69
+    ]
+  ]
+}

@@ -90,3 +90,12 @@ temp/
 data/ibge_cnefe/escolas/
 data/escolas_pareamento/
 data/censo_escolar_2025/
+
+# -------------------------------------------------------------
+# Mapa Cultural do Ceara (Secult-CE)
+# -------------------------------------------------------------
+# Paginas da API e JSON bruto (~19 MB): refeitos por
+# scripts/commands/cultura_ceara__baixar_espacos.py. Versionados: CSV,
+# resumo e sobre_os_dados.org.
+data/cultura-ceara/parciais/
+data/cultura-ceara/espacos_bruto_*.json
