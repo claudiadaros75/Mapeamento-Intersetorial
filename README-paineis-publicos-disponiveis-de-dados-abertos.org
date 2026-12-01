@@ -34,6 +34,11 @@ adotadas por este projeto (veja a seção de delimitação no
   "Territórios da Cultura" do MinC, ver [[./data/subject_cultura/README.org][data/subject_cultura/README.org]]).
   Atualizado nos primeiros 15 dias de cada mês.
   https://centralpaineis.cgu.gov.br/visualizar/dadosabertos
+  Notícia de lançamento (2017), que explica as categorias do painel:
+  https://www.gov.br/cgu/pt-br/governo-aberto/noticias/2017/cgu-lanca-painel-de-monitoramento-de-dados-abertos-do-governo-federal
+- Central de Painéis da CGU — índice de todos os painéis da CGU (Lei de
+  Acesso à Informação, dados abertos, correição, transferências, etc.).
+  https://www.gov.br/cgu/pt-br/centrais-de-conteudo/paineis
 - Base dos Dados — iniciativa da sociedade civil que trata e publica
   bases públicas brasileiras prontas para consulta em SQL e Python.
   https://basedosdados.org
@@ -96,6 +101,15 @@ adotadas por este projeto (veja a seção de delimitação no
 - VIS Data (MDS) — painéis de programas sociais (Bolsa Família,
   Cadastro Único, assistência social).
   https://aplicacoes.mds.gov.br/sagi/vis/data3/
+
+* Cultura
+
+- Mapa de Equipamentos Culturais / Territórios da Cultura (MinC) — painel
+  Qlik com CEU da Cultura, CEU das Artes e MovCEU por município, com
+  endereço (sem coordenadas).  A base não está publicada como dado
+  aberto; as tabelas foram extraídas do painel e estão em
+  [[./data/subject_cultura/README.org][data/subject_cultura/]], com o procedimento documentado.
+  https://paineis.cultura.gov.br/extensions/V6_Mp_Equipamentos_Culturais/index.html
 
 * Saúde
 
