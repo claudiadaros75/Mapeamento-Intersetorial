@@ -26,6 +26,14 @@ adotadas por este projeto (veja a seção de delimitação no
 - Portal da Transparência (CGU) — gastos, transferências, servidores e
   contratos do governo federal, com download dos dados.
   https://portaldatransparencia.gov.br/download-de-dados
+- Painel de Monitoramento de Dados Abertos (CGU, Central de Painéis) —
+  mostra se cada órgão federal publicou seu Plano de Dados Abertos (PDA)
+  e se as bases prometidas foram abertas no prazo ou estão atrasadas.
+  Útil para saber se uma base que procuramos já foi (ou será) publicada
+  antes de partir para raspagem ou pedido via LAI (ex.: a base
+  "Territórios da Cultura" do MinC, ver [[./data/subject_cultura/README.org][data/subject_cultura/README.org]]).
+  Atualizado nos primeiros 15 dias de cada mês.
+  https://centralpaineis.cgu.gov.br/visualizar/dadosabertos
 - Base dos Dados — iniciativa da sociedade civil que trata e publica
   bases públicas brasileiras prontas para consulta em SQL e Python.
   https://basedosdados.org
