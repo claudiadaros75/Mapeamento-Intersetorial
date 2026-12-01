@@ -1,0 +1,51 @@
+#+TITLE: Infraestruturas de esporte - Ministério do Esporte (data/esporte_infraestrutura/)
+#+LANGUAGE: pt-br
+#+OPTIONS: toc:nil num:nil ^:{}
+
+Arquivo gerado por =scripts/commands/esporte_infraestrutura__baixar_dados.py=.
+Não edite à mão: rode o script de novo.
+
+* Arquivos
+| =infraestruturas_esporte_AAAA-MM-DD.csv= | um local por linha, lat/lon (versionado)            |
+| =resumo_AAAA-MM-DD.json=                | contagens da execução                               |
+| =bruto/AAAA-MM-DD/=                     | planilhas e dicionário como vieram (fora do git)    |
+
+* Situação como dado aberto
+
+*É dado aberto formal*: catalogado no Portal Brasileiro de Dados Abertos, com
+licença explícita e dicionário de dados.
+
+- Publicador: Ministério do Esporte (MEsp), Diretoria de Projetos (dproj@esporte.gov.br).
+- Licença: *Creative Commons Atribuição (CC BY)* (https://opendefinition.org/licenses/cc-by/). Permite copiar, redistribuir e
+  adaptar, inclusive para fins comerciais, desde que se cite a fonte.
+- Catálogo: https://dados.gov.br/dados/conjuntos-dados/levantamento-de-dados-sobre-infraestruturas-de-esporte
+- Planilha usada: planilha do 3º trimestre 2026.
+
+*Problema de acesso*: os arquivos ficam num SharePoint do governo, não no
+dados.gov.br. O link só baixa depois de abrir uma sessão no SharePoint, e
+links podem expirar. Situação dos recursos em 2026-12-01:
+Dicionário de dados: ok; 4º trimestre 2025: indisponível; 1º trimestre 2026: ok; 2º trimestre 2026: ok; 3º trimestre 2026: ok.
+
+* O que o conjunto cobre (limite importante)
+Não é um inventário nacional de equipamentos esportivos. São as infraestruturas
+de esporte, educação, saúde e assistência social levantadas nos 16
+territórios candidatos ao projeto piloto da Rede de Desenvolvimento do Esporte,
+em 9 UFs.
+- 1334 locais; 697 com estrutura esportiva e
+  637 marcados como "SEM ESTRUTURA ESPORTIVA" (escolas, unidades de
+  saúde etc. sem quadra ou campo).
+
+* Coordenadas geográficas
+- Colunas LATITUDE e LONGITUDE da planilha (graus decimais, segundo o dicionário).
+- 1334 de 1334 com coordenada válida no Brasil.
+
+* Como citar
+"Ministério do Esporte. Levantamento de dados sobre Infraestruturas de esporte
+(planilha do 3º trimestre 2026). Portal Brasileiro de Dados Abertos, licença Creative Commons Atribuição (CC BY).
+Dados obtidos em 2026-12-01: https://dados.gov.br/dados/conjuntos-dados/levantamento-de-dados-sobre-infraestruturas-de-esporte".
+
+* O que foi alterado em relação ao original
+- Só a aba "Levantamento Infraestrutura"; espaços repetidos removidos; nomes de
+  colunas em minúsculas; LATITUDE/LONGITUDE viraram lat/lon numéricos.
+- Novas colunas: id (número da linha na planilha), tem_estrutura_esportiva,
+  coord_no_brasil. A coluna LOCALIZAÇÃO (lat e lon juntos) foi descartada.

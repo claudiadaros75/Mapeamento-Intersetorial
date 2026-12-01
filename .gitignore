@@ -104,3 +104,7 @@ data/cultura-ceara/espacos_bruto_*.json
 # Versionado so o CSV tratado (sem dados pessoais), refeito por
 # scripts/commands/minc_pontos_cultura__baixar_dados.py.
 data/minc_pontos_cultura/bruto/
+
+# Infraestruturas de esporte (MEsp): planilhas originais do SharePoint,
+# refeitas por scripts/commands/esporte_infraestrutura__baixar_dados.py.
+data/esporte_infraestrutura/bruto/
