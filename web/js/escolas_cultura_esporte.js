@@ -63,14 +63,219 @@
   mapa.attributionControl.addAttribution(
     "Dados: INEP (Censo Escolar 2025), IBGE (CNEFE 2022, malha), MinC e Ministério do Esporte (CC BY)");
 
-  fetch("data/BR_uf_2024_minima.geojson").then((r) => r.json()).then((geo) => {
-    L.geoJSON(geo, { interactive: false, style: { color: "#334155", weight: 1, fill: false, opacity: 0.6 } }).addTo(mapa);
-  }).catch(() => {});
+  // ------------------------------------------------------------------ malhas do IBGE
+  // Controles de composicao iguais aos do Explorador de Malhas (ibge_malhas.html,
+  // js/app.js): varias malhas combinadas, auto-recorte por zoom, preenchimento
+  // colorido (regioes com cor fixa, UFs em tons da regiao, municipios com paleta
+  // propria), contorno das UFs sempre por cima, painel de malhas ativas e
+  // detalhes da area sob o mouse. As malhas ficam num painel ABAIXO dos pontos.
+  mapa.createPane("malhas").style.zIndex = 350;
+  mapa.createPane("malhasBorda").style.zIndex = 360;
+  mapa.getPane("malhasBorda").style.pointerEvents = "none";
+
+  const MALHAS = {
+    pais: { arquivo: "BR_pais_2024_minima.geojson", nome: "Contorno do País (Brasil)", feicoes: 1, tamanho: "~15 KB", cor: "#111827", peso: 2.2 },
+    regioes: { arquivo: "BR_regioes_2024_minima.geojson", nome: "Grandes Regiões", feicoes: 5, tamanho: "~33 KB", cor: "#4c1d95", peso: 2 },
+    uf: { arquivo: "BR_uf_2024_minima.geojson", nome: "Unidades da Federação", feicoes: 27, tamanho: "~117 KB", cor: "#1e293b", peso: 2.2 },
+    intermediarias: { arquivo: "BR_intermediarias_2024_minima.geojson", nome: "Regiões Geográficas Intermediárias", feicoes: 133, tamanho: "~0,8 MB", cor: "#b45309", peso: 1.3, porUf: true },
+    imediatas: { arquivo: "BR_imediatas_2024_minima.geojson", nome: "Regiões Geográficas Imediatas", feicoes: 510, tamanho: "~1,5 MB", cor: "#0e7490", peso: 1, porUf: true },
+    municipios: { arquivo: "BR_municipios_2024_minima.geojson", nome: "Municípios", feicoes: 5571, tamanho: "~5,5 MB (pesado)", cor: "#475569", peso: 0.6, porUf: true },
+  };
+  const ORDEM_MALHAS = ["pais", "regioes", "uf", "intermediarias", "imediatas", "municipios"]; // a ultima por cima
+  const geoCache = {}; // chave -> Promise<{ geo, bytes, ms }>
+  const malha = { ligadas: { uf: true }, auto: false, colorir: false, opacidade: 0.35 };
+  let bordaUf = null;
+
+  // Cores (mesma logica de js/app.js)
+  const COR_REGIAO = { 1: "#2b83ba", 2: "#abdda4", 3: "#fdae61", 4: "#d7191c", 5: "#ffffbf" };
+  const COR_PAIS = "#64748b";
+  const PALETA_MUN = ["#f97316", "#a855f7", "#14b8a6", "#eab308", "#ec4899", "#22c55e",
+                      "#0ea5e9", "#f43f5e", "#84cc16", "#8b5cf6", "#06b6d4", "#d946ef"];
+  const PASSOS_UF = [0, -16, 14, -28, 26, -8, 8, 20, -20];
+  const PALETA_RG = ["#fbbf24", "#34d399", "#60a5fa", "#f472b6", "#a78bfa", "#fb923c", "#2dd4bf", "#facc15"];
+  function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33) ^ s.charCodeAt(i); return Math.abs(h); }
+  function hexHsl(hex) {
+    const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    let h = 0, s = 0;
+    if (mx !== mn) {
+      const d = mx - mn;
+      s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+      h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h /= 6;
+    }
+    return { h: h * 360, s: s * 100, l: l * 100 };
+  }
+  function hslHex(h, s, l) {
+    s /= 100; l /= 100;
+    const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return "#" + [0, 8, 4].map((n) => Math.round(255 * f(n)).toString(16).padStart(2, "0")).join("");
+  }
+  function corPreenchimento(chave, p) {
+    const reg = COR_REGIAO[p.cd_regiao || p.codarea] || "#60a5fa";
+    if (chave === "pais") return COR_PAIS;
+    if (chave === "regioes") return COR_REGIAO[p.codarea] || "#60a5fa";
+    if (chave === "uf") {
+      const hsl = hexHsl(reg);
+      return hslHex(hsl.h, hsl.s, Math.min(80, Math.max(22, hsl.l + PASSOS_UF[hash(String(p.sigla || p.codarea)) % PASSOS_UF.length])));
+    }
+    if (chave === "municipios") return PALETA_MUN[hash(String(p.codarea)) % PALETA_MUN.length];
+    return PALETA_RG[hash(String(p.codarea)) % PALETA_RG.length]; // intermediarias e imediatas
+  }
+
+  function estiloMalha(chave, f) {
+    const m = MALHAS[chave];
+    return {
+      pane: "malhas", color: m.cor, weight: m.peso, opacity: 0.8,
+      fill: true, fillColor: corPreenchimento(chave, f.properties),
+      fillOpacity: malha.colorir ? malha.opacidade : 0,
+    };
+  }
+
+  function rotuloMalha(chave, p) {
+    if (chave === "pais") return "Brasil";
+    if (chave === "regioes") return "Região " + esc(p.nome);
+    if (chave === "uf") return esc(p.nome) + " (" + esc(p.sigla) + ")";
+    const tipo = chave === "intermediarias" ? "Região intermediária " : chave === "imediatas" ? "Região imediata " : "";
+    return tipo + esc(p.nome) + " - " + esc(p.sigla_uf);
+  }
+
+  function detalhesArea(chave, p) {
+    const linhas = [["Malha", MALHAS[chave].nome], ["Nome", p.nome || "Brasil"], ["Código IBGE", p.codarea]];
+    if (p.nm_rg_imediata && chave === "municipios") linhas.push(["Região imediata", p.nm_rg_imediata]);
+    if (p.nm_rg_intermediaria && chave !== "intermediarias") linhas.push(["Região intermediária", p.nm_rg_intermediaria]);
+    if (p.sigla_uf || (chave === "uf" && p.sigla)) linhas.push(["UF", p.sigla_uf || p.sigla]);
+    if (p.nm_regiao) linhas.push(["Região", p.nm_regiao]);
+    el("detalhe-area").innerHTML = '<table class="detail-table">' +
+      linhas.map(([a, b]) => '<tr><td class="label">' + esc(a) + ':</td><td class="value">' + esc(b) + "</td></tr>").join("") + "</table>";
+  }
+
+  function carregarMalha(chave) {
+    if (!geoCache[chave]) {
+      const t0 = performance.now();
+      geoCache[chave] = fetch("data/" + MALHAS[chave].arquivo).then((r) => {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      }).then((txt) => ({ geo: JSON.parse(txt), bytes: txt.length, ms: performance.now() - t0, usos: 0 }));
+    }
+    return geoCache[chave];
+  }
+
+  function desenharMalha(chave) {
+    const m = MALHAS[chave];
+    if (m.camada) { mapa.removeLayer(m.camada); m.camada = null; }
+    if (!malha.ligadas[chave]) { reordenarMalhas(); return; }
+    el("chk-malha-" + chave).closest("label").classList.add("carregando");
+    carregarMalha(chave).then((c) => {
+      el("chk-malha-" + chave).closest("label").classList.remove("carregando");
+      if (!malha.ligadas[chave] || m.camada) return;
+      c.usos++;
+      m.info = { bytes: c.bytes, ms: c.ms, cache: c.usos > 1 };
+      m.camada = L.geoJSON(c.geo, {
+        pane: "malhas",
+        filter: (f) => !(m.porUf && ufAtual) || f.properties.sigla_uf === ufAtual,
+        style: (f) => estiloMalha(chave, f),
+        onEachFeature: (f, lyr) => {
+          lyr.bindTooltip(rotuloMalha(chave, f.properties), { sticky: true, className: "rotulo" });
+          lyr.on("mouseover", (ev) => {
+            ev.target.setStyle({ weight: Math.max(m.peso + 1.5, 2.5), color: "#1e3a8a", fillOpacity: Math.max(malha.colorir ? malha.opacidade : 0, 0.12), fillColor: malha.colorir ? corPreenchimento(chave, f.properties) : "#1e3a8a" });
+            detalhesArea(chave, f.properties);
+          });
+          lyr.on("mouseout", (ev) => ev.target.setStyle(estiloMalha(chave, f)));
+        },
+      }).addTo(mapa);
+      m.n = m.camada.getLayers().length;
+      reordenarMalhas();
+    }).catch(() => {
+      const lab = el("chk-malha-" + chave).closest("label");
+      lab.classList.remove("carregando");
+      lab.title = "Não foi possível carregar esta malha.";
+      el("chk-malha-" + chave).checked = false;
+      malha.ligadas[chave] = false;
+      painelMalhas();
+    });
+  }
+
+  // Pais por baixo, municipios por cima; o contorno das UFs fica acima de tudo
+  // (sem capturar o mouse) para o "perfil" dos estados nao se perder.
+  function reordenarMalhas() {
+    for (const chave of ORDEM_MALHAS) if (MALHAS[chave].camada) MALHAS[chave].camada.bringToFront();
+    const precisaBorda = malha.ligadas.uf && ORDEM_MALHAS.slice(3).some((k) => malha.ligadas[k]);
+    if (bordaUf) { mapa.removeLayer(bordaUf); bordaUf = null; }
+    if (precisaBorda) {
+      carregarMalha("uf").then((c) => {
+        if (bordaUf || !malha.ligadas.uf) return;
+        bordaUf = L.geoJSON(c.geo, { pane: "malhasBorda", interactive: false,
+          style: { color: MALHAS.uf.cor, weight: MALHAS.uf.peso, opacity: 0.9, fill: false } }).addTo(mapa);
+      });
+    }
+    painelMalhas();
+  }
+
+  function painelMalhas() {
+    const ativas = ORDEM_MALHAS.filter((k) => malha.ligadas[k] && MALHAS[k].camada);
+    el("malhas-ativas").innerHTML = ativas.length ? ativas.map((k) => {
+      const m = MALHAS[k], i = m.info || {};
+      const tam = i.bytes ? (i.bytes / 1024 > 1024 ? (i.bytes / 1048576).toFixed(1) + " MB" : (i.bytes / 1024).toFixed(1) + " KB") : m.tamanho;
+      const tempo = i.cache ? "cache local" : i.ms ? Math.round(i.ms) + " ms" : "-";
+      return '<div class="active-layer-chip"><div class="active-layer-chip-header"><span class="active-layer-name">' +
+        '<span class="ln" style="border-color:' + m.cor + '"></span> ' + esc(m.nome) + '</span><span class="badge-count">' +
+        fmt(m.n || 0) + " feições</span></div>" + '<div class="active-layer-meta"><code>' + esc(m.arquivo) + "</code> · " +
+        tam + " · " + tempo + "</div></div>";
+    }).join("") : '<div class="empty-state">Nenhuma malha selecionada</div>';
+    el("legenda-regioes").hidden = !(malha.colorir && (malha.ligadas.regioes || malha.ligadas.uf));
+  }
+
+  function ligarMalha(chave, ligar) {
+    malha.ligadas[chave] = ligar;
+    el("chk-malha-" + chave).checked = ligar;
+    desenharMalha(chave);
+  }
+
+  // Auto-recorte por zoom (mesma escala do Explorador de Malhas)
+  function malhaDoZoom(z) { return z <= 3 ? "pais" : z === 4 ? "regioes" : z <= 7 ? "uf" : "municipios"; }
+  function aplicarAuto() {
+    if (!malha.auto) return;
+    const alvo = malhaDoZoom(mapa.getZoom());
+    for (const k of ORDEM_MALHAS) if (!!malha.ligadas[k] !== (k === alvo)) ligarMalha(k, k === alvo);
+  }
+  mapa.on("zoomend", aplicarAuto);
+
+  for (const chave of ORDEM_MALHAS) {
+    const chk = el("chk-malha-" + chave);
+    chk.checked = !!malha.ligadas[chave];
+    chk.addEventListener("change", (ev) => {
+      if (malha.auto) { malha.auto = false; el("chk-malha-auto").checked = false; } // escolha manual desliga o auto
+      ligarMalha(chave, ev.target.checked);
+    });
+    if (malha.ligadas[chave]) desenharMalha(chave);
+  }
+  el("chk-malha-auto").addEventListener("change", (ev) => { malha.auto = ev.target.checked; aplicarAuto(); });
+
+  function reestilizar() {
+    for (const k of ORDEM_MALHAS) {
+      const m = MALHAS[k];
+      if (m.camada) m.camada.eachLayer((lyr) => lyr.setStyle(estiloMalha(k, lyr.feature)));
+    }
+    painelMalhas();
+  }
+  el("chk-malha-colorir").addEventListener("change", (ev) => {
+    malha.colorir = ev.target.checked;
+    el("rng-opacidade").disabled = !malha.colorir;
+    reestilizar();
+  });
+  el("rng-opacidade").addEventListener("input", (ev) => {
+    malha.opacidade = Number(ev.target.value) / 100;
+    el("val-opacidade").textContent = ev.target.value + "%";
+    reestilizar();
+  });
 
   // ------------------------------------------------------------------ canvas dos pontos
   const CamadaPontos = L.Layer.extend({
     onAdd(map) {
       this._canvas = L.DomUtil.create("canvas", "leaflet-zoom-hide");
+      this._canvas.style.pointerEvents = "none"; // deixa o mouse chegar nas malhas; o clique vem pelo mapa
       map.getPanes().overlayPane.appendChild(this._canvas);
       map.on("moveend zoomend resize", this.redesenhar, this);
       this.redesenhar();
@@ -275,6 +480,7 @@
     history.replaceState(null, "", url);
     atualizarContagens();
     camadaPontos.redesenhar();
+    for (const chave of ORDEM_MALHAS) if (MALHAS[chave].porUf) desenharMalha(chave);
     enquadrarUf();
   });
 
@@ -291,7 +497,10 @@
     sel.appendChild(o);
   });
   const pedido = (new URLSearchParams(location.search).get("uf") || "").toUpperCase();
-  if (NOMES_UF[pedido]) { ufAtual = pedido; sel.value = pedido; }
+  if (NOMES_UF[pedido]) {
+    ufAtual = pedido; sel.value = pedido;
+    for (const chave of ORDEM_MALHAS) if (MALHAS[chave].porUf && malha.ligadas[chave]) desenharMalha(chave);
+  }
 
   const status = el("status-carga");
   const json = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url + ": HTTP " + r.status); return r.json(); });

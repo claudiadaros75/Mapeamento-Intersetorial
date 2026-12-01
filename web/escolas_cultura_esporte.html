@@ -25,6 +25,11 @@
     .sw.cultura { background: #d55e00; transform: rotate(45deg) scale(.85); }
     .sw.esporte { width: 0; height: 0; border-left: 7px solid transparent; border-right: 7px solid transparent;
                   border-bottom: 12px solid #009e73; }
+    .leaflet-malhas-pane path:focus { outline: none; } /* sem retangulo de foco ao clicar numa area */
+    .malhas-sub { font-size: 0.78rem; margin: 0.8rem 0 0.3rem; color: var(--text-main); }
+    .layer-checkbox-row.carregando { opacity: .55; }
+    .layer-checkbox-row.carregando .layer-row-meta::after { content: " · carregando…"; }
+    .ln { display: inline-block; vertical-align: middle; width: 16px; height: 0; flex: none; border-top: 3px solid; }
     .nota { color: var(--text-muted); font-size: 0.78rem; line-height: 1.45; margin-top: 0.4rem; }
     .caixa { border: 1px solid var(--border-color); border-radius: 8px; padding: 0.55rem 0.7rem; margin-top: 0.4rem;
              font-size: 0.78rem; line-height: 1.45; }
@@ -108,12 +113,88 @@
            target="_blank" rel="noopener">dados.gov.br ↗</a>. Licença Creative Commons Atribuição (CC BY).
       </div>
 
+      <h2>Malhas do IBGE (2024)</h2>
+      <p class="instruction">Marque uma ou mais malhas para combiná-las no mapa. Elas ficam por baixo dos pontos.</p>
+      <div class="auto-lod-toggle">
+        <label class="checkbox-label" for="chk-malha-auto">
+          <input type="checkbox" id="chk-malha-auto">
+          🎯 <strong>Auto-Recorte por Zoom</strong>
+        </label>
+        <span class="lod-hint">Alterna País (Z≤3) → Regiões (Z=4) → UFs (Z=5..7) → Municípios (Z≥8). Marcar uma malha
+          manualmente desativa o auto-recorte.</span>
+      </div>
+      <div class="layer-checkbox-list">
+        <label class="layer-checkbox-row">
+          <input type="checkbox" id="chk-malha-pais">
+          <span class="layer-row-text">
+            <span class="layer-row-name"><span class="ln" style="border-color:#111827"></span> 🇧🇷 Contorno do País (Brasil)</span>
+            <span class="layer-row-meta">1 feição · ~15 KB</span>
+          </span>
+        </label>
+        <label class="layer-checkbox-row">
+          <input type="checkbox" id="chk-malha-regioes">
+          <span class="layer-row-text">
+            <span class="layer-row-name"><span class="ln" style="border-color:#4c1d95"></span> 🎨 Grandes Regiões (5)</span>
+            <span class="layer-row-meta">5 feições · ~33 KB</span>
+          </span>
+        </label>
+        <label class="layer-checkbox-row">
+          <input type="checkbox" id="chk-malha-uf">
+          <span class="layer-row-text">
+            <span class="layer-row-name"><span class="ln" style="border-color:#1e293b"></span> 🗺️ Unidades da Federação (27)</span>
+            <span class="layer-row-meta">27 feições · ~117 KB</span>
+          </span>
+        </label>
+        <label class="layer-checkbox-row">
+          <input type="checkbox" id="chk-malha-intermediarias">
+          <span class="layer-row-text">
+            <span class="layer-row-name"><span class="ln" style="border-color:#b45309"></span> 🧭 Regiões Geográficas Intermediárias (133)</span>
+            <span class="layer-row-meta">133 feições · ~0,8 MB</span>
+          </span>
+        </label>
+        <label class="layer-checkbox-row">
+          <input type="checkbox" id="chk-malha-imediatas">
+          <span class="layer-row-text">
+            <span class="layer-row-name"><span class="ln" style="border-color:#0e7490"></span> 📍 Regiões Geográficas Imediatas (510)</span>
+            <span class="layer-row-meta">510 feições · ~1,5 MB</span>
+          </span>
+        </label>
+        <label class="layer-checkbox-row">
+          <input type="checkbox" id="chk-malha-municipios">
+          <span class="layer-row-text">
+            <span class="layer-row-name"><span class="ln" style="border-color:#475569"></span> 🏙️ Municípios (5.571)</span>
+            <span class="layer-row-meta">5.571 feições · ~5,5 MB (pesado)</span>
+          </span>
+        </label>
+      </div>
+
+      <label class="chk" style="margin-top:.5rem"><input type="checkbox" id="chk-malha-colorir">🎨 Colorir as áreas</label>
+      <div class="chk sub"><span>Opacidade</span>
+        <input type="range" id="rng-opacidade" min="5" max="80" step="5" value="35" disabled style="flex:1">
+        <span class="qtd" id="val-opacidade">35%</span></div>
+      <p class="instruction color-legend-hint">🎨 <strong>Cores:</strong> Regiões usam cor fixa por região · UFs usam
+        tons da cor da sua região · Municípios e regiões geográficas usam paletas próprias para contrastar com a UF por
+        baixo. O contorno da UF fica mais grosso e por cima para continuar visível com as outras malhas ligadas.</p>
+      <ul class="legend-list" id="legenda-regioes" hidden>
+        <li><span class="legend-color" style="background:#2b83ba"></span> Norte</li>
+        <li><span class="legend-color" style="background:#abdda4"></span> Nordeste</li>
+        <li><span class="legend-color" style="background:#ffffbf"></span> Centro-Oeste</li>
+        <li><span class="legend-color" style="background:#fdae61"></span> Sudeste</li>
+        <li><span class="legend-color" style="background:#d7191c"></span> Sul</li>
+      </ul>
+      <p class="nota">Com um estado escolhido, intermediárias, imediatas e municípios mostram só os daquele estado.</p>
+
+      <h3 class="malhas-sub">Malhas ativas</h3>
+      <div id="malhas-ativas" class="active-layers-panel"><div class="empty-state">Nenhuma malha selecionada</div></div>
+
+      <h3 class="malhas-sub">Área sob o mouse</h3>
+      <div id="detalhe-area" class="details-content"><div class="empty-state">Passe o mouse sobre uma área</div></div>
+
       <h2>Mapa base</h2>
       <select id="sel-base" aria-label="Mapa base">
         <option value="osm">OpenStreetMap</option>
         <option value="esri">Satélite (Esri)</option>
       </select>
-      <p class="nota">Contorno dos estados: malha do IBGE (2024).</p>
     </aside>
     <div id="mapa"></div>
   </div>
