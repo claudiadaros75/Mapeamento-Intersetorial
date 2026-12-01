@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Gera o JSON compacto do mapa de espacos culturais do Ceara.
 
+ATENCAO (2026-12-01): o mapa web/cultura_ceara.html foi retirado do site
+porque o Mapa Cultural do Ceara nao define licenca de reuso. Foi substituido
+por web/pontos_cultura.html, com os Pontos de Cultura do MinC (licenca CC BY).
+Rodar este script volta a gerar web/data/cultura_ceara/espacos.json; so
+republique se a Secult-CE licenciar os dados.
+
 Entrada: o CSV de cultura_ceara__baixar_espacos.py (data/cultura-ceara/
 espacos_AAAA-MM-DD.csv; sem argumento, usa o mais recente). Saida:
 web/data/cultura_ceara/espacos.json no formato {"colunas", "linhas",

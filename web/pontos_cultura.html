@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pontos de Cultura (MinC)</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root { --ponto: #d55e00; }
+    .pc-sidebar { width: var(--sidebar-width); overflow-y: auto; padding: 0.9rem; background: var(--card-bg);
+                  border-right: 1px solid var(--border-color); font-size: 0.85rem; }
+    .pc-sidebar h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted);
+                     margin: 1rem 0 0.4rem; }
+    .pc-sidebar h2:first-child { margin-top: 0; }
+    .pc-sidebar input[type=search], .pc-sidebar select { width: 100%; padding: 0.35rem 0.45rem; font-size: 0.85rem;
+                     border: 1px solid var(--border-color); border-radius: 6px; background: #fff; }
+    .pc-sidebar a { color: var(--primary-color); }
+    .qtd { margin-left: auto; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .linha-total { display: flex; padding: 0.2rem 0; }
+    .linha-total.forte { font-weight: 600; }
+    .nota { color: var(--text-muted); font-size: 0.78rem; line-height: 1.45; margin-top: 0.4rem; }
+    .caixa { border: 1px solid var(--border-color); border-radius: 8px; padding: 0.6rem 0.7rem; margin-top: 0.4rem;
+             font-size: 0.8rem; line-height: 1.45; }
+    .caixa.licenca { border-color: #009e73; background: #eefaf5; }
+    .caixa p + p { margin-top: 0.35rem; }
+    .selo { display: inline-block; padding: 0.05rem 0.4rem; border-radius: 4px; background: #009e73; color: #fff;
+            font-weight: 600; font-size: 0.74rem; }
+    #status-carga { font-size: 0.8rem; color: var(--text-muted); }
+    #mapa { flex: 1; }
+    .leaflet-popup-content { font-size: 0.8rem; min-width: 240px; }
+    .pop h4 { margin: 0 0 0.2rem; font-size: 0.85rem; }
+    .pop div { margin-top: 0.2rem; }
+    .pop .muted { color: var(--text-muted); }
+    .pop a { color: var(--primary-color); }
+    .pop .fonte { margin-top: 0.45rem; padding-top: 0.35rem; border-top: 1px solid var(--border-color);
+                  color: var(--text-muted); font-size: 0.74rem; }
+    .aviso-mapa { background: rgba(255,255,255,.95); border: 1px solid #009e73; border-radius: 8px;
+                  padding: 0.45rem 0.6rem; max-width: 380px; font-size: 0.76rem; line-height: 1.4;
+                  box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+    .aviso-mapa a { color: var(--primary-color); }
+
+    @media (max-width: 760px) {
+      .main-container { flex-direction: column; }
+      .pc-sidebar { width: 100%; max-height: 42vh; border-right: 0; border-bottom: 1px solid var(--border-color); }
+      #mapa { min-height: 55vh; }
+      .app-header h1 { font-size: 0.95rem; }
+      .aviso-mapa { max-width: 250px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-title">
+      <a href="index.html" class="btn-home-link" title="Voltar à Página Inicial de Mapas">🏠 Início</a>
+      <h1>🎭 Pontos de Cultura (Rede Cultura Viva)</h1>
+    </div>
+    <div class="header-controls">
+      <span id="status-carga">Carregando…</span>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <aside class="pc-sidebar">
+      <h2>Estado</h2>
+      <select id="sel-uf" aria-label="Estado"><option value="">Brasil (todos os estados)</option></select>
+
+      <h2>Buscar</h2>
+      <input type="search" id="busca" placeholder="Nome, município ou área de atuação" aria-label="Buscar ponto">
+
+      <h2>Totais</h2>
+      <div class="linha-total">Pontos de Cultura no arquivo<span class="qtd" id="qtd-total">…</span></div>
+      <div class="linha-total">Com coordenada no Brasil<span class="qtd" id="qtd-mapa">…</span></div>
+      <div class="linha-total forte">Visíveis com os filtros<span class="qtd" id="qtd-visiveis">…</span></div>
+      <div class="linha-total">Sem coordenada<span class="qtd" id="qtd-sem">…</span></div>
+      <div class="linha-total">Coordenada fora do Brasil<span class="qtd" id="qtd-fora">…</span></div>
+      <p class="nota">Cada ponto é um Ponto de Cultura autodeclarado e cadastrado na Rede Cultura Viva, no local
+        informado no cadastro.</p>
+
+      <h2>Fonte dos dados</h2>
+      <div class="caixa">
+        <p><strong>Ministério da Cultura</strong>: Pontos de Cultura, Rede Cultura Viva.</p>
+        <p><a href="https://dados.gov.br/dados/conjuntos-dados/pontos-de-cultura" target="_blank" rel="noopener">Portal
+          Brasileiro de Dados Abertos ↗</a> ·
+          <a id="link-dicionario" href="#" target="_blank" rel="noopener">Dicionário de dados ↗</a></p>
+        <p>Arquivo atualizado pelo MinC em <span id="fonte-atualizado">…</span>; obtido em
+          <span id="fonte-data">…</span>.</p>
+        <p>Coordenadas da coluna “Localização” do arquivo original (WGS84). Nome, CPF, e-mail e telefone dos
+          responsáveis foram retirados.</p>
+      </div>
+
+      <h2>Licença</h2>
+      <div class="caixa licenca">
+        <p><span class="selo">Dado aberto</span> <strong>Creative Commons Atribuição (CC BY)</strong>.</p>
+        <p>Pode copiar, redistribuir e adaptar, inclusive para fins comerciais, desde que cite a fonte:
+          <em>Ministério da Cultura, Pontos de Cultura - Rede Cultura Viva, dados.gov.br</em>.</p>
+        <p><a id="link-licenca" href="https://opendefinition.org/licenses/cc-by/" target="_blank"
+              rel="noopener">Texto da licença ↗</a></p>
+      </div>
+
+      <h2>Mapa base</h2>
+      <select id="sel-base" aria-label="Mapa base">
+        <option value="osm">OpenStreetMap</option>
+        <option value="esri">Satélite (Esri)</option>
+      </select>
+      <p class="nota">Contorno dos estados: malha do IBGE (2024).</p>
+    </aside>
+    <div id="mapa"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/pontos_cultura.js"></script>
+</body>
+</html>

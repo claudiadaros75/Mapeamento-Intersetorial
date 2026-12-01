@@ -1,0 +1,40 @@
+#+TITLE: Pontos de Cultura - Rede Cultura Viva (data/minc_pontos_cultura/)
+#+LANGUAGE: pt-br
+#+OPTIONS: toc:nil num:nil ^:{}
+
+Arquivo gerado por =scripts/commands/minc_pontos_cultura__baixar_dados.py=.
+Não edite à mão: rode o script de novo.
+
+* Arquivos
+| =pontos_de_cultura_AAAA-MM-DD.csv= | um ponto por linha, lat/lon, sem dados pessoais (versionado) |
+| =resumo_AAAA-MM-DD.json=          | contagens da execução                                         |
+| =bruto/AAAA-MM-DD/=               | CSV e dicionário como vieram do MinC (fora do git: tem CPF)   |
+
+* Situação como dado aberto
+
+*É dado aberto formal*: conjunto catalogado no Portal Brasileiro de Dados
+Abertos, com licença explícita e dicionário de dados.
+
+- Publicador: Ministério da Cultura
+- Licença: *Creative Commons Atribuição* (http://www.opendefinition.org/licenses/cc-by). Permite copiar, redistribuir
+  e adaptar, inclusive para fins comerciais, desde que se cite a fonte.
+- Catálogo: https://dados.gov.br/dados/conjuntos-dados/pontos-de-cultura
+  (espelho do catálogo do MinC: https://dados.cultura.gov.br/dataset/pontos-de-cultura)
+- Arquivo CSV (atualizado em 2025-10-31): https://dados.cultura.gov.br/dataset/437fceb8-c0fc-4960-90b5-3bf22708db9c/resource/9c03ab4e-b00f-4f10-8063-03d921949ad3/download/pontosdecultura-redeculturaviva.csv
+- Dicionário de dados: https://dados.cultura.gov.br/dataset/437fceb8-c0fc-4960-90b5-3bf22708db9c/resource/dd2e0cd5-7eb8-4fad-920d-a60b19ba6eef/download/pontosdecultura-redeculturaviva-dicionariodados.pdf
+
+* Coordenadas geográficas
+- Coluna Localização do CSV original ("latitude,longitude", graus decimais,
+  WGS84, segundo o dicionário de dados), separada aqui em lat e lon.
+- 7257 pontos; 7087 com coordenada, 7057
+  dentro do Brasil.
+
+* Como citar
+"Ministério da Cultura. Pontos de Cultura - Rede Cultura Viva. Portal
+Brasileiro de Dados Abertos, licença Creative Commons Atribuição. Dados obtidos em
+2026-12-01: https://dados.gov.br/dados/conjuntos-dados/pontos-de-cultura".
+
+* O que foi alterado em relação ao original
+- Removidas as colunas com dados pessoais: Nome do responsável, CPF responsável, Email Público, Telefone Público.
+- "Não Informado" virou vazio; Localização virou lat/lon; coluna uf normalizada.
+- Nada mais: nomes, endereços e listas de atuação estão como no original.

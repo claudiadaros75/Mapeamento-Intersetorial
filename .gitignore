@@ -99,3 +99,8 @@ data/censo_escolar_2025/
 # resumo e sobre_os_dados.org.
 data/cultura-ceara/parciais/
 data/cultura-ceara/espacos_bruto_*.json
+
+# Pontos de Cultura (MinC): CSV original tem nome e CPF dos responsaveis.
+# Versionado so o CSV tratado (sem dados pessoais), refeito por
+# scripts/commands/minc_pontos_cultura__baixar_dados.py.
+data/minc_pontos_cultura/bruto/
