@@ -85,3 +85,27 @@ ligam pelo CNPJ, e a oferta tem endereço próprio, que pode ser diferente da se
   em manutenção preventiva de segurança. Confirmado com `curl -L`: tanto
   `https://aplicacoes.mds.gov.br/sagi/` quanto `.../sagi/vis/data3/` terminam nessa
   página de aviso. **Tarefa 1 bloqueada até o VIS DATA voltar.**
+- **2026-12-08:** com o VIS DATA ainda fora, entrou uma **amostra de 200 entidades
+  já geocodificada** (`data/cneas-/cneas-amostra200.geocoded.csv`; colunas `gis_*`
+  do geocodificador: CNEFE 2022, BrasilAPI e Nominatim). 146 têm coordenada
+  (`gis_status=ok`): 47 no número exato, 4 no número aproximado, 95 só na rua;
+  35 pelo CNEFE e 111 pelo Nominatim; 54 não foram encontradas.
+  - **Tarefa 4 (amostra):** `scripts/commands/cneas_amostra__gerar_dados_web.py`
+    gera `web/data/cneas/amostra.json` (39 KB, formato `colunas/linhas/legendas/fonte/totais`).
+    *Justificativa:* mesmo padrão dos outros mapas, reprodutível a partir do CSV.
+    O e-mail da entidade fica de fora de propósito: o site é público e vários
+    e-mails são pessoais.
+  - **Tarefa 5 (amostra):** dois mapas novos, sem mexer no `escolas_cultura_esporte.html`
+    (que fica como está, a pedido):
+    - `web/cneas.html` + `web/js/cneas.js`: só a amostra do CNEAS, cor pela
+      precisão da geocodificação, filtro por estado (`?uf=`) e por precisão.
+      *Justificativa:* ver a amostra isolada e avaliar a qualidade da localização.
+    - `web/escolas_cultura_esporte_cneas.html` + `web/js/escolas_cultura_esporte_cneas.js`:
+      cópia do mapa conjunto com a camada CNEAS (quadrado rosa `#cc79a7`, Okabe-Ito),
+      contagem por estado, popup com CNPJ, endereço e precisão, e a fonte na barra lateral.
+      *Justificativa:* é o objetivo intersetorial (assistência social ao lado de
+      escolas, cultura e esporte).
+    - Dois cards novos em `web/index.html`.
+  - **Verificação:** `node --check` nos dois JS; os dois mapas abertos no Chrome
+    via `python3 -m http.server`: 146 pontos no `cneas.html`; no mapa conjunto
+    com `?uf=SP`, as 4 camadas carregam (43 entidades CNEAS) e o console fica sem erros.
