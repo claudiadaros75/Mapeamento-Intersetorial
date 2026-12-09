@@ -109,3 +109,21 @@ ligam pelo CNPJ, e a oferta tem endereço próprio, que pode ser diferente da se
   - **Verificação:** `node --check` nos dois JS; os dois mapas abertos no Chrome
     via `python3 -m http.server`: 146 pontos no `cneas.html`; no mapa conjunto
     com `?uf=SP`, as 4 camadas carregam (43 entidades CNEAS) e o console fica sem erros.
+- **2026-12-09:** a amostra foi trocada pelo **relatório completo da consulta pública
+  do CNEAS, já geocodificado** (`data/cneas-/relatorio_consulta_publica_csv.geocoded_completo.csv`,
+  mesmo formato da amostra). São 19.091 entidades; **14.457 têm coordenada** (`gis_status=ok`):
+  3.908 no número exato, 633 no número aproximado, 9.913 só na rua, 2 só pelo CEP e 1 só no
+  município; 3.390 pelo CNEFE, 11.066 pelo Nominatim e 1 pela BrasilAPI. 4.608 não foram
+  encontradas e 26 tinham endereço insuficiente. O mesmo CNPJ pode aparecer em endereços
+  diferentes (876 repetições, nenhuma linha idêntica), então todas as linhas entram.
+  - O script virou `scripts/commands/cneas__gerar_dados_web.py` (entrada padrão: o CSV completo;
+    a amostra continua aceita como argumento) e ganhou os códigos de precisão **P** (CEP) e
+    **M** (município). Saída: `web/data/cneas/entidades.json` (3,7 MB; ~1 MB com gzip),
+    no lugar de `amostra.json`, que foi removido.
+    *Justificativa:* o mesmo pipeline, só com a base completa; os níveis novos aparecem no CSV completo.
+  - `web/cneas.js` passou a usar `preferCanvas` (14 mil marcadores em SVG ficariam lentos) e
+    ganhou os filtros "Só pelo CEP" e "Só no município". Os textos de "amostra" saíram dos dois
+    mapas e do `index.html`; o aviso agora diz quantas entidades ficaram de fora.
+  - **Verificação:** `node --check` nos dois JS; no Chrome via `python3 -m http.server`,
+    `cneas.html` mostra 14.457 entidades; o mapa conjunto com `?uf=CE` carrega as 4 camadas
+    (434 entidades CNEAS, 186.500 pontos) e o console fica sem erros.

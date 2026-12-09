@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""Gera o JSON compacto do mapa da amostra do CNEAS (entidades de assistencia social).
+"""Gera o JSON compacto do mapa do CNEAS (entidades de assistencia social).
 
-Entrada: o CSV ja geocodificado da amostra de 200 entidades do CNEAS
-(data/cneas-/cneas-amostra200.geocoded.csv). As colunas gis_* vem do
+Entrada: o CSV ja geocodificado do relatorio de consulta publica do CNEAS
+(data/cneas-/relatorio_consulta_publica_csv.geocoded_completo.csv, ~19 mil
+entidades; a amostra de 200, cneas-amostra200.geocoded.csv, tem o mesmo
+formato e tambem serve). As colunas gis_* vem do
 geocodificador (CNEFE 2022 do IBGE, BrasilAPI e Nominatim/OpenStreetMap).
-Saida: web/data/cneas/amostra.json no formato {"colunas", "linhas",
+Saida: web/data/cneas/entidades.json no formato {"colunas", "linhas",
 "legendas", "fonte", "totais"}, o mesmo dos outros mapas.
 
 So entram no mapa as linhas com gis_status == "ok". O e-mail da entidade
 fica de fora de proposito: o site e publico e varios e-mails sao pessoais.
 
 Codigos curtos para o JSON:
-  precisao  N numero exato, A numero aproximado, L so o logradouro
+  precisao  N numero exato, A numero aproximado, L so o logradouro,
+            P so o CEP, M so o municipio
   fonte     C CNEFE 2022 (IBGE), B BrasilAPI, O Nominatim (OpenStreetMap)
 
 Uso:
-    python3 scripts/commands/cneas_amostra__gerar_dados_web.py [CSV]
+    python3 scripts/commands/cneas__gerar_dados_web.py [CSV]
 """
 
 import argparse
@@ -26,12 +29,13 @@ from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-ENTRADA = RAIZ / "data" / "cneas-" / "cneas-amostra200.geocoded.csv"
-DESTINO = RAIZ / "web" / "data" / "cneas" / "amostra.json"
+ENTRADA = RAIZ / "data" / "cneas-" / "relatorio_consulta_publica_csv.geocoded_completo.csv"
+DESTINO = RAIZ / "web" / "data" / "cneas" / "entidades.json"
 
-PRECISAO = {"numero": "N", "numero_aproximado": "A", "logradouro": "L"}
+PRECISAO = {"numero": "N", "numero_aproximado": "A", "logradouro": "L", "cep": "P", "municipio": "M"}
 FONTE = {"cnefe": "C", "brasilapi": "B", "nominatim": "O"}
-LEG_PRECISAO = {"N": "Número exato", "A": "Número aproximado", "L": "Só o logradouro (rua)"}
+LEG_PRECISAO = {"N": "Número exato", "A": "Número aproximado", "L": "Só o logradouro (rua)",
+                "P": "Só o CEP", "M": "Só o município"}
 LEG_FONTE = {"C": "CNEFE 2022 (IBGE)", "B": "BrasilAPI", "O": "Nominatim (OpenStreetMap)"}
 COLUNAS = ["cnpj", "nome", "uf", "municipio", "endereco", "concluido", "fonte", "precisao",
            "endereco_geo", "lat", "lon"]
@@ -75,7 +79,7 @@ def main():
         "colunas": COLUNAS,
         "linhas": linhas,
         "legendas": {"precisao": LEG_PRECISAO, "fonte": LEG_FONTE},
-        "fonte": {"nome": "CNEAS - Cadastro Nacional de Entidades de Assistência Social (MDS), amostra de 200 entidades",
+        "fonte": {"nome": "CNEAS - Cadastro Nacional de Entidades de Assistência Social (MDS), relatório de consulta pública",
                   "arquivo": a.csv.name,
                   "geocodificacao": "CNEFE 2022 (IBGE), BrasilAPI e Nominatim (OpenStreetMap)"},
         "totais": {

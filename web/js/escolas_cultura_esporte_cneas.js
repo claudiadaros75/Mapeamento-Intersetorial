@@ -1,9 +1,9 @@
 /* =============================================================================
    Mapa conjunto: escolas, Pontos de Cultura, estruturas esportivas e
-   entidades de assistencia social (amostra do CNEAS)
+   entidades de assistencia social (CNEAS)
    -----------------------------------------------------------------------------
    Copia de js/escolas_cultura_esporte.js com a camada do CNEAS a mais:
-     data/cneas/amostra.json (scripts/commands/cneas_amostra__gerar_dados_web.py)
+     data/cneas/entidades.json (scripts/commands/cneas__gerar_dados_web.py)
    -----------------------------------------------------------------------------
    So plota as tres camadas juntas (a relacao escola x entorno vem depois).
    Reaproveita os dados dos mapas de cada tema, sem gerar nada novo:
@@ -36,7 +36,7 @@
     N4: "CNEFE 2022 (IBGE), por nome ajustado no município",
   };
   const PRECISAO_CNEAS = { N: "no número exato do endereço", A: "no número aproximado do endereço",
-                          L: "só na rua (logradouro), sem o número" };
+                          L: "só na rua (logradouro), sem o número", P: "só pelo CEP", M: "só no município" };
   const FONTE_CNEAS = { C: "CNEFE 2022 (IBGE)", B: "BrasilAPI", O: "Nominatim (OpenStreetMap)" };
   const AREA_ESPORTE = { ED: "Educação", EP: "Espaços públicos", SA: "Saúde", AS: "Assistência social", OU: "Outra" };
 
@@ -457,7 +457,7 @@
       "<div>" + esc(l[C.endereco]) + "</div>" +
       '<div class="muted">CNPJ ' + esc(l[C.cnpj]) + (l[C.concluido] ? " · cadastro concluído em " + esc(l[C.concluido]) : "") + "</div>";
     if (l[C.endereco_geo]) h += '<div class="muted">Endereço encontrado: ' + esc(l[C.endereco_geo]) + "</div>";
-    return h + '<div class="fonte">Fonte: MDS, CNEAS (amostra). Localizada ' + esc(PRECISAO_CNEAS[l[C.precisao]] || "") +
+    return h + '<div class="fonte">Fonte: MDS, CNEAS. Localizada ' + esc(PRECISAO_CNEAS[l[C.precisao]] || "") +
       ", por " + esc(FONTE_CNEAS[l[C.fonte]] || "geocodificação") + ".</div></div>";
   }
 
@@ -547,9 +547,11 @@
     pronta();
   }).catch((e) => { console.error(e); status.textContent = "Falha ao carregar o esporte."; });
 
-  json("data/cneas/amostra.json").then((d) => {
+  json("data/cneas/entidades.json").then((d) => {
     montar("cneas", d, () => true, (l, C) => l[C.uf], () => 1);
     el("n-cneas").textContent = fmt(d.totais.no_mapa);
+    el("n-cneas-total").textContent = fmt(d.totais.entidades);
+    el("n-cneas-sem").textContent = fmt(d.totais.sem_coordenada);
     pronta();
   }).catch((e) => { console.error(e); status.textContent = "Falha ao carregar o CNEAS."; });
 

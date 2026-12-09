@@ -23,6 +23,8 @@
     .sw.N { background: #0072b2; }
     .sw.A { background: #56b4e9; }
     .sw.L { background: #e69f00; }
+    .sw.P { background: #d55e00; }
+    .sw.M { background: #cc79a7; }
     .nota { color: var(--text-muted); font-size: 0.78rem; line-height: 1.45; margin-top: 0.4rem; }
     .caixa { border: 1px solid var(--border-color); border-radius: 8px; padding: 0.55rem 0.7rem; margin-top: 0.4rem;
              font-size: 0.78rem; line-height: 1.45; }
@@ -51,7 +53,7 @@
   <header class="app-header">
     <div class="header-title">
       <a href="index.html" class="btn-home-link" title="Voltar à Página Inicial de Mapas">🏠 Início</a>
-      <h1>🤝 Entidades de Assistência Social (CNEAS, amostra)</h1>
+      <h1>🤝 Entidades de Assistência Social (CNEAS)</h1>
     </div>
     <div class="header-controls">
       <span id="status-carga">Carregando…</span>
@@ -70,13 +72,17 @@
         No número aproximado<span class="qtd" id="qtd-A">…</span></label>
       <label class="chk"><input type="checkbox" id="chk-L" checked><span class="sw L"></span>
         Só na rua (sem o número)<span class="qtd" id="qtd-L">…</span></label>
+      <label class="chk"><input type="checkbox" id="chk-P" checked><span class="sw P"></span>
+        Só pelo CEP<span class="qtd" id="qtd-P">…</span></label>
+      <label class="chk"><input type="checkbox" id="chk-M" checked><span class="sw M"></span>
+        Só no município<span class="qtd" id="qtd-M">…</span></label>
       <p class="nota">O CNEAS não traz coordenadas: cada entidade foi localizada pelo endereço da sede. Clique num
         ponto para ver os detalhes.</p>
 
       <div class="caixa alerta">
-        <strong>É só uma amostra</strong>
-        <span id="n-total">200</span> entidades do CNEAS, das quais <span id="n-mapa">146</span> foram localizadas
-        e estão no mapa; <span id="n-sem">54</span> não foram encontradas pelo endereço. Não é o cadastro completo.
+        <strong>Nem todas estão no mapa</strong>
+        <span id="n-total">…</span> entidades do CNEAS, das quais <span id="n-mapa">…</span> foram localizadas
+        e estão no mapa; <span id="n-sem">…</span> não foram encontradas pelo endereço.
       </div>
 
       <h2>Fonte</h2>
